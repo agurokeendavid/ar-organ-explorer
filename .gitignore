@@ -64,3 +64,6 @@ credentials.json
 # OS junk (Windows)
 Thumbs.db
 desktop.ini
+
+# Custom Files
+docs/AR CONTENTS/*
