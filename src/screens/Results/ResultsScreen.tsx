@@ -4,7 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { RootStackScreenProps } from '../../app/navigation/types';
-import { content, getQuestions } from '../../data/content';
+import { content, getOrgan, getQuestions } from '../../data/content';
+import { getResultsNote } from '../../features/quiz/resultsNote';
 import { colors, fontFamily, radius, spacing, textStyles } from '../../theme/tokens';
 
 function getBadgeName(key: string): string {
@@ -19,6 +20,8 @@ export function ResultsScreen({ route, navigation }: RootStackScreenProps<'Resul
   const questions = getQuestions(organId);
   const score = answers.filter((answer, i) => answer === questions[i]?.answer).length;
   const total = questions.length;
+  const organ = getOrgan(organId);
+  const note = getResultsNote(organ?.system ?? '', questions, answers);
 
   return (
     <SafeAreaView style={styles.root} edges={['top']}>
@@ -37,7 +40,7 @@ export function ResultsScreen({ route, navigation }: RootStackScreenProps<'Resul
           {score} / {total}
         </Text>
         <Text style={[textStyles.body, styles.note]}>
-          {score >= 4 ? 'Strong work on the heart.' : 'Worth another look at sections 2 and 3.'}
+          {note}
         </Text>
 
         <View style={styles.reviewList}>

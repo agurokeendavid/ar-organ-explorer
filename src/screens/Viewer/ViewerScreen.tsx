@@ -149,6 +149,11 @@ function Viewer({
               <ActivityIndicator color={colors.primary.default} />
             </View>
           ) : null}
+          {organ.modelCredit ? (
+            <Text style={[textStyles.micro, styles.credit]} pointerEvents="none">
+              {organ.modelCredit}
+            </Text>
+          ) : null}
           <LabelOverlay
             labels={labels}
             stageWidth={stage.width}
@@ -233,6 +238,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stageMessage: {
+    color: colors.text.muted,
+  },
+  credit: {
+    position: 'absolute',
+    left: spacing[12],
+    right: spacing[12],
+    bottom: spacing[8],
     color: colors.text.muted,
   },
   partChips: {

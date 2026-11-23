@@ -3,47 +3,61 @@
   "organs": [
     {
       "id": "heart",
-      "name": "Heart",
+      "name": "Circulatory system",
       "system": "Circulatory system",
       "model": "heart.glb",
-      "lessonTitle": "How the heart works",
-      "blurb": "Pumps blood to every part of your body.",
-      "totalLessons": 8,
+      "modelCredit": "3D model: BodyParts3D © DBCLS, CC BY-SA 2.1 JP",
+      "lessonTitle": "Circulatory System",
+      "blurb": "The circulatory system is made up of three major parts: the heart, blood, and blood vessels.",
+      "totalLessons": 4,
       "stats": [
         {
-          "value": "100,000",
-          "label": "beats a day"
+          "value": "3",
+          "label": "major parts",
+          "source": "Circulatory System.docx › Introduction: “three major parts: the heart, blood, and blood vessels”"
         },
         {
           "value": "4",
-          "label": "chambers"
+          "label": "heart chambers",
+          "source": "Circulatory System.docx › A. The Heart: “It has four chambers”"
         }
       ],
       "parts": [
         {
           "name": "Right atrium",
-          "description": "Takes in blood coming back from the body.",
-          "node": "right_atrium"
+          "description": "Right atrium – receives blood returning from the body.",
+          "node": "right_atrium",
+          "source": "Circulatory System.docx › A. The Heart (chamber list)"
         },
         {
           "name": "Right ventricle",
-          "description": "Pushes that blood to the lungs to pick up oxygen.",
-          "node": "right_ventricle"
+          "description": "Right ventricle – pumps blood toward the lungs.",
+          "node": "right_ventricle",
+          "source": "Circulatory System.docx › A. The Heart (chamber list)"
         },
         {
           "name": "Left atrium",
-          "description": "Receives fresh blood returning from the lungs.",
-          "node": "left_atrium"
+          "description": "Left atrium – receives oxygen-rich blood from the lungs.",
+          "node": "left_atrium",
+          "source": "Circulatory System.docx › A. The Heart (chamber list)"
         },
         {
           "name": "Left ventricle",
-          "description": "The strongest chamber. Sends blood to the whole body.",
-          "node": "left_ventricle"
+          "description": "Left ventricle – pumps oxygen-rich blood to the rest of the body.",
+          "node": "left_ventricle",
+          "source": "Circulatory System.docx › A. The Heart (chamber list)"
         },
         {
-          "name": "Aorta",
-          "description": "The biggest artery. Carries blood away from the heart.",
-          "node": "aorta"
+          "name": "Pulmonary artery",
+          "description": "The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery.",
+          "node": "pulmonary_artery",
+          "source": "Circulatory System.docx › Assessment item 10, feedback for C"
+        },
+        {
+          "name": "Pulmonary veins",
+          "description": "After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium.",
+          "node": "pulmonary_veins",
+          "source": "Circulatory System.docx › Assessment item 11, feedback for A"
         }
       ]
     },
@@ -266,91 +280,137 @@
   "sections": {
     "heart": [
       {
-        "title": "Two pumps in one",
-        "body": "The heart is really two pumps side by side. The right side sends blood to the lungs. The left side sends it everywhere else.",
-        "keyword": "Chamber",
-        "definition": "One of the four spaces inside the heart that fills with blood and squeezes it out.",
-        "figure": "heart.glb render, front view, labelled"
+        "title": "Introduction",
+        "body": "Have you ever wondered why your heart beats faster after running, jumping, or playing? Have you noticed that you could feel your heartbeat by placing your hand on your chest?\n\nThese activities show that your circulatory system is always working.\n\nThe circulatory system, also called the cardiovascular system, is one of the major systems of the human body. It is responsible for transporting blood throughout the body. Blood carries oxygen and nutrients that body cells need to function properly. It also carries waste materials, such as carbon dioxide, away from the cells.\n\nThe circulatory system is made up of three major parts: the heart, blood, and blood vessels. These parts work together to ensure that every part of the body receives the materials it needs.",
+        "keyword": "Remember",
+        "definition": "The heart pumps the blood, the blood carries important materials, and the blood vessels serve as pathways that allow blood to travel throughout the body.",
+        "figure": "",
+        "source": "Circulatory System.docx › Introduction and its Remember box. Figure 1 (Overview of Circulatory System) not shipped: rights unverified."
       },
       {
-        "title": "Where the blood goes",
-        "body": "Blood leaves the heart through arteries and comes back through veins. One full trip around your body takes about a minute.",
-        "keyword": "Artery",
-        "definition": "A tube that carries blood away from the heart.",
-        "figure": "circulation diagram (supplied asset)"
+        "title": "Major Parts of Circulatory System",
+        "body": "The circulatory system has three major parts. Each part performs an important function in transporting materials throughout the body.\n\n### A. The Heart\n\nThe heart is a muscular organ found inside the chest, slightly toward the left side. It is about the size of a closed fist. Its main function is to pump blood throughout the body.\n\nThe heart works like a pump. It continuously contracts and relaxes to move blood through the blood vessels.\n\nIt has four chambers that help receive and pump blood:\n• Right atrium – receives blood returning from the body.\n• Right ventricle – pumps blood toward the lungs.\n• Left atrium – receives oxygen-rich blood from the lungs.\n• Left ventricle – pumps oxygen-rich blood to the rest of the body.\n\nExample: When you run or exercise, your heart beats faster to deliver more oxygen and nutrients to the working muscles.\n\n### B. Blood\n\nBlood is a liquid that flows throughout the body. It carries oxygen and nutrients to different body parts and transports waste materials away from the cells.\n\nBlood is made up of four major components: red blood cells, white blood cells, platelets, and plasma. Each component has a special function that helps the body stay healthy and work properly.\n• Red blood cells carry oxygen from the lungs to different parts of the body. Oxygen is needed by the body's organs and tissues to produce the energy they need to function.\n• White blood cells protect the body against germs, such as bacteria and viruses, that can cause diseases. They help the body fight infections and stay healthy.\n• Platelets help stop bleeding when a person gets a cut or wound. They gather at the injured area and work together to form a blood clot, which helps prevent too much blood from escaping.\n• Plasma is the yellowish liquid part of blood. It carries the blood cells and transports dissolved substances, such as nutrients, throughout the body.\n\n### C. Blood Vessels\n\nBlood vessels are tube-like structures that carry blood throughout the body. They connect the heart to different body parts and allow blood to travel in a continuous pathway.\n• Arteries. Arteries carry blood away from the heart. Most arteries carry oxygen-rich blood to different parts of the body.\n• Veins. Veins carry blood back toward the heart. Most veins carry oxygen-poor blood from the body back to the heart.\n• Capillaries. Capillaries are the smallest and thinnest blood vessels. They connect arteries and veins and allow oxygen, nutrients, and waste materials to move between the blood and body cells.\n\n### How the Heart, Blood, and Blood Vessels Work Together?\n\nThe heart, blood, and blood vessels work as a team to transport materials throughout the body.\n\nThink of the circulatory system as a delivery service:\n• The heart is the pump that moves the blood.\n• The blood is the delivery vehicle that carries oxygen and nutrients.\n• The blood vessels are the roads or pathways where the blood travels.\n\nWithout one of these parts, the circulatory system would not be able to perform its job properly.",
+        "keyword": "Remember",
+        "definition": "Blood is more than just a red liquid. It is made up of different components that work together to transport materials, protect the body, and help it recover from injuries.",
+        "figure": "",
+        "showModel": true,
+        "source": "Circulatory System.docx › Major Parts of Circulatory System (A. The Heart; B. Blood; How the components of Blood Work together?; C. Blood Vessels); How the Heart, Blood, and Blood Vessels Work Together?; Remember box under B. Blood. Figures 2–5 not shipped: rights unverified."
       },
       {
-        "title": "Valves and beats",
-        "body": "Valves are small flaps that stop blood flowing backwards. The thump you hear through a stethoscope is valves snapping shut.",
-        "keyword": "Valve",
-        "definition": "A flap that lets blood through one way only.",
-        "figure": "valve close-up (supplied asset)"
+        "title": "The Amazing Journey of Blood Around Our Body",
+        "body": "Imagine that you are a tiny drop of blood traveling inside the human body. Your journey begins when you collect oxygen from the lungs and travel to the heart.\n\nFirst, you arrive at the heart. The heart is like a powerful pump that pushes blood to different parts of the body. It sends oxygen-rich blood through the blood vessels to the brain, arms, legs, and other body parts.\n\nAs you travel around the body, the cells use the oxygen to perform their activities. After delivering oxygen, you become oxygen-poor blood. You now need to return to the heart so you can collect more oxygen.\n\nNext, you travel back to the heart, which pumps you toward the lungs. Inside the lungs, you release carbon dioxide, a waste gas, and pick up fresh oxygen from the air we breathe.\n\nOnce you have collected oxygen, you return to the heart. The heart then pumps you out again to the rest of the body. And just like that, your journey begins all over again! This process happens continuously, even when we are sleeping.\n\n### Two Main Circuits of Blood Circulation\n\nBlood travels through two main pathways: pulmonary circulation and systemic circulation.\n\n### A. Pulmonary Circulation\n\nThis is the movement of blood between the heart and the lungs.\n• The right side of the heart pumps oxygen-poor blood toward the lungs.\n• In the lungs, blood releases carbon dioxide and receives oxygen.\n• Oxygen-rich blood returns to the left side of the heart.\n\n### B. Systemic Circulation\n\nThis is the movement of blood between the heart and the rest of the body.\n• The left side of the heart pumps oxygen-rich blood to the body.\n• Blood delivers oxygen and nutrients to body cells.\n• Blood collects carbon dioxide and other waste materials.\n• The blood returns to the right side of the heart.",
+        "keyword": "Easy Way to Remember",
+        "definition": "Pulmonary circulation = Heart to lungs and back.\nSystemic circulation = Heart to body and back",
+        "figure": "",
+        "activity": "circulation-routes",
+        "source": "Circulatory System.docx › The Amazing Journey of Blood Around Our Body; Two Main Circuits of Blood Circulation (A. Pulmonary Circulation; B. Systemic Circulation); Easy Way to Remember box. Figures 5–8 and the journey infographic not shipped: rights unverified."
       },
       {
-        "title": "Looking after your heart",
-        "body": "Running, cycling and swimming make the heart stronger, because it is a muscle. Sleep and water help too.",
-        "keyword": "Pulse",
-        "definition": "The beat you can feel in your wrist each time the heart squeezes.",
-        "figure": "activity illustration (supplied asset)"
+        "title": "How to Keep the Circulatory System Healthy?",
+        "body": "The circulatory system works every day to transport blood throughout the body. Taking care of it is important to keep the heart, blood, and blood vessels healthy.\n\nHere are some simple ways to maintain a healthy circulatory system:\n• Exercise Regularly. Walking, jogging, cycling, swimming, and playing outdoor games help strengthen the heart.\n• Eat Healthy Foods. Eat fruits, vegetables, fish, whole grains, and other nutritious foods. Avoid eating too much food that is high in salt, sugar, and unhealthy fats.\n• Drink Enough Water. Water helps maintain normal body functions and supports healthy blood circulation.\n• Get Enough Sleep. Adequate sleep allows the body to rest and recover.\n• Avoid Smoking and Secondhand Smoke. Smoke can damage the heart and blood vessels.\n• Maintain a Healthy Lifestyle. Stay physically active, eat balanced meals, and maintain good personal hygiene.\n\n### Summary of the Lesson\n\nThe circulatory system is responsible for transporting blood and important materials throughout the body. It is made up of three major parts: the heart, blood, and blood vessels.\n• The heart is a muscular organ that pumps blood throughout the body.\n• Blood carries oxygen and nutrients to body cells and transports waste materials away.\n• Blood vessels are pathways that allow blood to travel throughout the body. These include arteries, veins, and capillaries.\n\nThe heart, blood, and blood vessels work together to keep the body functioning properly. The right side of the heart pumps oxygen-poor blood to the lungs, where it receives oxygen. The oxygen-rich blood returns to the left side of the heart, which pumps it to the rest of the body. Blood then delivers oxygen and nutrients to the cells and collects waste materials before returning to the heart.\n\nBy exercising regularly, eating nutritious foods, drinking enough water, and getting sufficient sleep, we can help keep our circulatory system healthy.",
+        "keyword": "",
+        "definition": "",
+        "figure": "",
+        "source": "Circulatory System.docx › How to Keep the Circulatory System Healthy?; Summary of the Lesson"
       }
     ]
   },
   "quiz": {
     "heart": [
       {
-        "q": "Which side of the heart pumps blood to the lungs?",
+        "q": "During a science activity, the teacher shows a picture of the circulatory system. A learner identifies the heart, blood, and blood vessels as its major parts. Why are all three important?",
         "options": [
-          "Left side",
-          "Right side",
-          "Both sides",
-          "Neither side"
-        ],
-        "answer": 1,
-        "why": "The right side sends blood to the lungs to collect oxygen. The left side sends it to the rest of the body."
-      },
-      {
-        "q": "What carries blood away from the heart?",
-        "options": [
-          "Veins",
-          "Nerves",
-          "Arteries",
-          "Bones"
-        ],
-        "answer": 2,
-        "why": "Arteries carry blood away. Veins bring it back."
-      },
-      {
-        "q": "How many chambers does a heart have?",
-        "options": [
-          "Two",
-          "Three",
-          "Four",
-          "Six"
-        ],
-        "answer": 2,
-        "why": "Two atria on top, two ventricles below."
-      },
-      {
-        "q": "What do heart valves do?",
-        "options": [
-          "Stop blood flowing backwards",
-          "Warm the blood up",
-          "Store air",
-          "Clean the blood"
+          "They work together to transport materials throughout the body.",
+          "They perform exactly the same function.",
+          "They are responsible only for helping the body move.",
+          "They work independently without depending on one another."
         ],
         "answer": 0,
-        "why": "They are one-way flaps, which is why a heartbeat has two sounds."
+        "why": "The heart pumps blood, blood carries important materials, and blood vessels provide pathways for circulation.",
+        "feedback": [
+          "The heart pumps blood, blood carries important materials, and blood vessels provide pathways for circulation.",
+          "Each part has a different function, although they work together.",
+          "The circulatory system is mainly responsible for transporting blood and materials, not directly producing body movement.",
+          "These three parts depend on one another to perform circulation."
+        ],
+        "section": 1,
+        "source": "Circulatory System.docx › Assessment item 3"
       },
       {
-        "q": "Roughly how many times a minute does a child’s heart beat at rest?",
+        "q": "Maria accidentally cuts her finger while preparing an art project. After a few minutes, the bleeding begins to slow down. Which component of the blood helps stop the bleeding?",
         "options": [
-          "About 10",
-          "About 40",
-          "About 90",
-          "About 300"
+          "Red blood cells",
+          "White blood cells",
+          "Plasma",
+          "Platelets"
         ],
-        "answer": 2,
-        "why": "Around 80 to 100 at rest. It slows down as you grow older."
+        "answer": 3,
+        "why": "Platelets help form blood clots that slow down or stop bleeding.",
+        "feedback": [
+          "Red blood cells carry oxygen to different body parts.",
+          "White blood cells help protect the body against germs and diseases.",
+          "Plasma is the liquid part of blood that carries blood cells and dissolved substances.",
+          "Platelets help form blood clots that slow down or stop bleeding."
+        ],
+        "section": 1,
+        "source": "Circulatory System.docx › Assessment item 4"
+      },
+      {
+        "q": "A learner compares arteries and veins using a model of the circulatory system. Which statement correctly describes their difference?",
+        "options": [
+          "Arteries carry blood away from the heart, while veins carry blood toward the heart.",
+          "Arteries carry blood toward the heart, while veins carry blood away from the heart.",
+          "Both arteries and veins carry blood only to the lungs.",
+          "Both arteries and veins carry only oxygen-rich blood."
+        ],
+        "answer": 0,
+        "why": "This is the main difference between arteries and veins based on the direction of blood flow.",
+        "feedback": [
+          "This is the main difference between arteries and veins based on the direction of blood flow.",
+          "The directions are reversed.",
+          "Arteries and veins transport blood through different parts of the body, not only the lungs.",
+          "Not all arteries and veins carry oxygen-rich blood. For example, the pulmonary artery carries oxygen-poor blood, while the pulmonary veins carry oxygen-rich blood."
+        ],
+        "section": 1,
+        "source": "Circulatory System.docx › Assessment item 7"
+      },
+      {
+        "q": "During a class discussion, the teacher asks the learners to identify the correct sequence of blood circulation. Which sequence shows the correct pathway?",
+        "options": [
+          "Left side of the heart → Lungs → Right side of the heart → Body",
+          "Body → Left side of the heart → Lungs → Right side of the heart",
+          "Lungs → Right side of the heart → Body → Left side of the heart",
+          "Right side of the heart → Lungs → Left side of the heart → Body"
+        ],
+        "answer": 3,
+        "why": "This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body.",
+        "feedback": [
+          "It begins with the left side of the heart instead of the right side.",
+          "It places the body before the lungs in the circulation sequence.",
+          "It incorrectly sends blood from the lungs to the right side of the heart.",
+          "This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body."
+        ],
+        "section": 2,
+        "source": "Circulatory System.docx › Assessment item 12"
+      },
+      {
+        "q": "During a health lesson, the teacher asks learners how to maintain a healthy circulatory system. Which combination of habits is the BEST choice?",
+        "options": [
+          "Eating salty foods, avoiding exercise, and sleeping late.",
+          "Exercising regularly, eating nutritious foods, drinking enough water, and getting sufficient sleep.",
+          "Drinking sugary beverages and avoiding fruits and vegetables.",
+          "Spending most of the day sitting and avoiding physical activities."
+        ],
+        "answer": 1,
+        "why": "These habits support the health of the heart and blood vessels.",
+        "feedback": [
+          "Too much salt, lack of exercise, and insufficient sleep can negatively affect health.",
+          "These habits support the health of the heart and blood vessels.",
+          "Too much sugar and avoiding nutritious foods are not healthy habits.",
+          "Regular physical activity is important for maintaining a healthy circulatory system."
+        ],
+        "section": 3,
+        "source": "Circulatory System.docx › Assessment item 18"
       }
     ]
   },
@@ -435,5 +495,77 @@
     "brain": 0,
     "kidneys": 0,
     "skeleton": 0
+  },
+  "activities": {
+    "heart": {
+      "id": "circulation-routes",
+      "title": "Follow the blood",
+      "instructions": "Tap where the blood goes next.",
+      "tryAgain": "Not quite. Read the step again and try another place.",
+      "routeDone": "Route complete!",
+      "allDone": "You followed blood through both routes.",
+      "continueHint": "Follow both routes to go on to the next section.",
+      "stops": [
+        "Lungs",
+        "Right side of the heart",
+        "Left side of the heart",
+        "Body"
+      ],
+      "routes": [
+        {
+          "name": "A. Pulmonary Circulation",
+          "intro": "This is the movement of blood between the heart and the lungs.",
+          "steps": [
+            {
+              "stop": "Right side of the heart",
+              "text": [
+                "The right side of the heart pumps oxygen-poor blood toward the lungs."
+              ]
+            },
+            {
+              "stop": "Lungs",
+              "text": [
+                "In the lungs, blood releases carbon dioxide and receives oxygen."
+              ]
+            },
+            {
+              "stop": "Left side of the heart",
+              "text": [
+                "Oxygen-rich blood returns to the left side of the heart."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B. Systemic Circulation",
+          "intro": "This is the movement of blood between the heart and the rest of the body.",
+          "steps": [
+            {
+              "stop": "Left side of the heart",
+              "text": [
+                "The left side of the heart pumps oxygen-rich blood to the body."
+              ]
+            },
+            {
+              "stop": "Body",
+              "text": [
+                "Blood delivers oxygen and nutrients to body cells.",
+                "Blood collects carbon dioxide and other waste materials."
+              ]
+            },
+            {
+              "stop": "Right side of the heart",
+              "text": [
+                "The blood returns to the right side of the heart."
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "Circulatory System.docx › Two Main Circuits of Blood Circulation (step lists A and B); stop names from Assessment item 12 options. title, instructions, tryAgain, routeDone, allDone and continueHint are app UI copy pending teacher review."
+    }
+  },
+  "contentVersion": {
+    "heart": "c1"
   }
 }

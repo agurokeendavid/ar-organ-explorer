@@ -1,0 +1,514 @@
+# C1 — Circulatory System (pilot) delivery
+
+| | |
+| --- | --- |
+| **Status** | **Pending review** — content, model and device checks are waiting on reviewer, owner and physical-device sign-off (see [Open items](#open-items-and-blockers)) |
+| Phase / runtime ID | C1 pilot · `heart` · content version `heart:c1` |
+| Source | `docs/AR CONTENTS/Circulatory System.docx` (local, git-ignored) |
+| Topic brief | [content-topics/01-circulatory.md](../content-topics/01-circulatory.md) |
+| Pilot build | `ar-organ-explorer-1.0-c1-pilot.apk` — versionName `1.0-c1-pilot`, versionCode 2 (see [Build](#build)) |
+| Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
+| Owner approval to start C2 | _Pending_ |
+
+## Competency and objectives (from the source)
+
+> **Competency:** Identify the major parts of the circulatory system, namely the heart, blood,
+> and blood vessels, and describe how they work together to transport materials throughout the
+> body.
+
+At the end of this lesson, you should be able to:
+
+1. Identify the three major parts of the circulatory system. → Sections 1–2; quiz Q1
+2. Describe the basic functions of the heart, blood, and blood vessels. → Section 2; Q2, Q3
+3. Explain how these three parts works together to transport oxygen, nutrients, and waste
+   materials throughout the body. → Sections 2–3; Q1
+4. Arrange the basic flow of blood through the heart, lungs, and body. → Section 3 and the
+   *Follow the blood* activity; Q4
+5. Demonstrate simple ways to keep the circulatory system healthy. → Section 4; Q5
+
+Curriculum or grade alignment has **not** been confirmed with a teacher reviewer, so the app
+makes no curriculum claim.
+
+## Pupil flow as built
+
+1. **Lessons → Circulatory system.** This opens Organ detail with the blurb, two source-backed
+   stats, six part chips, and the buttons **Start lesson** (or **Continue lesson** / **Read the
+   lesson again**), **Open 3D viewer** and **See it in AR**.
+2. **Lesson (4 sections).** Step bars and "Section n of 4". Section 2 offers **Open 3D viewer**.
+   Section 3 ends with the offline **Follow the blood** activity, and **Next section** stays
+   disabled (with a hint) until both routes are done. Completion of the activity is saved, so a
+   pupil re-reading the lesson isn't blocked again.
+3. **Finish and choose.** The last section shows **Take the quiz** and **Back to lessons**.
+   Either one records section 4 once (`INSERT OR IGNORE`).
+4. **Resume.** Home's *Continue* card and Organ detail open the **first unfinished** section,
+   including after the app is closed and relaunched.
+5. **Quiz now or later.** Five questions, one at a time, with **Check answer**. Options lock,
+   CORRECT / NOT QUITE appears, a wrong pick also shows that option's source feedback, then the
+   source explanation. Results show the score, a review list, **Try again** (a fresh attempt)
+   and **Back to lessons**. The **Quiz** tab starts the same quiz later.
+6. **3D and AR.** The 3D viewer works offline, with no permissions. **See it in AR** and the AR
+   tab show the "AR isn't ready on this device yet" fallback with **Open 3D viewer** (see
+   blockers).
+
+Pilot catalog: only Circulatory is listed (`contentVersion`). In the release build, the
+unfinished Tutor (M9) and Progress/Me (M8) screens are hidden (`src/app/pilot.ts`).
+
+## Learner-facing content
+
+The block below is generated from `data/content.json` by
+`python -I scripts/content/render_delivery.py data/content.json heart docs/content-delivery/01-circulatory.md`.
+The JSON itself is produced by `scripts/content/c1_circulatory.py`, which also documents the
+formatting-only edits. Do not hand-edit this block.
+
+**Verbatim check:** all 144 learner-facing strings (blurb, part descriptions, section titles,
+body lines, keyword boxes, quiz stems/options/feedback, activity steps and stops) were matched
+automatically against the DOCX text. The only string that isn't a single DOCX paragraph is the
+section 2 "Example: When you run or exercise…" sentence, which Word splits across two
+paragraphs mid-sentence. It is joined here, unchanged.
+
+**Formatting-only edits** (no wording changes): list items shown as bullets and sub-headings
+shown as headings. Option letters "A."–"D." are dropped because the app shows its own rows.
+The "Correct." / "Incorrect." prefixes are dropped from feedback, because the screen already
+says CORRECT / NOT QUITE.
+
+**Not from the source (app UI copy, pending teacher review):** the stat labels "major parts" /
+"heart chambers"; the activity strings `title`, `instructions`, `tryAgain`, `routeDone`,
+`allDone`, `continueHint`; buttons such as "Start lesson", "Continue lesson", "Read the lesson
+again", "Open 3D viewer"; the AR fallback lines; and the results note ("Strong work on the
+circulatory system." / "Worth another look at sections …").
+
+<!-- BEGIN GENERATED CONTENT -->
+
+### Topic card (Lessons row and Organ detail)
+
+| Field | Text shown | Source |
+| --- | --- | --- |
+| Name | Circulatory system | Module title |
+| Lesson title | Circulatory System | Module title |
+| Blurb | The circulatory system is made up of three major parts: the heart, blood, and blood vessels. | Introduction, paragraph 4 |
+| Stat | **3** major parts | Circulatory System.docx › Introduction: “three major parts: the heart, blood, and blood vessels” |
+| Stat | **4** heart chambers | Circulatory System.docx › A. The Heart: “It has four chambers” |
+
+### Lesson sections (screen order)
+
+#### Section 1 of 4 — Introduction
+
+*Source:* Circulatory System.docx › Introduction and its Remember box. Figure 1 (Overview of Circulatory System) not shipped: rights unverified.
+
+> Have you ever wondered why your heart beats faster after running, jumping, or playing? Have you noticed that you could feel your heartbeat by placing your hand on your chest?
+>
+> These activities show that your circulatory system is always working.
+>
+> The circulatory system, also called the cardiovascular system, is one of the major systems of the human body. It is responsible for transporting blood throughout the body. Blood carries oxygen and nutrients that body cells need to function properly. It also carries waste materials, such as carbon dioxide, away from the cells.
+>
+> The circulatory system is made up of three major parts: the heart, blood, and blood vessels. These parts work together to ensure that every part of the body receives the materials it needs.
+
+Keyword card — **Remember**:
+
+> The heart pumps the blood, the blood carries important materials, and the blood vessels serve as pathways that allow blood to travel throughout the body.
+
+Figure: none shipped (see Illustrations).
+
+#### Section 2 of 4 — Major Parts of Circulatory System
+
+*Source:* Circulatory System.docx › Major Parts of Circulatory System (A. The Heart; B. Blood; How the components of Blood Work together?; C. Blood Vessels); How the Heart, Blood, and Blood Vessels Work Together?; Remember box under B. Blood. Figures 2–5 not shipped: rights unverified.
+
+> The circulatory system has three major parts. Each part performs an important function in transporting materials throughout the body.
+>
+> **A. The Heart**
+>
+> The heart is a muscular organ found inside the chest, slightly toward the left side. It is about the size of a closed fist. Its main function is to pump blood throughout the body.
+>
+> The heart works like a pump. It continuously contracts and relaxes to move blood through the blood vessels.
+>
+> It has four chambers that help receive and pump blood:
+> • Right atrium – receives blood returning from the body.
+> • Right ventricle – pumps blood toward the lungs.
+> • Left atrium – receives oxygen-rich blood from the lungs.
+> • Left ventricle – pumps oxygen-rich blood to the rest of the body.
+>
+> Example: When you run or exercise, your heart beats faster to deliver more oxygen and nutrients to the working muscles.
+>
+> **B. Blood**
+>
+> Blood is a liquid that flows throughout the body. It carries oxygen and nutrients to different body parts and transports waste materials away from the cells.
+>
+> Blood is made up of four major components: red blood cells, white blood cells, platelets, and plasma. Each component has a special function that helps the body stay healthy and work properly.
+> • Red blood cells carry oxygen from the lungs to different parts of the body. Oxygen is needed by the body's organs and tissues to produce the energy they need to function.
+> • White blood cells protect the body against germs, such as bacteria and viruses, that can cause diseases. They help the body fight infections and stay healthy.
+> • Platelets help stop bleeding when a person gets a cut or wound. They gather at the injured area and work together to form a blood clot, which helps prevent too much blood from escaping.
+> • Plasma is the yellowish liquid part of blood. It carries the blood cells and transports dissolved substances, such as nutrients, throughout the body.
+>
+> **C. Blood Vessels**
+>
+> Blood vessels are tube-like structures that carry blood throughout the body. They connect the heart to different body parts and allow blood to travel in a continuous pathway.
+> • Arteries. Arteries carry blood away from the heart. Most arteries carry oxygen-rich blood to different parts of the body.
+> • Veins. Veins carry blood back toward the heart. Most veins carry oxygen-poor blood from the body back to the heart.
+> • Capillaries. Capillaries are the smallest and thinnest blood vessels. They connect arteries and veins and allow oxygen, nutrients, and waste materials to move between the blood and body cells.
+>
+> **How the Heart, Blood, and Blood Vessels Work Together?**
+>
+> The heart, blood, and blood vessels work as a team to transport materials throughout the body.
+>
+> Think of the circulatory system as a delivery service:
+> • The heart is the pump that moves the blood.
+> • The blood is the delivery vehicle that carries oxygen and nutrients.
+> • The blood vessels are the roads or pathways where the blood travels.
+>
+> Without one of these parts, the circulatory system would not be able to perform its job properly.
+
+Keyword card — **Remember**:
+
+> Blood is more than just a red liquid. It is made up of different components that work together to transport materials, protect the body, and help it recover from injuries.
+
+Shows an **Open 3D viewer** button.
+
+Figure: none shipped (see Illustrations).
+
+#### Section 3 of 4 — The Amazing Journey of Blood Around Our Body
+
+*Source:* Circulatory System.docx › The Amazing Journey of Blood Around Our Body; Two Main Circuits of Blood Circulation (A. Pulmonary Circulation; B. Systemic Circulation); Easy Way to Remember box. Figures 5–8 and the journey infographic not shipped: rights unverified.
+
+> Imagine that you are a tiny drop of blood traveling inside the human body. Your journey begins when you collect oxygen from the lungs and travel to the heart.
+>
+> First, you arrive at the heart. The heart is like a powerful pump that pushes blood to different parts of the body. It sends oxygen-rich blood through the blood vessels to the brain, arms, legs, and other body parts.
+>
+> As you travel around the body, the cells use the oxygen to perform their activities. After delivering oxygen, you become oxygen-poor blood. You now need to return to the heart so you can collect more oxygen.
+>
+> Next, you travel back to the heart, which pumps you toward the lungs. Inside the lungs, you release carbon dioxide, a waste gas, and pick up fresh oxygen from the air we breathe.
+>
+> Once you have collected oxygen, you return to the heart. The heart then pumps you out again to the rest of the body. And just like that, your journey begins all over again! This process happens continuously, even when we are sleeping.
+>
+> **Two Main Circuits of Blood Circulation**
+>
+> Blood travels through two main pathways: pulmonary circulation and systemic circulation.
+>
+> **A. Pulmonary Circulation**
+>
+> This is the movement of blood between the heart and the lungs.
+> • The right side of the heart pumps oxygen-poor blood toward the lungs.
+> • In the lungs, blood releases carbon dioxide and receives oxygen.
+> • Oxygen-rich blood returns to the left side of the heart.
+>
+> **B. Systemic Circulation**
+>
+> This is the movement of blood between the heart and the rest of the body.
+> • The left side of the heart pumps oxygen-rich blood to the body.
+> • Blood delivers oxygen and nutrients to body cells.
+> • Blood collects carbon dioxide and other waste materials.
+> • The blood returns to the right side of the heart.
+
+Keyword card — **Easy Way to Remember**:
+
+> Pulmonary circulation = Heart to lungs and back.
+> Systemic circulation = Heart to body and back
+
+Ends with the activity **Follow the blood** (below). *Next section* stays disabled until it is finished.
+
+Figure: none shipped (see Illustrations).
+
+#### Section 4 of 4 — How to Keep the Circulatory System Healthy?
+
+*Source:* Circulatory System.docx › How to Keep the Circulatory System Healthy?; Summary of the Lesson
+
+> The circulatory system works every day to transport blood throughout the body. Taking care of it is important to keep the heart, blood, and blood vessels healthy.
+>
+> Here are some simple ways to maintain a healthy circulatory system:
+> • Exercise Regularly. Walking, jogging, cycling, swimming, and playing outdoor games help strengthen the heart.
+> • Eat Healthy Foods. Eat fruits, vegetables, fish, whole grains, and other nutritious foods. Avoid eating too much food that is high in salt, sugar, and unhealthy fats.
+> • Drink Enough Water. Water helps maintain normal body functions and supports healthy blood circulation.
+> • Get Enough Sleep. Adequate sleep allows the body to rest and recover.
+> • Avoid Smoking and Secondhand Smoke. Smoke can damage the heart and blood vessels.
+> • Maintain a Healthy Lifestyle. Stay physically active, eat balanced meals, and maintain good personal hygiene.
+>
+> **Summary of the Lesson**
+>
+> The circulatory system is responsible for transporting blood and important materials throughout the body. It is made up of three major parts: the heart, blood, and blood vessels.
+> • The heart is a muscular organ that pumps blood throughout the body.
+> • Blood carries oxygen and nutrients to body cells and transports waste materials away.
+> • Blood vessels are pathways that allow blood to travel throughout the body. These include arteries, veins, and capillaries.
+>
+> The heart, blood, and blood vessels work together to keep the body functioning properly. The right side of the heart pumps oxygen-poor blood to the lungs, where it receives oxygen. The oxygen-rich blood returns to the left side of the heart, which pumps it to the rest of the body. Blood then delivers oxygen and nutrients to the cells and collects waste materials before returning to the heart.
+>
+> By exercising regularly, eating nutritious foods, drinking enough water, and getting sufficient sleep, we can help keep our circulatory system healthy.
+
+Keyword card: none (no matching source box).
+
+Figure: none shipped (see Illustrations).
+
+### Activity — Follow the blood
+
+*Source:* Circulatory System.docx › Two Main Circuits of Blood Circulation (step lists A and B); stop names from Assessment item 12 options. title, instructions, tryAgain, routeDone, allDone and continueHint are app UI copy pending teacher review.
+
+| UI string | Text |
+| --- | --- |
+| `instructions` | Tap where the blood goes next. |
+| `tryAgain` | Not quite. Read the step again and try another place. |
+| `routeDone` | Route complete! |
+| `allDone` | You followed blood through both routes. |
+| `continueHint` | Follow both routes to go on to the next section. |
+| Stops (diagram) | Lungs · Right side of the heart · Left side of the heart · Body |
+
+**A. Pulmonary Circulation** — This is the movement of blood between the heart and the lungs.
+
+| Step | Blood is at | Source text revealed |
+| --- | --- | --- |
+| 1 (start) | Right side of the heart | The right side of the heart pumps oxygen-poor blood toward the lungs. |
+| 2 (pupil taps) | Lungs | In the lungs, blood releases carbon dioxide and receives oxygen. |
+| 3 (pupil taps) | Left side of the heart | Oxygen-rich blood returns to the left side of the heart. |
+
+**B. Systemic Circulation** — This is the movement of blood between the heart and the rest of the body.
+
+| Step | Blood is at | Source text revealed |
+| --- | --- | --- |
+| 1 (start) | Left side of the heart | The left side of the heart pumps oxygen-rich blood to the body. |
+| 2 (pupil taps) | Body | Blood delivers oxygen and nutrients to body cells. Blood collects carbon dioxide and other waste materials. |
+| 3 (pupil taps) | Right side of the heart | The blood returns to the right side of the heart. |
+
+### Part labels (Organ detail chips, 3D viewer labels and info sheet)
+
+| Label | Description shown | GLB node | Source |
+| --- | --- | --- | --- |
+| Right atrium | Right atrium – receives blood returning from the body. | `right_atrium` | Circulatory System.docx › A. The Heart (chamber list) |
+| Right ventricle | Right ventricle – pumps blood toward the lungs. | `right_ventricle` | Circulatory System.docx › A. The Heart (chamber list) |
+| Left atrium | Left atrium – receives oxygen-rich blood from the lungs. | `left_atrium` | Circulatory System.docx › A. The Heart (chamber list) |
+| Left ventricle | Left ventricle – pumps oxygen-rich blood to the rest of the body. | `left_ventricle` | Circulatory System.docx › A. The Heart (chamber list) |
+| Pulmonary artery | The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery. | `pulmonary_artery` | Circulatory System.docx › Assessment item 10, feedback for C |
+| Pulmonary veins | After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium. | `pulmonary_veins` | Circulatory System.docx › Assessment item 11, feedback for A |
+
+### Quiz (5 of the module's 20 assessment items)
+
+#### Q1 — Assessment item 3 (lesson section 2)
+
+> During a science activity, the teacher shows a picture of the circulatory system. A learner identifies the heart, blood, and blood vessels as its major parts. Why are all three important?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | They work together to transport materials throughout the body. | The heart pumps blood, blood carries important materials, and blood vessels provide pathways for circulation. |
+| B | They perform exactly the same function. | Each part has a different function, although they work together. |
+| C | They are responsible only for helping the body move. | The circulatory system is mainly responsible for transporting blood and materials, not directly producing body movement. |
+| D | They work independently without depending on one another. | These three parts depend on one another to perform circulation. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): The heart pumps blood, blood carries important materials, and blood vessels provide pathways for circulation.
+
+#### Q2 — Assessment item 4 (lesson section 2)
+
+> Maria accidentally cuts her finger while preparing an art project. After a few minutes, the bleeding begins to slow down. Which component of the blood helps stop the bleeding?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Red blood cells | Red blood cells carry oxygen to different body parts. |
+| B | White blood cells | White blood cells help protect the body against germs and diseases. |
+| C | Plasma | Plasma is the liquid part of blood that carries blood cells and dissolved substances. |
+| D ✅ | Platelets | Platelets help form blood clots that slow down or stop bleeding. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): Platelets help form blood clots that slow down or stop bleeding.
+
+#### Q3 — Assessment item 7 (lesson section 2)
+
+> A learner compares arteries and veins using a model of the circulatory system. Which statement correctly describes their difference?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | Arteries carry blood away from the heart, while veins carry blood toward the heart. | This is the main difference between arteries and veins based on the direction of blood flow. |
+| B | Arteries carry blood toward the heart, while veins carry blood away from the heart. | The directions are reversed. |
+| C | Both arteries and veins carry blood only to the lungs. | Arteries and veins transport blood through different parts of the body, not only the lungs. |
+| D | Both arteries and veins carry only oxygen-rich blood. | Not all arteries and veins carry oxygen-rich blood. For example, the pulmonary artery carries oxygen-poor blood, while the pulmonary veins carry oxygen-rich blood. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): This is the main difference between arteries and veins based on the direction of blood flow.
+
+#### Q4 — Assessment item 12 (lesson section 3)
+
+> During a class discussion, the teacher asks the learners to identify the correct sequence of blood circulation. Which sequence shows the correct pathway?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Left side of the heart → Lungs → Right side of the heart → Body | It begins with the left side of the heart instead of the right side. |
+| B | Body → Left side of the heart → Lungs → Right side of the heart | It places the body before the lungs in the circulation sequence. |
+| C | Lungs → Right side of the heart → Body → Left side of the heart | It incorrectly sends blood from the lungs to the right side of the heart. |
+| D ✅ | Right side of the heart → Lungs → Left side of the heart → Body | This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body.
+
+#### Q5 — Assessment item 18 (lesson section 4)
+
+> During a health lesson, the teacher asks learners how to maintain a healthy circulatory system. Which combination of habits is the BEST choice?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Eating salty foods, avoiding exercise, and sleeping late. | Too much salt, lack of exercise, and insufficient sleep can negatively affect health. |
+| B ✅ | Exercising regularly, eating nutritious foods, drinking enough water, and getting sufficient sleep. | These habits support the health of the heart and blood vessels. |
+| C | Drinking sugary beverages and avoiding fruits and vegetables. | Too much sugar and avoiding nutritious foods are not healthy habits. |
+| D | Spending most of the day sitting and avoiding physical activities. | Regular physical activity is important for maintaining a healthy circulatory system. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): These habits support the health of the heart and blood vessels.
+
+<!-- END GENERATED CONTENT -->
+
+### Assessment items not used in the pilot quiz
+
+Items 1, 2, 5, 6, 8–11, 13–17, 19 and 20 are unused. The five chosen items sample the
+brief's four areas: roles of heart, blood and vessels (items 3, 4, 7), the route through the
+lungs and body (item 12), and healthy habits (item 18).
+
+**Item 4 mapping check.** Word lays the options out in two columns
+(`A. Red blood cells … C. Plasma` / `B. White blood cells … D. Platelets`), and the key
+"Correct Answer: D. Platelets" sits in the same paragraph. The letters and the a–d feedback
+order were checked against the Word numbering: display order A–D = Red blood cells, White
+blood cells, Plasma, Platelets, so the answer is index 3. Item 18's options come from an
+auto-numbered upper-letter list; the A–D order was checked the same way (answer B = index 1).
+
+## Illustrations
+
+| Asset | Status |
+| --- | --- |
+| DOCX figures 1–8, the "Journey of Blood" infographic, and the decorative module images | **Not shipped.** No rights or provenance information is recorded in the DOCX, and several look AI-generated. Figure stages are hidden when `figure` is empty. Pending a rights decision |
+| *Follow the blood* diagram | Drawn in code from the four stop names (Lungs at the top, right and left sides of the heart in the middle in front-view orientation, Body at the bottom). No image asset |
+
+## 3D model — `assets/models/heart.glb`
+
+| | |
+| --- | --- |
+| Source | **BodyParts3D 4.0**, `partof_BP3D_4.0_obj_99.zip`, https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/ |
+| Licence | **CC BY-SA 2.1 Japan** — https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en |
+| Required credit | "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan". Shown in the app under the model in the 3D viewer as "3D model: BodyParts3D © DBCLS, CC BY-SA 2.1 JP", and stored in the GLB `asset.copyright` |
+| Redistribution | Allowed, including commercially, with attribution. The GLB is an adaptation, so it must stay CC BY-SA 2.1 JP (share-alike applies to the model, not the app code) |
+| Why this route | No free MCP tool, connector or skill in the session could generate 3-D meshes (only 2-D image generation was available), so a freely licensed anatomical mesh was used |
+| Build | `node scripts/build-heart-model.mjs <objDir> <partof_element_parts.txt> assets/models/heart.glb` (glTF-Transform 4 + meshoptimizer; raw OBJs are not committed) |
+| Geometry | Y-up, metres, origin at the bounding-box centre, anterior faces +Z (front view = body's left on viewer's right). 9 mesh nodes, **19,413 triangles, 351 KB**, no textures (flat PBR colours: right-side chambers blue, left-side red), no compression needed |
+| Representation | The four chambers are the BodyParts3D **cavity** meshes (the blood-filled space of each chamber), so all four are visible without a cut plane. Great vessels are shown as stubs near the heart |
+
+### Part-to-node mapping
+
+| Visible label | GLB node | BodyParts3D element(s) (FMA concept) |
+| --- | --- | --- |
+| Right atrium | `right_atrium` | FJ2424 — Cavity of right atrium |
+| Right ventricle | `right_ventricle` | FJ2423 — Cavity of right ventricle |
+| Left atrium | `left_atrium` | FJ2425 — Cavity of left atrium |
+| Left ventricle | `left_ventricle` | FJ2422 — Cavity of left ventricle |
+| Pulmonary artery | `pulmonary_artery` | FJ2966 pulmonary trunk (FMA8612) + FJ3019, FJ2924 extrapulmonary right/left pulmonary arteries (FMA50872/50873 minus intrapulmonary parts) |
+| Pulmonary veins | `pulmonary_veins` | FJ3020, FJ3040, FJ2925, FJ2933, FJ2944, FJ2950, FJ2955 — extrapulmonary segments of the four pulmonary veins (FMA49914/49911/49916/49913), within 30 mm of the heart |
+| _(unlabelled)_ | `aorta` | FJ3413 ascending aorta, FJ3411 arch of aorta |
+| _(unlabelled)_ | `superior_vena_cava` | FJ3645 |
+| _(unlabelled)_ | `inferior_vena_cava` | FJ3441, clipped to 20 mm below the chambers |
+
+The aorta and venae cavae are shown for anatomical context but aren't labelled, because the
+module has no description of them. `nodeAliases.ts` is empty: node names equal the
+`content.json` names. Each part node's origin is its bounding-box centre, which is where its
+label anchors.
+
+### Model validation
+
+Automated checks (pass): every labelled part's node exists in the GLB
+(`c1Content.test.ts`); the orientation checks on source coordinates hold (left ventricle on
+the body's left, right ventricle anterior, aortic arch superior, IVC inferior); within budget
+(≤ 40k triangles, ≤ 3 MB).
+
+Device results: see [Test results](#test-results).
+
+**Anatomy sign-off: pending.** The reviewer should confirm part identity, orientation, relative
+positions and label accuracy, especially the following:
+- "Pulmonary artery" is labelled on the pulmonary *trunk* plus the proximal right/left
+  pulmonary arteries.
+- Chamber casts may be less familiar to pupils than an external heart.
+- The "Pulmonary artery" / "Pulmonary veins" descriptions come from assessment feedback
+  (items 10 and 11), not the lesson body.
+
+## Build
+
+| | |
+| --- | --- |
+| File | `dist/ar-organ-explorer-1.0-c1-pilot.apk` (git-ignored; 75.6 MB) |
+| SHA-256 | `e9be3d8065f4d7eb7ef09aee610f4eedd2ce1c934d2c38eebdbae9950d3e5fa8` |
+| Variant | `release`, JS bundled (no Metro), ABIs `arm64-v8a` (phones) + `x86_64` (emulator) |
+| Version | versionName `1.0-c1-pilot`, versionCode 2, package `com.arorganexplorer` |
+| Signing | **Debug keystore** (pilot sideload only; distribution signing is still open) |
+| Rebuild | See RUNNING.md → "Release / pilot APK". Needs `CMAKE_VERSION=4.1.2` on Windows |
+
+## Test results
+
+Run on 2026-11-24 from the working tree that becomes the C1 commit.
+
+### Project checks
+
+| Check | Result |
+| --- | --- |
+| `npx tsc --noEmit` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 problems |
+| `npm test -- --runInBand` | ✅ 10 suites, 70 tests. New: C1 content integrity (incl. GLB node presence, item 4 mapping), route activity, body parser, resume selector, results note, migration 002 on real SQLite (`node:sqlite`) |
+| Verbatim check vs DOCX | ✅ 144/144 strings (one joined across a Word paragraph break, see above) |
+
+### Device: Android emulator (not a physical device)
+
+Pixel-class AVD `Medium_Phone_API_37.0`: Android 17 (API 37), x86_64, Google Play image,
+1080×2400 @ 420 dpi (≈ 411 dp wide, matching the 412 dp spec). The **release APK was
+installed and run with airplane mode on and no Metro.**
+
+| # | Check | Result |
+| --- | --- | --- |
+| 1 | Lessons lists only "Circulatory system" ("1 system · 4 lessons"); Home shows 1 tile; Tutor card and Me tab are hidden | ✅ |
+| 2 | Lessons → Circulatory → Organ detail: blurb, stats 3 / 4, six part chips, description swaps, **Start lesson** | ✅ |
+| 3 | Sections 1 → 4 readable; headings, bullets and keyword cards render; scroll resets on each new section | ✅ |
+| 4 | Section 2 → **Open 3D viewer**: real heart renders; labels attach to `right_atrium`, `left_atrium`, `right_ventricle`; licence credit is visible | ✅ |
+| 5 | Viewer: tapping the left-ventricle mesh selects "Left ventricle" and opens the info sheet; drag rotates about Y; Back to parts; chip select ("Pulmonary veins"); Reset; labels hide/show; back returns to the lesson | ✅ |
+| 6 | Activity: **Next section** disabled with hint; wrong tap (Body) shows red stop + "Not quite…"; both routes completed in source order; "Route complete!" ×2, "You followed blood through both routes."; Next unlocks | ✅ |
+| 7 | Resume: at section 4, force-stop + relaunch → Home "CONTINUE 3/4" → opens **Section 4 of 4** | ✅ |
+| 8 | Final section shows **Take the quiz** + **Back to lessons**; Back to lessons → Lessons, progress 4/4, Organ detail now "Read the lesson again" | ✅ |
+| 9 | Re-read from section 1: the saved activity no longer blocks; **Take the quiz** on section 4 opens "Circulatory system quiz · 1 of 5" | ✅ |
+| 10 | Quiz: wrong pick → options lock, NOT QUITE, the option's feedback, then the explanation; 4 correct → **4 / 5**, "Strong work on the circulatory system.", review list, "Quiz starter" badge pill | ✅ |
+| 11 | **Try again** → fresh attempt at 1 of 5; all wrong → 0 / 5, "Worth another look at sections 2, 3 and 4." | ✅ |
+| 12 | Later access: relaunch → **Quiz** tab opens the circulatory quiz | ✅ |
+| 13 | AR tab and **See it in AR** → "AR isn't ready on this device yet." → **Open 3D viewer** works; back returns. No camera prompt | ✅ (fallback only, see blockers) |
+| 14 | 1.3× font scale: Home, Organ detail, lesson, activity diagram and buttons reflow without clipping | ✅ |
+| 15 | Saved data, read from the app's SQLite file after the run (debuggable build installed over the same data): `user_version` 2; `lesson_progress` has exactly one row per section 0–3, and section 3 keeps the timestamp of the first (Back to lessons) completion, not the later Take-the-quiz one; `quiz_attempt` has **2 rows** (4/5 and 0/5), both `question_set = heart:c1`; `app_state` `activity:heart:circulation-routes` set | ✅ |
+| 16 | **Upgrade** from the pre-C1 release (versionCode 1) with old heart progress 2/8 and a 5/5 quiz: `adb install -r` → launches, migration 002 runs, Circulatory shows 0/4 (old sections archived, not miscounted). The archive/quiz-tag SQL is covered by `migrations.test.ts` | ✅ |
+| 17 | Accessibility tree (uiautomator): buttons expose labels and disabled state (Next section `enabled=false` while gated); activity stops are labelled buttons; quiz options are radios; viewer tools have labels | ✅ tree only. **Audible TalkBack pass not done** |
+
+Screenshots are in the session scratchpad and aren't committed. They can be regenerated with
+the walkthrough below.
+
+### Not yet tested
+
+- **Physical, representative school Android device** (low-end, arm64): not available.
+- **ARCore-capable physical device / AR placement**: not available, and AR (M7) isn't built.
+- **Real TalkBack listen-through** of the core flow.
+- **10" tablet** layout.
+
+## Owner test walkthrough (≈ 15 minutes)
+
+1. Copy `dist/ar-organ-explorer-1.0-c1-pilot.apk` to an Android 7+ phone (arm64) and
+   install it (allow "install unknown apps"). If an older build is installed, keep it to test
+   the upgrade, or uninstall it for a clean start.
+2. Turn on **airplane mode**. Open the app.
+3. **Lessons → Circulatory system.** Check the blurb, the 3 / 4 stats, and tap a few part chips.
+4. **Start lesson.** Read sections 1–2. In section 2, tap **Open 3D viewer**: drag to rotate,
+   pinch to scale, tap a chamber or chip, toggle labels, **Reset**, then back.
+5. Section 3: scroll to **Follow the blood**. Try a wrong stop first, then follow both
+   routes. Confirm **Next section** unlocks only afterwards.
+6. On section 4, **swipe the app away** (close it), reopen → Home **Continue** should open
+   section 4.
+7. Choose **Back to lessons** (or **Take the quiz**). The row should read 4/4.
+8. Take the quiz from the **Quiz** tab: get one wrong on purpose, check the feedback, finish,
+   then **Try again**.
+9. Tap the **AR** tab: you should see the "AR isn't ready" message and **Open 3D viewer**.
+10. Optional: Settings → Display → font size to the largest setting, and turn on TalkBack,
+    then repeat steps 3–5.
+
+Please send feedback per step number, plus your device model and Android version.
+
+## Open items and blockers
+
+| # | Item | Type | Owner / next step |
+| --- | --- | --- | --- |
+| 1 | **Science/clinical review** of the lesson excerpts, part descriptions, quiz selection and model (identity, orientation, relative positions, labels). Also flag: "Pulmonary artery" covers the trunk; chamber casts as a representation | **Blocked: reviewer not designated** | Client to name the reviewer; record their approval and date here |
+| 2 | **Teacher review** of the app UI copy listed above, the four-section grouping, the 5-item quiz choice, and grade/curriculum fit | Pending | Teacher reviewer |
+| 3 | **AR placement on an ARCore phone** | **Blocked: no physical device; M7 (ViroReact scene, permissions, ARCore check) not built** | Needs an ARCore device and the go-ahead for M7. Until then every device gets the 3D-viewer fallback |
+| 4 | Physical representative school device run (performance, install size 75.6 MB) | Blocked: no device | Owner pilot |
+| 5 | Audible TalkBack walkthrough; 10" tablet check | Pending | Owner pilot or next session with a device |
+| 6 | DOCX figures (1–8, infographic) not shipped: rights unknown | Pending rights decision | Client to confirm licence or supply cleared art |
+| 7 | 3D viewer: the "Left atrium" label anchors on a posterior chamber, so in the default front view its leader line points at structures in front of it. The IVC's clipped lower edge is jagged | Cosmetic, model | Fix after reviewer feedback (e.g. a front-facing anchor empty or a capped IVC) |
+| 8 | Organ detail and lesson figure stages have no model render (pre-existing M4 placeholder; empty stages are hidden in the lesson) | Pending design decision | Could show a static render of `heart.glb` |
+| 9 | "Hi, Ana" greeting is prototype copy | Pre-existing | Owner decision |
+| 10 | Placeholder GLBs for the five unpublished topics are still packaged (registry needs static requires), but no pilot path reaches them | Audit note | Removed or replaced as C2–C6 land |
+| 11 | Release is signed with the debug keystore | Blocker for distribution only | Configure local release signing before any store/MDM release |
+| 12 | Owner approval of C1 before starting C2 (Respiratory) | **Waiting** | Owner |

@@ -16,6 +16,24 @@ export function getContinueRatio(
   return { completed, total: totalLessons, ratio };
 }
 
+/**
+ * Section the lesson should resume at: the first section not yet completed. When every
+ * section is done the pupil starts again from the first one.
+ */
+export function getFirstUnfinishedSection(
+  organId: string,
+  progressRows: LessonProgressRow[],
+  sectionCount: number,
+): number {
+  const done = new Set(
+    progressRows.filter(row => row.organ_id === organId).map(row => row.section_index),
+  );
+  for (let index = 0; index < sectionCount; index++) {
+    if (!done.has(index)) return index;
+  }
+  return 0;
+}
+
 export function getContinueBarPercent(ratio: number): number {
   return Math.max(ratio * 100, 4);
 }

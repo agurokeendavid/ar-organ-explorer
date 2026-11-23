@@ -8,6 +8,7 @@ import { HomeScreen } from '../../screens/Home/HomeScreen';
 import { LessonsScreen } from '../../screens/Lessons/LessonsScreen';
 import { ProgressScreen } from '../../screens/Progress/ProgressScreen';
 import { colors, textStyles } from '../../theme/tokens';
+import { SHOW_UNFINISHED_SCREENS } from '../pilot';
 import { useActiveOrgan } from '../providers/ActiveOrganProvider';
 import { RootStackParamList, TabParamList } from './types';
 
@@ -90,11 +91,13 @@ export function TabNavigator() {
           },
         }}
       />
-      <Tab.Screen
-        name="MeTab"
-        component={ProgressScreen}
-        options={{ tabBarLabel: 'Me', tabBarIcon: renderMeIcon }}
-      />
+      {SHOW_UNFINISHED_SCREENS ? (
+        <Tab.Screen
+          name="MeTab"
+          component={ProgressScreen}
+          options={{ tabBarLabel: 'Me', tabBarIcon: renderMeIcon }}
+        />
+      ) : null}
     </Tab.Navigator>
   );
 }

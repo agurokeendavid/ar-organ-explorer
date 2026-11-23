@@ -7,13 +7,15 @@ import { Icon } from '../../components/Icon';
 import { ProgressBar } from '../../components/ProgressBar';
 import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { TabScreenProps } from '../../app/navigation/types';
-import { content } from '../../data/content';
+import { getPublishedOrgans } from '../../data/content';
 import { getOrganProgressList, OrganProgress } from '../../features/lessons/organProgress';
 import { colors, fontFamily, radius, spacing, textStyles } from '../../theme/tokens';
 
 type Filter = 'all' | 'started' | 'finished';
 
-const totalLessons = content.organs.reduce((sum, organ) => sum + organ.totalLessons, 0);
+const publishedOrgans = getPublishedOrgans();
+const totalLessons = publishedOrgans.reduce((sum, organ) => sum + organ.totalLessons, 0);
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function matchesFilter(organProgress: OrganProgress, filter: Filter): boolean {
   if (filter === 'started') {
@@ -54,7 +56,7 @@ export function LessonsScreen({ navigation }: TabScreenProps<'LessonsTab'>) {
       <View style={styles.header}>
         <Text style={[textStyles.h2, styles.heading]}>Lessons</Text>
         <Text style={[textStyles.meta, styles.headingMeta]}>
-          {content.organs.length} systems · {totalLessons} lessons
+          {plural(publishedOrgans.length, 'system')} · {plural(totalLessons, 'lesson')}
         </Text>
       </View>
 

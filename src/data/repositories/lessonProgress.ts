@@ -1,13 +1,17 @@
 import { getDb } from '../db';
 import { LessonProgressRow } from '../selectors';
 
+/**
+ * Records a section as finished. A section is recorded once: finishing it again (re-reading,
+ * or either final action on the last section) keeps the first completion.
+ */
 export function markSectionComplete(
   organId: string,
   sectionIndex: number,
   completedAt: number = Date.now(),
 ): void {
   getDb().execute(
-    'INSERT OR REPLACE INTO lesson_progress (organ_id, section_index, completed_at) VALUES (?, ?, ?);',
+    'INSERT OR IGNORE INTO lesson_progress (organ_id, section_index, completed_at) VALUES (?, ?, ?);',
     [organId, sectionIndex, completedAt],
   );
 }

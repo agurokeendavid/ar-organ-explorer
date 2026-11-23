@@ -1,17 +1,32 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../components/Button';
 import { PartChip } from '../../components/PartChip';
 import { ScreenBackHeader } from '../../components/ScreenBackHeader';
 import { RootStackScreenProps } from '../../app/navigation/types';
-import { getOrgan } from '../../data/content';
+import { getOrgan, getSections } from '../../data/content';
+import { getProgressForOrgan } from '../../data/repositories/lessonProgress';
+import { getFirstUnfinishedSection } from '../../data/selectors';
 import { colors, fontFamily, radius, spacing, textStyles } from '../../theme/tokens';
 
 export function OrganDetailScreen({ route, navigation }: RootStackScreenProps<'OrganDetail'>) {
   const { organId, partName } = route.params;
   const organ = getOrgan(organId);
   const [selectedPart, setSelectedPart] = useState(partName ?? organ?.parts[0]?.name);
+  const sectionCount = getSections(organId).length;
+  const [lesson, setLesson] = useState({ completed: 0, resumeAt: 0 });
+
+  useFocusEffect(
+    useCallback(() => {
+      const rows = getProgressForOrgan(organId).filter(row => row.section_index < sectionCount);
+      setLesson({
+        completed: rows.length,
+        resumeAt: getFirstUnfinishedSection(organId, rows, sectionCount),
+      });
+    }, [organId, sectionCount]),
+  );
 
   if (!organ) {
     return null;
@@ -53,16 +68,31 @@ export function OrganDetailScreen({ route, navigation }: RootStackScreenProps<'O
         <Text style={[textStyles.bodyLg, styles.partDescription]}>{activePart.description}</Text>
 
         <View style={styles.actions}>
-          <Button
-            label="See it in AR"
-            onPress={() => navigation.navigate('ARScan', { organId: organ.id })}
-          />
+          {sectionCount > 0 ? (
+            <Button
+              label={
+                lesson.completed === 0
+                  ? 'Start lesson'
+                  : lesson.completed >= sectionCount
+                    ? 'Read the lesson again'
+                    : 'Continue lesson'
+              }
+              onPress={() =>
+                navigation.navigate('Lesson', { organId: organ.id, sectionIndex: lesson.resumeAt })
+              }
+            />
+          ) : null}
           <Button
             label="Open 3D viewer"
             variant="ghost"
             onPress={() =>
               navigation.navigate('Viewer', { organId: organ.id, partName: activePart.name })
             }
+          />
+          <Button
+            label="See it in AR"
+            variant="ghost"
+            onPress={() => navigation.navigate('ARScan', { organId: organ.id })}
           />
         </View>
       </ScrollView>

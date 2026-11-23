@@ -22,10 +22,18 @@ function runMigrations(db: NitroSQLiteConnection): void {
     .sort((a, b) => a.version - b.version);
 
   for (const migration of pending) {
-    for (const statement of migration.statements) {
-      db.execute(statement);
+    // One transaction per migration, so a failed step never leaves half-migrated data.
+    db.execute('BEGIN;');
+    try {
+      for (const statement of migration.statements) {
+        db.execute(statement);
+      }
+      db.execute(`PRAGMA user_version = ${migration.version};`);
+      db.execute('COMMIT;');
+    } catch (error) {
+      db.execute('ROLLBACK;');
+      throw error;
     }
-    db.execute(`PRAGMA user_version = ${migration.version};`);
   }
 }
 

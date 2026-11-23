@@ -2,6 +2,7 @@ import {
   getContinueBarPercent,
   getContinueRatio,
   getDayStreak,
+  getFirstUnfinishedSection,
   getLessonsFinishedCount,
   getOrgansInArCount,
   getQuizzesTakenCount,
@@ -107,5 +108,28 @@ describe('getDayStreak', () => {
   it('stops counting at the first gap', () => {
     const timestamps = [timestampFor(now, 0), timestampFor(now, 1), timestampFor(now, 3)];
     expect(getDayStreak(timestamps, now)).toBe(2);
+  });
+});
+
+describe('getFirstUnfinishedSection', () => {
+  const row = (organ_id: string, section_index: number) => ({ organ_id, section_index, completed_at: 1 });
+
+  it('starts at section 0 with no progress', () => {
+    expect(getFirstUnfinishedSection('heart', [], 4)).toBe(0);
+  });
+
+  it('resumes at the first gap, not the completed count', () => {
+    const rows = [row('heart', 0), row('heart', 2), row('lungs', 1)];
+    expect(getFirstUnfinishedSection('heart', rows, 4)).toBe(1);
+  });
+
+  it('ignores rows beyond the published section count', () => {
+    const rows = [row('heart', 0), row('heart', 1), row('heart', 2), row('heart', 7)];
+    expect(getFirstUnfinishedSection('heart', rows, 4)).toBe(3);
+  });
+
+  it('starts again from section 0 when everything is done', () => {
+    const rows = [0, 1, 2, 3].map(i => row('heart', i));
+    expect(getFirstUnfinishedSection('heart', rows, 4)).toBe(0);
   });
 });

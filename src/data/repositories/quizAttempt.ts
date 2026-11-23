@@ -7,10 +7,11 @@ export function recordQuizAttempt(
   total: number,
   answers: number[],
   takenAt: number = Date.now(),
+  questionSet: string = `${organId}:legacy`,
 ): void {
   getDb().execute(
-    'INSERT INTO quiz_attempt (organ_id, score, total, answers, taken_at) VALUES (?, ?, ?, ?, ?);',
-    [organId, score, total, JSON.stringify(answers), takenAt],
+    'INSERT INTO quiz_attempt (organ_id, score, total, answers, taken_at, question_set) VALUES (?, ?, ?, ?, ?, ?);',
+    [organId, score, total, JSON.stringify(answers), takenAt, questionSet],
   );
 }
 

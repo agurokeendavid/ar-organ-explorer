@@ -8,6 +8,7 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { SectionHeader } from '../../components/SectionHeader';
 import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { TabScreenProps } from '../../app/navigation/types';
+import { SHOW_UNFINISHED_SCREENS } from '../../app/pilot';
 import { getOrganProgress, getOrganProgressList, OrganProgress } from '../../features/lessons/organProgress';
 import { colors, radius, spacing, textStyles } from '../../theme/tokens';
 
@@ -51,12 +52,14 @@ export function HomeScreen({ navigation }: TabScreenProps<'HomeTab'>) {
             </Text>
             <Text style={[textStyles.h2, styles.greeting]}>Hi, Ana</Text>
           </View>
-          <Pressable
-            style={styles.profileButton}
-            onPress={() => navigation.navigate('MeTab')}
-          >
-            <Icon name="person" size={22} color={colors.primary.default} />
-          </Pressable>
+          {SHOW_UNFINISHED_SCREENS ? (
+            <Pressable
+              style={styles.profileButton}
+              onPress={() => navigation.navigate('MeTab')}
+            >
+              <Icon name="person" size={22} color={colors.primary.default} />
+            </Pressable>
+          ) : null}
         </View>
 
         <View style={styles.body}>
@@ -65,7 +68,7 @@ export function HomeScreen({ navigation }: TabScreenProps<'HomeTab'>) {
               onPress={() =>
                 navigation.navigate('Lesson', {
                   organId: continueOrgan.organ.id,
-                  sectionIndex: continueOrgan.completed,
+                  sectionIndex: continueOrgan.resumeAt,
                 })
               }
               style={styles.continueCard}
@@ -102,18 +105,20 @@ export function HomeScreen({ navigation }: TabScreenProps<'HomeTab'>) {
             <Icon name="chevron-right" size={24} color={colors.text.onDark} />
           </Pressable>
 
-          <Pressable style={styles.tutorCard} onPress={() => navigation.navigate('Tutor')}>
-            <View style={styles.tutorWell}>
-              <Icon name="smart-toy" size={22} color={colors.primary.default} />
-            </View>
-            <View style={styles.tutorDetails}>
-              <Text style={textStyles.titleRow}>Ask the Tutor</Text>
-              <Text style={[textStyles.bodySm, styles.tutorBody]}>
-                Answers saved on this device
-              </Text>
-            </View>
-            <Icon name="chevron-right" size={24} color={colors.text.muted} />
-          </Pressable>
+          {SHOW_UNFINISHED_SCREENS ? (
+            <Pressable style={styles.tutorCard} onPress={() => navigation.navigate('Tutor')}>
+              <View style={styles.tutorWell}>
+                <Icon name="smart-toy" size={22} color={colors.primary.default} />
+              </View>
+              <View style={styles.tutorDetails}>
+                <Text style={textStyles.titleRow}>Ask the Tutor</Text>
+                <Text style={[textStyles.bodySm, styles.tutorBody]}>
+                  Answers saved on this device
+                </Text>
+              </View>
+              <Icon name="chevron-right" size={24} color={colors.text.muted} />
+            </Pressable>
+          ) : null}
 
           <SectionHeader
             title="Organ systems"

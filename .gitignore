@@ -67,3 +67,5 @@ desktop.ini
 
 # Custom Files
 docs/AR CONTENTS/*
+# Local build outputs handed to testers (never commit APKs)
+/dist/

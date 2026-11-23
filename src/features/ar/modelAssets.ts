@@ -1,7 +1,8 @@
 // Bundled organ models, keyed by the `model` filename in data/content.json.
-// Metro needs static requires, so every file is listed here. The current files are
-// generated placeholders (scripts/make-placeholder-models.mjs); replace a file in
-// assets/models with a real GLB of the same name and node names — no code change.
+// Metro needs static requires, so every file is listed here. heart.glb is the real C1 model
+// (scripts/build-heart-model.mjs, BodyParts3D CC BY-SA 2.1 JP); the others are still
+// generated placeholders (scripts/make-placeholder-models.mjs) for unpublished topics.
+// Replace a file in assets/models with a real GLB of the same name and node names.
 
 const modelSources: Record<string, number> = {
   'heart.glb': require('../../../assets/models/heart.glb'),

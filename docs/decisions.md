@@ -37,6 +37,8 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 
 ## Placeholder models (M6)
 
+- **Update (C1):** `heart.glb` is now a real anatomical model (see "C1 heart model" below).
+  The other five remain placeholders and are not shown in the pilot catalog.
 - `assets/models/*.glb` are **generated placeholders** (`scripts/make-placeholder-models.mjs`).
   Each one is a translucent body plus one sphere per part, and each sphere's node is named by
   its `content.json` `node`. They are not anatomy and must be replaced before release.
@@ -67,3 +69,39 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 ## Build environment (Windows)
 
 - Native builds need Windows long paths plus CMake ≥ 3.31 (ninja ≥ 1.12). See RUNNING.md.
+
+## C1 heart model (Circulatory pilot)
+
+- **Source:** BodyParts3D 4.0 (`partof_BP3D_4.0_obj_99.zip`), © The Database Center for Life
+  Science (DBCLS), **CC BY-SA 2.1 JP**. No free MCP/connector in the session could generate
+  meshes (only 2-D image tools were available), so a freely licensed mesh was used.
+- **Build:** `scripts/build-heart-model.mjs` (glTF-Transform + meshoptimizer, dev-only deps)
+  turns the chamber-cavity and great-vessel OBJs into a Y-up, metre-scale, centred GLB with
+  one mesh node per part, named with the `content.json` `node` (so `nodeAliases.ts` stays
+  empty). Each part node sits at its own bbox centre because labels anchor at node origins.
+- **Chambers are cavity casts** (BodyParts3D "Cavity of right atrium" etc.), not walls: this
+  shows all four chambers without a cut plane. 19,413 triangles, 351 KB, no texture.
+- **No mesh compression:** the uncompressed file is 351 KB (budget 3 MB), so Draco/meshopt
+  was skipped to avoid an extra decoder dependency in Filament and ViroReact.
+- **Licence obligations:** the GLB is an adaptation, so it is CC BY-SA 2.1 JP too. The
+  credit is shown under the model in the 3D viewer (`organ.modelCredit`) and recorded in
+  `docs/content-delivery/01-circulatory.md`. App code is not affected by share-alike.
+
+## Content-driven pilot catalog (C1)
+
+- Only organs with an entry in `content.json` → `contentVersion` are listed to pupils
+  (`getPublishedOrgans`). Unfinished milestone screens (Tutor/M9, Progress/M8) are hidden
+  in release builds via `src/app/pilot.ts`, and are still reachable in debug builds.
+- AR (M7) isn't built. `ARScanScreen` shows the spec's "unsupported" state with the 3D
+  viewer for every device, and requests no camera permission.
+
+## Lesson progress semantics (C1)
+
+- `markSectionComplete` is `INSERT OR IGNORE`: a section is recorded once and keeps its
+  first completion time, whichever final action (Take the quiz / Back to lessons) is used.
+- Resume opens the **first unfinished** section, not `completed count`.
+- Migration 002 archives the legacy heart completions (`lesson_progress_archive`), because
+  the old four sections don't match the new ones. It also adds `quiz_attempt.question_set`
+  (`heart:c1` for new attempts, `<organ>:legacy` for old ones), so stored positional
+  answers stay interpretable. Badges already earned are kept.
+- Migrations now run inside a transaction each.

@@ -22,6 +22,9 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
         onPressOut={disabled ? undefined : onPressOut}
         android_ripple={undefined}
         disabled={disabled}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ disabled }}
         style={({ pressed }) => [
           styles.base,
           variant === 'primary' && styles.primary,

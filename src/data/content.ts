@@ -7,19 +7,32 @@ export type Organ = {
   name: string;
   system: string;
   model: string;
+  /** Attribution the model's licence requires; shown with the model. */
+  modelCredit?: string;
   blurb: string;
   lessonTitle: string;
   totalLessons: number;
-  stats: { value: string; label: string }[];
-  parts: { name: string; description: string; node?: string }[];
+  stats: { value: string; label: string; source?: string }[];
+  parts: { name: string; description: string; node?: string; source?: string }[];
 };
 
+/**
+ * `body` paragraphs are separated by a blank line. Within a paragraph, a line starting
+ * with "• " is a list item and a paragraph starting with "### " is a sub-heading.
+ * Empty `keyword`/`figure` means the section has none.
+ */
 export type Section = {
   title: string;
   body: string;
   keyword: string;
   definition: string;
   figure: string;
+  /** Id of an activity in `content.activities[organId]` shown at the end of the section. */
+  activity?: string;
+  /** Offer the organ's 3D viewer from this section. */
+  showModel?: boolean;
+  /** Source document › heading / figure, for reviewers. Never rendered. */
+  source?: string;
 };
 
 export type Question = {
@@ -27,6 +40,29 @@ export type Question = {
   options: string[];
   answer: number;
   why: string;
+  /** Per-option feedback, same order as `options`. */
+  feedback?: string[];
+  /** Zero-based lesson section the question draws on (for the results note). */
+  section?: number;
+  source?: string;
+};
+
+export type RouteStep = { stop: string; text: string[] };
+export type ActivityRoute = { name: string; intro: string; steps: RouteStep[] };
+
+/** Tap-through route activity: the pupil taps each next stop along every route. */
+export type RouteActivity = {
+  id: string;
+  title: string;
+  instructions: string;
+  tryAgain: string;
+  routeDone: string;
+  allDone: string;
+  /** Shown under the disabled "Next section" button until the activity is done. */
+  continueHint: string;
+  stops: string[];
+  routes: ActivityRoute[];
+  source?: string;
 };
 
 export type Badge = { key: string; name: string; icon: string };
@@ -38,6 +74,9 @@ export type Content = {
   quiz: Record<string, Question[]>;
   tutor: { q: string; a: string }[];
   badges: { earned: Badge[]; locked: LockedBadge[] };
+  activities?: Record<string, RouteActivity>;
+  /** Organs whose reviewed content is published, keyed by organ id → content version. */
+  contentVersion?: Record<string, string>;
   demoProgress?: Record<string, number>;
 };
 
@@ -53,4 +92,20 @@ export function getSections(organId: string): Section[] {
 
 export function getQuestions(organId: string): Question[] {
   return content.quiz[organId] ?? [];
+}
+
+export function getActivity(organId: string, activityId: string): RouteActivity | undefined {
+  const activity = content.activities?.[organId];
+  return activity?.id === activityId ? activity : undefined;
+}
+
+/** Question-set version stored with each quiz attempt, so old positional answers stay interpretable. */
+export function getQuestionSetVersion(organId: string): string {
+  return `${organId}:${content.contentVersion?.[organId] ?? 'legacy'}`;
+}
+
+/** Topics shown to pupils: only those with published (reviewed-source) content. */
+export function getPublishedOrgans(): Organ[] {
+  const published = content.contentVersion ?? {};
+  return content.organs.filter(organ => organ.id in published);
 }

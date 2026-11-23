@@ -136,6 +136,24 @@ Use `am start`, not `monkey`, to relaunch — `monkey` redelivers an intent
 to an already-running (possibly broken) instance instead of giving you a
 fresh JS context.
 
+## Release / pilot APK (no Metro)
+
+Builds a self-contained APK with the JS bundle and models inside, for phones (arm64) and
+the emulator (x86_64). It uses the debug signing config — fine for a pilot sideload, not for
+store distribution (see `docs/08-content-update.md` → Android deployment readiness).
+
+```bash
+export CMAKE_VERSION=4.1.2   # react-native-nitro-sqlite otherwise pins CMake 3.22.1, whose
+                             # ninja loops ("build.ninja still dirty") on long Windows paths
+cd android
+./gradlew.bat app:assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+# → android/app/build/outputs/apk/release/app-release.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+If an earlier attempt failed without `CMAKE_VERSION`, delete
+`node_modules/react-native-nitro-sqlite/android/.cxx/RelWithDebInfo` first.
+
 ## Known gotchas (hit these already, fixed for good — but if history repeats)
 
 - **First bundle build is slow.** Metro has to crawl and transform the

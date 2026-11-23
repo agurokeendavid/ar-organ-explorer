@@ -1,23 +1,55 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '../../components/Button';
 import { ScreenBackHeader } from '../../components/ScreenBackHeader';
+import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { RootStackScreenProps } from '../../app/navigation/types';
-import { getOrgan, getSections } from '../../data/content';
+import { getActivity, getOrgan, getQuestions, getSections } from '../../data/content';
+import {
+  isActivityComplete,
+  markActivityComplete,
+} from '../../data/repositories/activityProgress';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { markSectionComplete } from '../../data/repositories/lessonProgress';
+import { LessonBody } from '../../features/lessons/LessonBody';
+import { RouteActivityCard } from '../../features/lessons/RouteActivityCard';
 import { colors, radius, spacing, textStyles } from '../../theme/tokens';
 
 export function LessonScreen({ route, navigation }: RootStackScreenProps<'Lesson'>) {
   const { organId, sectionIndex: initialSectionIndex = 0 } = route.params;
   const organ = getOrgan(organId);
   const sections = getSections(organId);
+  const hasQuiz = getQuestions(organId).length > 0;
+  const { setActiveOrganId } = useActiveOrgan();
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [sectionIndex, setSectionIndex] = useState(
     Math.min(Math.max(initialSectionIndex, 0), Math.max(sections.length - 1, 0)),
   );
 
-  if (!organ || sections.length === 0) {
+  const section = sections[sectionIndex];
+  const activity = section?.activity ? getActivity(organId, section.activity) : undefined;
+  const [activityDone, setActivityDone] = useState(false);
+  const [activityDoneBefore, setActivityDoneBefore] = useState(false);
+
+  useEffect(() => {
+    setActiveOrganId(organId);
+  }, [organId, setActiveOrganId]);
+
+  useEffect(() => {
+    const done = activity ? isActivityComplete(organId, activity.id) : false;
+    setActivityDone(done);
+    setActivityDoneBefore(done);
+  }, [organId, activity]);
+
+  const handleActivityComplete = useCallback(() => {
+    if (!activity) return;
+    markActivityComplete(organId, activity.id);
+    setActivityDone(true);
+  }, [organId, activity]);
+
+  if (!organ || !section) {
     return (
       <SafeAreaView style={styles.root} edges={['top']}>
         <ScreenBackHeader title="Lesson" onBack={() => navigation.goBack()} />
@@ -31,18 +63,29 @@ export function LessonScreen({ route, navigation }: RootStackScreenProps<'Lesson
     );
   }
 
-  const section = sections[sectionIndex];
   const isLastSection = sectionIndex === sections.length - 1;
+  const blockedByActivity = !!activity && !activityDone;
 
-  const advance = () => {
+  const completeSection = () => {
+    // INSERT OR IGNORE: the section is recorded once, whichever final action is used.
     markSectionComplete(organ.id, sectionIndex);
     evaluateAndPersistBadges();
+  };
 
-    if (isLastSection) {
-      navigation.navigate('Quiz', { organId: organ.id });
-    } else {
-      setSectionIndex(sectionIndex + 1);
-    }
+  const goToNextSection = () => {
+    completeSection();
+    setSectionIndex(sectionIndex + 1);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+
+  const takeQuiz = () => {
+    completeSection();
+    navigation.navigate('Quiz', { organId: organ.id });
+  };
+
+  const backToLessons = () => {
+    completeSection();
+    navigation.navigate('Tabs', { screen: 'LessonsTab' });
   };
 
   return (
@@ -53,7 +96,11 @@ export function LessonScreen({ route, navigation }: RootStackScreenProps<'Lesson
         onBack={() => navigation.goBack()}
       />
 
-      <View style={styles.stepBars}>
+      <View
+        style={styles.stepBars}
+        accessible
+        accessibilityLabel={`Section ${sectionIndex + 1} of ${sections.length}`}
+      >
         {sections.map((_, index) => (
           <View
             key={index}
@@ -62,18 +109,55 @@ export function LessonScreen({ route, navigation }: RootStackScreenProps<'Lesson
         ))}
       </View>
 
-      <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.figureStage} />
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.body}>
+        {section.figure ? <View style={styles.figureStage} /> : null}
 
-        <Text style={textStyles.h1}>{section.title}</Text>
-        <Text style={[textStyles.bodyLg, styles.sectionBody]}>{section.body}</Text>
+        <Text style={textStyles.h1} accessibilityRole="header">
+          {section.title}
+        </Text>
+        <LessonBody body={section.body} />
 
-        <View style={styles.keywordCard}>
-          <Text style={textStyles.labelStrong}>{section.keyword}</Text>
-          <Text style={[textStyles.bodySm, styles.keywordDefinition]}>{section.definition}</Text>
-        </View>
+        {section.keyword ? (
+          <View style={styles.keywordCard}>
+            <Text style={textStyles.labelStrong}>{section.keyword}</Text>
+            <Text style={[textStyles.bodySm, styles.keywordDefinition]}>{section.definition}</Text>
+          </View>
+        ) : null}
 
-        <Button label={isLastSection ? 'Take the quiz' : 'Next section'} onPress={advance} />
+        {section.showModel ? (
+          <Button
+            label="Open 3D viewer"
+            variant="ghost"
+            onPress={() => navigation.navigate('Viewer', { organId: organ.id })}
+          />
+        ) : null}
+
+        {activity ? (
+          <RouteActivityCard
+            key={`${organ.id}:${activity.id}`}
+            activity={activity}
+            previouslyCompleted={activityDoneBefore}
+            onComplete={handleActivityComplete}
+          />
+        ) : null}
+
+        {isLastSection ? (
+          <View style={styles.finalActions}>
+            {hasQuiz ? <Button label="Take the quiz" onPress={takeQuiz} /> : null}
+            <Button
+              label="Back to lessons"
+              variant={hasQuiz ? 'ghost' : 'primary'}
+              onPress={backToLessons}
+            />
+          </View>
+        ) : (
+          <View style={styles.finalActions}>
+            {blockedByActivity ? (
+              <Text style={[textStyles.bodySm, styles.hint]}>{activity.continueHint}</Text>
+            ) : null}
+            <Button label="Next section" onPress={goToNextSection} disabled={blockedByActivity} />
+          </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -123,9 +207,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: colors.surface.sunken,
   },
-  sectionBody: {
-    color: colors.text.body,
-  },
   keywordCard: {
     backgroundColor: colors.surface.default,
     borderWidth: 1,
@@ -136,5 +217,12 @@ const styles = StyleSheet.create({
   },
   keywordDefinition: {
     color: colors.text.secondary,
+  },
+  finalActions: {
+    gap: spacing[10],
+  },
+  hint: {
+    color: colors.text.secondary,
+    textAlign: 'center',
   },
 });

@@ -5,7 +5,7 @@ import { Button } from '../../components/Button';
 import { ProgressBar } from '../../components/ProgressBar';
 import { ScreenBackHeader } from '../../components/ScreenBackHeader';
 import { RootStackScreenProps } from '../../app/navigation/types';
-import { getOrgan, getQuestions } from '../../data/content';
+import { getOrgan, getQuestions, getQuestionSetVersion } from '../../data/content';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { recordQuizAttempt } from '../../data/repositories/quizAttempt';
 import { colors, radius, spacing, textStyles } from '../../theme/tokens';
@@ -63,7 +63,14 @@ export function QuizScreen({ route, navigation }: RootStackScreenProps<'Quiz'>) 
     finalAnswers[questionIndex] = picked;
     const score = finalAnswers.filter((answer, i) => answer === questions[i].answer).length;
 
-    recordQuizAttempt(organ.id, score, questions.length, finalAnswers.map(a => a ?? -1));
+    recordQuizAttempt(
+      organ.id,
+      score,
+      questions.length,
+      finalAnswers.map(a => a ?? -1),
+      Date.now(),
+      getQuestionSetVersion(organ.id),
+    );
     const newBadgeKeys = evaluateAndPersistBadges();
 
     navigation.replace('Results', { organId: organ.id, answers: finalAnswers, newBadgeKeys });
@@ -96,6 +103,8 @@ export function QuizScreen({ route, navigation }: RootStackScreenProps<'Quiz'>) 
               <Pressable
                 key={option}
                 disabled={checked}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: isPicked, disabled: checked }}
                 onPress={() => setPicked(index)}
                 style={[
                   styles.option,
@@ -119,7 +128,7 @@ export function QuizScreen({ route, navigation }: RootStackScreenProps<'Quiz'>) 
         </View>
 
         {checked ? (
-          <View>
+          <View accessibilityLiveRegion="polite">
             <Text
               style={[
                 textStyles.metaStrong,
@@ -128,6 +137,11 @@ export function QuizScreen({ route, navigation }: RootStackScreenProps<'Quiz'>) 
             >
               {isCorrect ? 'CORRECT' : 'NOT QUITE'}
             </Text>
+            {!isCorrect && picked !== null && question.feedback?.[picked] ? (
+              <Text style={[textStyles.bodySm, styles.explanation]}>
+                {question.feedback[picked]}
+              </Text>
+            ) : null}
             <Text style={[textStyles.bodySm, styles.explanation]}>{question.why}</Text>
           </View>
         ) : null}
