@@ -1,5 +1,5 @@
 // postinstall: react-native-filament 1.11 calls InteractionManager.runAfterInteractions, but
-// InteractionManager was removed in React Native 0.87 and now throws on access. Swap in
+// InteractionManager was removed in React Native 0.87 (still gone in 0.88) and throws on access. Swap in
 // requestIdleCallback, RN's recommended replacement, in every build of the helper Metro
 // may resolve. This is idempotent and a no-op once Filament ships a fix. See docs/decisions.md.
 

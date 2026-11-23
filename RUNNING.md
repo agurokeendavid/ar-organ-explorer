@@ -181,7 +181,7 @@ After editing `babel.config.js` or `metro.config.js`, restart Metro with
 `npx react-native start --reset-cache`, otherwise stale transforms are served.
 
 `npm install` runs `scripts/patch-filament.mjs` (postinstall), which patches
-react-native-filament for RN 0.87. If you see `InteractionManager has been
+react-native-filament for RN 0.87+. If you see `InteractionManager has been
 removed from react-native core`, the patch didn't run — run
 `node scripts/patch-filament.mjs` and reload. See `docs/decisions.md`.
 

@@ -6,10 +6,12 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 
 - **Choice:** the non-AR 3D viewer uses `react-native-filament` 1.11 (+ its peer
   `react-native-worklets-core`), not ViroReact's `ViroSceneNavigator`.
-- **Why:** no published `@reactvision/react-viro` release supports this project's React Native
-  0.87 (3.1.x pins RN 0.86, 3.2.x pins RN 0.88). `docs/04-ar-and-3d.md` allows Filament for the
-  viewer. AR (M7) still needs ViroReact, so M7 must resolve the RN version first, either by
-  upgrading RN to a Viro-supported version or by waiting for a release that supports 0.87.
+- **Why:** M6 was built on React Native 0.87, and no `@reactvision/react-viro` release supported
+  it (3.1.x pins RN 0.86, 3.2.x pins RN 0.88). `docs/04-ar-and-3d.md` allows Filament for the
+  viewer.
+- **RN 0.88 upgrade:** the project then moved to RN 0.88.1 so that M7 can use ViroReact
+  3.2.x. The viewer stays on Filament because it works and is verified. Moving it onto Viro's
+  non-AR scene in M7 is optional, not required.
 - **What is shared with AR:** everything that isn't rendering lives in `src/features/ar/`
   as plain TypeScript, including transform rules (`transform.ts`), label resolution
   (`labels.ts`), node aliases (`nodeAliases.ts`), `ControlBar`, `LabelOverlay` and
@@ -27,7 +29,8 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   project's `ndkVersion`. Filament and worklets-core don't pin one, so they built with the
   newest installed NDK (28) and crashed at load with `UnsatisfiedLinkError:
   __cxa_init_primary_exception`, because the app ships NDK 27's `libc++_shared.so`.
-- **RN 0.87 patch:** Filament 1.11 calls `InteractionManager`, which RN 0.87 removed.
+- **RN 0.87+ patch:** Filament 1.11 calls `InteractionManager`, which RN 0.87 removed (still
+  removed in 0.88).
   `scripts/patch-filament.mjs` runs on `postinstall` and swaps in `requestIdleCallback`.
   Drop the script once Filament ships a fix. (`patch-package` couldn't diff the ~340 MB
   package.)
