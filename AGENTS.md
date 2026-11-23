@@ -98,6 +98,9 @@ assets/
 
 ## Working method
 
+- For the six-source content update, finish the Circulatory pilot (C1) end to end and
+  hand it to the project owner for testing. Start C2 or later only after the owner
+  explicitly approves C1. Follow the [pilot checklist](docs/08-content-update.md#circulatory-pilot-checkpoint).
 - Work one milestone at a time from `docs/07-build-plan.md`. Do not start a milestone whose
   dependencies are unbuilt.
 - Before writing a screen, open the standalone prototype and click through that screen's states.
