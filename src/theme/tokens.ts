@@ -37,6 +37,16 @@ export const colors = {
   accent: {
     ar: '#d9822b',
   },
+  /** 3D stage radial gradient (prototype: radial-gradient(120% 100% at 50% 30%, inner 0%, outer 72%)). */
+  stage: {
+    inner: '#eef2fb',
+    outer: '#f8f9fb',
+  },
+  /** Part-label pill + leader line (docs/02-screens.md §7). */
+  label: {
+    bg: 'rgba(255,255,255,0.92)',
+    line: 'rgba(35,38,46,0.55)',
+  },
   success: {
     default: '#2f8f5b',
     bg: '#eef7f1',

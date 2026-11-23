@@ -3,5 +3,9 @@ module.exports = {
   transformIgnorePatterns: [
     'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-gesture-handler|react-native-reanimated|react-native-screens|react-native-safe-area-context|react-native-worklets|react-native-vector-icons|@react-navigation)/)',
   ],
+  moduleNameMapper: {
+    // Bundled organ models resolve to an asset id at runtime; any number works in tests.
+    '\\.glb$': '<rootDir>/__mocks__/glbAsset.js',
+  },
   setupFiles: ['react-native-gesture-handler/jestSetup'],
 };

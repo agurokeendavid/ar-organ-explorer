@@ -19,3 +19,15 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// Native libraries that don't pin an NDK (react-native-filament, react-native-worklets-core)
+// otherwise compile with the newest installed NDK, whose libc++ symbols are missing from the
+// libc++_shared.so packaged with the app (built from ndkVersion above). The result is an
+// UnsatisfiedLinkError such as "__cxa_init_primary_exception" at runtime. Pin them all here.
+subprojects {
+    plugins.withId("com.android.library") {
+        android {
+            ndkVersion rootProject.ext.ndkVersion
+        }
+    }
+}

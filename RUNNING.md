@@ -7,19 +7,68 @@ project — there is no Expo Go shortcut.
 ## Prerequisites (one-time, already set up on this machine)
 
 - Node.js >= 22.11 (`node -v`)
-- Android SDK with `platform-tools` and an emulator image installed
-  (`ANDROID_HOME` / `ANDROID_SDK_ROOT` set, `adb` and `emulator` on PATH)
-- A JDK on PATH (Microsoft build of OpenJDK 21 is what this project builds with)
-- An AVD already created (e.g. `Pixel6_API36` — check with `emulator -list-avds`)
+- Android SDK at `%LOCALAPPDATA%\Android\Sdk` with `platform-tools`, an
+  emulator image, and **CMake 4.1.2** (SDK Manager → SDK Tools → CMake,
+  tick "Show Package Details")
+- A JDK. Android Studio's bundled JBR (JDK 25) at
+  `C:\Program Files\Android\Android Studio\jbr` builds this project fine.
+- An AVD already created (currently `Medium_Phone_API_37.0` — check with
+  `emulator -list-avds`)
+- **Windows long paths enabled** and `android/local.properties` pointing at
+  the newer CMake — see "Windows long-path fix" below. Without both, the
+  native build fails.
+
+`JAVA_HOME` / `ANDROID_HOME` are not set globally on this machine. In Git
+Bash, export them at the start of each session:
+
+```bash
+export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"
+export ANDROID_HOME="$LOCALAPPDATA/Android/Sdk"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+```
+
+## Windows long-path fix (one-time, already done on this machine)
+
+`react-native-gesture-handler` v3 generates C++ object paths around 390
+characters long, which is longer than Windows' default 260-character limit.
+The build then fails with:
+
+```
+ninja: error: Stat(...RNGestureHandlerDetectorShadowNode.cpp.o): Filename longer than 260 characters
+```
+
+Moving the repo to a short path like `C:\ar` or a `subst` drive is **not**
+enough (still ~295 chars). The fix has three parts:
+
+1. Enable long paths (admin PowerShell, once per machine):
+   ```powershell
+   New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force
+   ```
+2. Install a newer CMake from the SDK Manager. The default CMake 3.22.1
+   ships ninja 1.10.2, which ignores long paths. CMake 4.1.2 ships ninja
+   1.12.1, which handles them.
+3. Point Gradle at it in `android/local.properties` (gitignored — recreate
+   on a fresh clone):
+   ```properties
+   sdk.dir=C:/Users/Aguro/AppData/Local/Android/Sdk
+   cmake.dir=C:/Users/Aguro/AppData/Local/Android/Sdk/cmake/4.1.2
+   ```
+
+After changing CMake, delete `android/app/.cxx` and `android/app/build`
+once so no stale ninja state remains.
 
 ## Every-time steps
 
 ### 1. Start the emulator (if not already running)
 
 ```bash
-emulator -avd Pixel6_API36
+emulator -avd Medium_Phone_API_37.0 -no-snapshot-load
 adb devices          # confirm it shows up as "device", not "offline"
 ```
+
+`-no-snapshot-load` forces a cold boot. Booting from the saved quick-boot
+snapshot left the device stuck as `offline` in adb for 10+ minutes. A cold
+boot takes about 1–2 minutes.
 
 ### 2. Install JS dependencies (skip if `node_modules/` is already populated)
 
@@ -66,9 +115,13 @@ Git Bash), fall back to calling Gradle directly:
 
 ```bash
 cd android
-./gradlew.bat app:installDebug -PreactNativeDevServerPort=8081
+./gradlew.bat app:installDebug -PreactNativeArchitectures=x86_64 -PreactNativeDevServerPort=8081
 cd ..
 ```
+
+`-PreactNativeArchitectures=x86_64` builds only the emulator's CPU type
+instead of all four, which makes the first native build much faster (~12 min
+vs ~30 min). Leave it off when building an APK for a real phone (arm64).
 
 ### 6. Launch the app
 
@@ -123,6 +176,16 @@ Once the app is installed once, you don't need to reinstall for JS-only
 changes — Metro serves the updated bundle and Fast Refresh picks it up.
 Only rerun `npm run android` when you change native code, add a native
 dependency, or edit anything under `android/`.
+
+After editing `babel.config.js` or `metro.config.js`, restart Metro with
+`npx react-native start --reset-cache`, otherwise stale transforms are served.
+
+`npm install` runs `scripts/patch-filament.mjs` (postinstall), which patches
+react-native-filament for RN 0.87. If you see `InteractionManager has been
+removed from react-native core`, the patch didn't run — run
+`node scripts/patch-filament.mjs` and reload. See `docs/decisions.md`.
+
+To regenerate the placeholder organ models: `node scripts/make-placeholder-models.mjs`.
 
 ## Checks before committing
 
