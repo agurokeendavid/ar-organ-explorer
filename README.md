@@ -8,6 +8,22 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 ---
 
+## Current status (C1 Circulatory pilot)
+
+| Area | State |
+|---|---|
+| Milestones | M0–M6 built (scaffold, theme, data layer, Home/Lessons, lesson reader, quiz + results, 3D viewer). M7 (AR), M8 (Progress), M9 (Tutor) and M10 (polish) are not built yet |
+| Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
+| 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
+| Pilot build | Only Circulatory is listed. Release builds hide the unfinished Tutor and Me screens, and AR shows a "not ready" message that opens the 3D viewer instead |
+| Verified | Typecheck, lint and 70 tests pass. The full pupil flow was run on an Android emulator in airplane mode, including saved progress, resume, quiz retry, upgrade and 1.3× text |
+| Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a 10" tablet, and science/teacher review |
+
+Full details, including the lesson and quiz text, model licence, test evidence and open items,
+are in [`docs/content-delivery/01-circulatory.md`](docs/content-delivery/01-circulatory.md).
+To run the app or build the installable pilot APK, see [`RUNNING.md`](RUNNING.md) → "Release /
+pilot APK".
+
 ## Overview
 
 Body Explorer AR teaches six organ systems (heart, lungs, digestive, brain, kidneys, skeleton)
@@ -61,6 +77,9 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 | `docs/05-data-model.md` | SQLite schema, bundled content JSON, progress writes |
 | `docs/06-ai-tutor.md` | Offline tutor behavior and the pluggable API boundary |
 | `docs/07-build-plan.md` | Milestones as agent-sized tasks, in dependency order |
+| `docs/08-content-update.md` | The six-module content update plan (C1–C6) and pilot checklist |
+| `docs/content-delivery/` | One review document per published topic (C1: Circulatory) |
+| `docs/decisions.md` | Recorded choices and deviations (renderer, models, pilot catalog, …) |
 | `data/content.json` | Seed content: organs, parts, lesson sections, quiz, tutor answers, badges |
 
 ## Screens
@@ -78,8 +97,10 @@ Details for each in `docs/02-screens.md`.
 - **Icons:** Material Symbols Rounded. In React Native use
   `react-native-vector-icons/MaterialIcons` or a bundled Material Symbols font. Icon names used
   per screen are listed in `docs/02-screens.md`.
-- **3D models:** `assets/models/{heart,lungs,digestive-system,brain,kidneys,skeleton}.glb`
-  — to be supplied. See `docs/04-ar-and-3d.md`.
+- **3D models:** `assets/models/{heart,lungs,digestive-system,brain,kidneys,skeleton}.glb`.
+  `heart.glb` is the real C1 model, built by `scripts/build-heart-model.mjs` from BodyParts3D
+  (CC BY-SA 2.1 JP). The other five are placeholders, still to be supplied. See
+  `docs/04-ar-and-3d.md` and `docs/decisions.md`.
 - **Photography/illustration:** none in the prototype; lesson figures are placeholders.
 
 ## Getting started
