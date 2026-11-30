@@ -105,3 +105,17 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   (`heart:c1` for new attempts, `<organ>:legacy` for old ones), so stored positional
   answers stay interpretable. Badges already earned are kept.
 - Migrations now run inside a transaction each.
+
+## Client outline and Bright Classroom (2026-12-01, not implemented yet)
+
+- Source: `design/outline_parts_and_features_ar_learning_application.jpg` and the owner's answers,
+  recorded in README.md under "Approved direction".
+- **Pupil name:** the owner asked for a name at first launch, editable from Home. Proposed handling
+  under the child-privacy guardrail in AGENTS.md: nickname allowed, optional, on-device only, no
+  account, never sent anywhere.
+- **AR entry:** scan a printed picture of the bundled model. Dropping table placement is unconfirmed.
+- **Tutor:** offline saved answers only; no remote client is planned.
+- **Profiles:** tablets are shared, so each pupil gets a local profile with separate progress and no
+  password. Needs a migration of the single-pupil tables (README, "Technical note").
+- **Organ detail** merges into the 3D Viewer.
+- **AR cards:** a ready-made PDF of six cards, printed by the school. No printing from the app.

@@ -24,28 +24,208 @@ are in [`docs/content-delivery/01-circulatory.md`](docs/content-delivery/01-circ
 To run the app or build the installable pilot APK, see [`RUNNING.md`](RUNNING.md) → "Release /
 pilot APK".
 
+## Approved direction (2026-12-01)
+
+The client chose the **Bright Classroom** design with a **light/dark mode switch**, and supplied
+the feature outline in
+[`design/outline_parts_and_features_ar_learning_application.jpg`](design/outline_parts_and_features_ar_learning_application.jpg).
+The outline decides what the app contains and how it is grouped.
+
+- **Prototype:** [design canvas](https://claude.ai/artifact/NRRe6QbsXi6FQBbGGJYVyY), page *Chosen:
+  Bright Classroom*. Clickable on tablet landscape, tablet portrait and phone, with every screen
+  side by side. *Earlier plain
+  version* is the same flow before the livelier look, kept in case the client prefers it. The other
+  pages are earlier proposals.
+- **Not in the app yet.** Nothing in `src/` has changed for this direction. `AGENTS.md` and
+  `docs/01`, `02`, `03`, `04`, `06` and `07` still describe the earlier design and are updated
+  when implementation starts.
+
+### App flow
+
+First launch on a tablet: **Get started → enter a name (or skip) → Home.** Later launches open
+**Who is learning?**, where each pupil taps their own name or **New pupil**. On Home, the pencil
+changes the name (progress is kept) and the arrows switch pupil. The camera is requested only when
+AR Scanner is first opened.
+
+Home is a hub with the six groups of the outline. In a lesson, a pupil reads, does the activity,
+takes the quiz and sees the results. AR, 3D, videos, games, progress and the tutor can be opened
+at any time.
+
+| # | Group | Feature | What the pupil does | State in the app |
+|---|---|---|---|---|
+| 1.1 | Lessons | Organized Lessons | Chooses one of the six body systems | Built; the pilot lists Circulatory only |
+| 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, without illustrations |
+| 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | **New.** Scans the printed AR card. The earlier plan was table placement (M7), also not built |
+| 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Not built (M7) |
+| 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built; Organ detail is still a separate screen and is to be merged into it |
+| 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | **New.** Not built; no videos supplied |
+| 4.1 | Assessment | Quiz | Answers questions based on the lesson | Built |
+| 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built; the review list still needs the correct answer and explanation |
+| 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
+| 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Not built (M8) |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Not built (M8) |
+| 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Not built (M9) |
+| 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Not built (M9) |
+
+**Navigation.** Phone and portrait tablet: bottom tabs for Home, Lessons, AR & 3D, Quiz and
+Progress; Videos and AI Tutor open from Home. Landscape tablet (840 dp or wider): a left rail with
+Home and all six groups, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
+is in the header of every screen.
+
+### Decisions from the owner and client
+
+| Topic | Decision |
+|---|---|
+| AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, in a **ready-made PDF of six cards** that the school prints once. Whether table placement is dropped is still open |
+| Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic |
+| Games | Planned later and built as the **final task** |
+| AI Tutor | **Offline saved answers only**, because many public school pupils have no internet |
+| Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. The five after Circulatory stay hidden until C1 is approved |
+| Illustrations | The Word module images are **not used** (some are blurred) |
+| Achievements | Earned for finishing each topic and each game, plus the suggestions below |
+| Name | Pupils enter a name at the start and can change it from Home |
+| Shared tablets | Tablets belong to the school and may be shared, so each pupil has a **profile** with separate progress |
+| Organ detail | Merged into the 3D Viewer (overview, stats and parts) |
+| 3D models | The project team supplies the other five. Models generated from references are used during development |
+| Tablets | The owner will ask the school for tablets that support Google ARCore |
+
+**Profiles and privacy (proposed).** First name or nickname, at most 20 characters, optional
+(skipping gives "Explorer 1"). Two pupils on one tablet cannot have the same name. Names and
+progress are stored only on that tablet and never sent anywhere, so progress does not follow a pupil
+to another tablet. There is no password: other users of the tablet can see the names and could open
+another profile. A profile can be removed, with a second tap to confirm. Lessons, activities, quiz
+scores, badges, streak and tutor chat are kept per profile. Light/dark mode and the camera
+permission belong to the tablet.
+
+**Technical note.** Today's SQLite tables hold one pupil's data. Profiles need a migration that adds
+a profile to `lesson_progress`, `quiz_attempt`, `ar_placement`, `badge`, `tutor_message` and the
+per-pupil `app_state` keys, and keeps existing data in the first profile.
+
+**Illustrations (proposed).** Use pictures rendered from the app's own 3D models, so lessons, AR
+cards and the 3D Viewer show the same organ. Avoid AI-generated anatomy diagrams: they often contain
+wrong parts or labels. Any AI-generated anatomy, including the videos, needs a science teacher's check.
+
+**Achievements (proposed; names pending client approval).**
+
+| Badge | Earned when the pupil |
+|---|---|
+| First lesson | Finishes the first lesson section |
+| Topic Expert (one per system, e.g. Circulatory Expert) | Finishes every section of the topic |
+| Blood Traveler | Completes both *Follow the blood* routes |
+| Quiz starter | Finishes the first quiz |
+| Quiz Ace | Gets every answer right in a quiz (the current copy says 10/10, but quizzes have 5 items) |
+| AR beginner | Scans the first AR card |
+| AR Adventurer | Scans 3 different AR cards (shown once 3 systems are published) |
+| Video Fan | Watches the first video |
+| Curious mind | Asks the AI Tutor 5 questions |
+| 3-day streak | Learns on 3 days in a row |
+| Game Player / Game Champion | Finishes the first game / every game (with the games task) |
+| Full Explorer | Finishes all six systems |
+
+"Lung learner" would be replaced by the Respiratory topic badge.
+
+### Visual style (prototype, pending client approval)
+
+Bright Classroom, made livelier: a chalkboard Home, an original robot guide, one strong colour per
+feature group, chunky buttons, a learning path for lessons, a blood drop that travels the route,
+stars, medals and confetti. Organ pictures are rendered from `heart.glb`, with the BodyParts3D
+credit. Light and dark themes both follow this. Animations stop when the device asks for reduced
+motion. Look and layout are agreed in the prototype first; animation timing, sounds and fine tuning
+are done on a real tablet during development.
+
+### Follow-up questions to send to the client
+
+Copy the text below and send it. Update the decisions table when the answers arrive.
+
+```text
+Follow-up questions for the Body Explorer AR app
+
+1. AR CARDS
+   Each body system will have a printed card with a picture of its 3D model.
+   When a pupil points the tablet camera at the card, the 3D model appears.
+   We will give you a PDF file with all six cards, and the school prints it.
+   Before, the plan was to place the 3D model on a table without a card.
+   Can we remove that and use only the printed cards?
+
+2. TABLETS
+   AR scanning works only on tablets that support Google ARCore.
+   Other tablets will show the 3D Viewer instead.
+   a. What tablet brand and model will the school use?
+   b. About how many pupils will share one tablet?
+
+3. PUPIL PROFILES
+   Each pupil will tap their own name on the tablet, with no password.
+   Progress stays on that tablet only.
+   a. Is this okay?
+   b. May pupils remove a profile, or should only the teacher do it?
+
+4. 3D MODELS
+   a. When will the Respiratory, Digestive, Skeletal, Muscular and
+      Reproductive models be ready?
+   b. Where do they come from, and are we allowed to use them in the app?
+
+5. VIDEOS
+   a. How many videos will each body system have, and how long is each one?
+   b. Should all videos be stored in the app so they play without internet?
+      (This makes the app bigger.)
+
+6. AI TUTOR
+   The tutor will use saved answers so it works without internet.
+   Who will write the questions and answers for each body system?
+
+7. REVIEWER
+   Which Science teacher will check the lessons, videos, pictures, 3D models
+   and tutor answers before pupils use them?
+
+8. PICTURES
+   Is it okay to use pictures made from our own 3D models instead of the
+   pictures in the Word files?
+
+9. ACHIEVEMENTS
+   Are these badge names okay? First lesson, Topic Expert (for example
+   Circulatory Expert), Blood Traveler, Quiz starter, Quiz Ace, AR beginner,
+   AR Adventurer, Video Fan, Curious mind, 3-day streak, Game Player,
+   Game Champion, Full Explorer.
+
+10. GAMES (for the final task)
+    Which games do you want for each body system?
+
+11. DESIGN
+    Do you like the new look and the robot guide? What name should it have?
+```
+
+For the developer: only `heart.glb` is a real model. The other catalog models are placeholders,
+and Muscular and Reproductive have no file. Development models stay hidden from pupils until their
+licence is recorded and a reviewer approves them. AR cards must be rendered from the final models,
+so a card is remade if its model changes.
+
 ## Overview
 
-Body Explorer AR teaches six organ systems (heart, lungs, digestive, brain, kidneys, skeleton)
-to elementary Science students. Each system has lessons, an organ-detail page with selectable
-parts, an AR mode that places a 3D organ on a real surface, a non-AR 3D viewer, a multiple-choice
-quiz, progress tracking, achievements, and an AI Tutor that works from saved answers when offline.
+Body Explorer AR teaches six human body systems to elementary Science students (listed
+above), using the six feature groups in the app flow. The current code still carries
+the original catalog (heart, lungs, digestive, brain, kidneys, skeleton), with only Circulatory
+published.
 
 The app is **offline-first**: lessons, quizzes, the 3D viewer, AR, progress and saved tutor
-answers all work with no internet connection. No custom backend is required for v1.
+answers all work with no internet connection. No custom backend is required for v1. The tutor
+stays offline; bundling the videos is follow-up question 5.
 
 **Target platform:** Android phones and tablets. React Native + TypeScript, ViroReact + ARCore
 for AR, SQLite for local data, local GLB/GLTF models.
 
 ## About the design files
 
-The files in `design/` are **design references created in HTML**. They are prototypes that show
+The client outline (JPG) and the design canvas above take precedence where they differ from the
+HTML prototypes.
+
+The HTML files in `design/` are **design references**. They are prototypes that show
 the intended look, copy, and behavior — **not production code to copy**. The task is to *recreate*
 these designs as React Native components using the target codebase's own patterns and libraries.
 No HTML, CSS or three.js from these files should ship in the app.
 
-- `design/AR Organ App Prototype.dc.html` — the hi-fi interactive prototype (all 13 screens,
-  real navigation and state). Source of truth for layout, color, type, copy and interactions.
+- `design/outline_parts_and_features_ar_learning_application.jpg` — the client's feature outline.
+- `design/AR Organ App Prototype.dc.html` — the earlier hi-fi interactive prototype (13 screens,
+  real navigation and state), which the current app code follows.
 - `design/Body Explorer AR Prototype.html` — the same prototype as one standalone offline file.
   Open this in a browser to click through the flow; no server or dependencies needed.
 - `design/AR Organ App Wireframes.dc.html` — the earlier lo-fi wireframes (structure only).
@@ -53,6 +233,8 @@ No HTML, CSS or three.js from these files should ship in the app.
   **Prototype-only.** In the app these are replaced by GLB assets.
 
 ## Fidelity
+
+This section describes the earlier design, until docs 01 and 02 are updated for Bright Classroom.
 
 **High fidelity.** Colors, typography, spacing, radii, copy and interaction states in the
 prototype are final and documented exactly in `docs/01-design-tokens.md` and
@@ -84,10 +266,11 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 
 ## Screens
 
-Onboarding · Permissions · Home · Lessons · Lesson · Organ detail · AR scan/placement ·
-AR view (labels + info sheet) · 3D viewer · Quiz · Results · Progress · Achievements · AI Tutor
+New flow: Get Started · Enter/Change Name · Who is learning? · Camera access · Home · Lessons · Lesson · Activity · AR Scanner · AR View · 3D Viewer · Videos · Quiz ·
+Results · Games · Progress Report · Achievements · AI Tutor
 
-Details for each in `docs/02-screens.md`.
+`docs/02-screens.md` details the earlier 13 screens. Get Started and
+Camera access replace Onboarding/Permissions, and Organ detail moves into the 3D Viewer.
 
 ## Assets used in the design
 
