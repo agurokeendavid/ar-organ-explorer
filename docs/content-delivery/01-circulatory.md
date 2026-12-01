@@ -6,7 +6,7 @@
 | Phase / runtime ID | C1 pilot · `heart` · content version `heart:c1` |
 | Source | `docs/AR CONTENTS/Circulatory System.docx` (local, git-ignored) |
 | Topic brief | [content-topics/01-circulatory.md](../content-topics/01-circulatory.md) |
-| Pilot build | `ar-organ-explorer-1.0-c1-pilot.apk` — versionName `1.0-c1-pilot`, versionCode 2 (see [Build](#build)) |
+| Pilot build | `ar-organ-explorer-1.1-c1-classroom.apk` — versionName `1.1-c1-classroom`, versionCode 3 (see [Build](#build)) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
 | Owner approval to start C2 | _Pending_ |
 
@@ -30,6 +30,9 @@ Curriculum or grade alignment has **not** been confirmed with a teacher reviewer
 makes no curriculum claim.
 
 ## Pupil flow as built
+
+> Updated for the Bright Classroom redesign: see `docs/02-screens.md`. Organ detail is now part of the
+> 3D Viewer, *Follow the blood* has its own screen, and each pupil has a profile.
 
 1. **Lessons → Circulatory system.** This opens Organ detail with the blurb, two source-backed
    stats, six part chips, and the buttons **Start lesson** (or **Continue lesson** / **Read the
@@ -418,10 +421,10 @@ positions and label accuracy, especially the following:
 
 | | |
 | --- | --- |
-| File | `dist/ar-organ-explorer-1.0-c1-pilot.apk` (git-ignored; 75.6 MB) |
-| SHA-256 | `e9be3d8065f4d7eb7ef09aee610f4eedd2ce1c934d2c38eebdbae9950d3e5fa8` |
-| Variant | `release`, JS bundled (no Metro), ABIs `arm64-v8a` (phones) + `x86_64` (emulator) |
-| Version | versionName `1.0-c1-pilot`, versionCode 2, package `com.arorganexplorer` |
+| File | `dist/ar-organ-explorer-1.1-c1-classroom.apk` (git-ignored; 75.9 MB) |
+| SHA-256 | `0b5a886cdccc557a53ee4af8258f985131e9cddd5f253948a2cad87bdc253d29` |
+| Variant | `release`, JS bundled (no Metro), ABIs `arm64-v8a` (64-bit phones and tablets) + `x86_64` (emulator) |
+| Version | versionName `1.1-c1-classroom`, versionCode 3, package `com.arorganexplorer` |
 | Signing | **Debug keystore** (pilot sideload only; distribution signing is still open) |
 | Rebuild | See RUNNING.md → "Release / pilot APK". Needs `CMAKE_VERSION=4.1.2` on Windows |
 
@@ -472,15 +475,66 @@ the walkthrough below.
 - **Physical, representative school Android device** (low-end, arm64): not available.
 - **ARCore-capable physical device / AR placement**: not available, and AR (M7) isn't built.
 - **Real TalkBack listen-through** of the core flow.
-- **10" tablet** layout.
+- **10" tablet** hardware (the tablet emulator was checked on 2026-12-01, below).
+
+## Bright Classroom redesign — device results (2026-12-01)
+
+Release build (JS bundled, x86_64, no Metro) in **airplane mode** on Android 17 (API 37)
+emulators. Lesson, quiz and activity text is unchanged and still read from `content.json`.
+**No physical device, and no TalkBack listen-through.**
+
+Project checks: `tsc` 0 errors · `eslint` 0 problems · **14 suites, 155 tests** (new: profile
+migration on real SQLite, names, lesson path, blood map, breakpoints, colour contrast in both themes).
+No colour literals in `src/` outside the tokens.
+
+The walkthroughs ran with the device's animations off (this is also the reduced-motion path), because
+the looping animations stop the UI-inspection tool. Animations were then switched on and checked on
+the tablet Home screen: the robot and heart move, 4 % slow frames.
+
+### Tablet — new AVD `AR_Tablet_10` (1920×1200, 240 dpi = 1280×800 dp)
+
+| Check | Result |
+| --- | --- |
+| Landscape: Get started, name (empty and duplicate errors), Who, Home with rail, Lessons path, two-pane Lesson, Activity, Quiz, 3D Viewer; Results and Progress | ✅ |
+| Portrait: 3D Viewer, Home, Lessons, Lesson, Activity, Quiz, Progress, Who (bottom bar, one column) | ✅ |
+| Full flow: sections → activity gate → wrong and right stops → both routes → section 4 → quiz (4/5) → review with correct answers → Lessons all done | ✅ |
+| Rotating during a quiz keeps the picked answer; the 3D Viewer survives rotation | ✅ |
+| Dark mode: switches at once, kept after relaunch; portrait screens checked | ✅ |
+| Second pupil starts at 0; removing them keeps the first pupil's 4/4 and 4/5; relaunch opens Who | ✅ |
+| 960×600 dp and 600×960 dp (1920×1200 at 320 dpi) | ✅ Home, Lessons, Quiz |
+| 1.3× text at 1280×800, 960×600 and 600×960 | ✅ after fixes (words broke, labels clipped, 3D stage too short) |
+| Touch targets ≥ 44 dp | ✅ the 3D label pills draw 35 dp tall with 8 dp of extra hit area on each side |
+
+### Phone — `Medium_Phone_API_37.0` (412×914 dp)
+
+| Check | Result |
+| --- | --- |
+| Upgrade over 1.0-c1-pilot with saved progress (1/4): kept in "Explorer 1" | ✅ |
+| Who, Home, Progress, change name with keyboard open, Lessons, Lesson, 3D Viewer, AR fallback, Activity, Quiz right and wrong, Results, Try again | ✅ |
+| Second pupil separate; dark mode | ✅ |
+| 1.3× text on Who, Home, Lessons, Activity, 3D Viewer, Quiz | ✅ |
+| Landscape | ⚠️ Usable but cramped: the header and bar leave little room |
+
+The walkthroughs used x86_64 builds of the same code. The final APK (`1.1-c1-classroom`) was then
+installed over the previous build on the tablet emulator: data kept, and the last edits (blood map,
+quiz opening at the top), both orientations and the 3D Viewer checked, with no crash or freeze. Its
+arm64 code has not been run on any device.
+
+### Found on device
+
+- **Freeze:** one "isn't responding" dialog, traced to Android's GWP-ASan sampler with Hermes, not to
+  app code. Opted out in the manifest; see `docs/decisions.md`. Watch for it on real tablets.
+- Fixed: status bar clock invisible over the rail, long button labels losing a word, sections and
+  questions opening scrolled, dark switch highlight, 3D labels offset by the stage border.
 
 ## Owner test walkthrough (≈ 15 minutes)
 
-1. Copy `dist/ar-organ-explorer-1.0-c1-pilot.apk` to an Android 7+ phone (arm64) and
+1. Copy `dist/ar-organ-explorer-1.1-c1-classroom.apk` to an Android 7+ phone or tablet (64-bit) and
    install it (allow "install unknown apps"). If an older build is installed, keep it to test
    the upgrade, or uninstall it for a clean start.
 2. Turn on **airplane mode**. Open the app.
-3. **Lessons → Circulatory system.** Check the blurb, the 3 / 4 stats, and tap a few part chips.
+3. **Get started**, type a name, then **Lessons**. In **AR & 3D**, check the blurb, the 3 / 4 stats and
+   a few parts. (Steps below: the activity now opens on its own screen, and a relaunch asks who is learning.)
 4. **Start lesson.** Read sections 1–2. In section 2, tap **Open 3D viewer**: drag to rotate,
    pinch to scale, tap a chamber or chip, toggle labels, **Reset**, then back.
 5. Section 3: scroll to **Follow the blood**. Try a wrong stop first, then follow both
@@ -504,11 +558,11 @@ Please send feedback per step number, plus your device model and Android version
 | 2 | **Teacher review** of the app UI copy listed above, the four-section grouping, the 5-item quiz choice, and grade/curriculum fit | Pending | Teacher reviewer |
 | 3 | **AR placement on an ARCore phone** | **Blocked: no physical device; M7 (ViroReact scene, permissions, ARCore check) not built** | Needs an ARCore device and the go-ahead for M7. Until then every device gets the 3D-viewer fallback |
 | 4 | Physical representative school device run (performance, install size 75.6 MB) | Blocked: no device. On 2026-11-27 the owner said they have no Android device yet; C1 was merged to `main` untested on hardware so design work can continue | Owner, when a device is available |
-| 5 | Audible TalkBack walkthrough; 10" tablet check | Pending | Owner pilot or next session with a device |
+| 5 | Audible TalkBack walkthrough; physical 10" tablet check | Pending | Owner pilot or next session with a device |
 | 6 | DOCX figures (1–8, infographic) not shipped: rights unknown | Pending rights decision | Client to confirm licence or supply cleared art |
 | 7 | 3D viewer: the "Left atrium" label anchors on a posterior chamber, so in the default front view its leader line points at structures in front of it. The IVC's clipped lower edge is jagged | Cosmetic, model | Fix after reviewer feedback (e.g. a front-facing anchor empty or a capped IVC) |
-| 8 | Organ detail and lesson figure stages have no model render (pre-existing M4 placeholder; empty stages are hidden in the lesson) | Pending design decision | Could show a static render of `heart.glb` |
-| 9 | "Hi, Ana" greeting is prototype copy | Pre-existing | Owner decision |
+| 8 | Lesson and thumbnails show a still picture rendered from `heart.glb` (the jagged lower vessel edge is cropped in it) | Done; needs the same anatomy review as the model | Reviewer |
+| 9 | Greeting now uses the pupil's own name; other new app copy is marked † in `docs/02-screens.md` | Pending teacher review | Teacher reviewer |
 | 10 | Placeholder GLBs for the five unpublished topics are still packaged (registry needs static requires), but no pilot path reaches them | Audit note | Removed or replaced as C2–C6 land |
 | 11 | Release is signed with the debug keystore | Blocker for distribution only | Configure local release signing before any store/MDM release |
 | 12 | Owner approval of C1 before starting C2 (Respiratory) | **Waiting** | Owner |

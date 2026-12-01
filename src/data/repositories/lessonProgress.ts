@@ -1,3 +1,4 @@
+import { readProfileId, writeProfileId } from '../currentProfile';
 import { getDb } from '../db';
 import { LessonProgressRow } from '../selectors';
 
@@ -11,22 +12,23 @@ export function markSectionComplete(
   completedAt: number = Date.now(),
 ): void {
   getDb().execute(
-    'INSERT OR IGNORE INTO lesson_progress (organ_id, section_index, completed_at) VALUES (?, ?, ?);',
-    [organId, sectionIndex, completedAt],
+    'INSERT OR IGNORE INTO lesson_progress (profile_id, organ_id, section_index, completed_at) VALUES (?, ?, ?, ?);',
+    [writeProfileId(), organId, sectionIndex, completedAt],
   );
 }
 
 export function getProgressForOrgan(organId: string): LessonProgressRow[] {
   const result = getDb().execute<LessonProgressRow>(
-    'SELECT organ_id, section_index, completed_at FROM lesson_progress WHERE organ_id = ?;',
-    [organId],
+    'SELECT organ_id, section_index, completed_at FROM lesson_progress WHERE profile_id = ? AND organ_id = ?;',
+    [readProfileId(), organId],
   );
   return result.rows._array;
 }
 
 export function getAllProgress(): LessonProgressRow[] {
   const result = getDb().execute<LessonProgressRow>(
-    'SELECT organ_id, section_index, completed_at FROM lesson_progress;',
+    'SELECT organ_id, section_index, completed_at FROM lesson_progress WHERE profile_id = ?;',
+    [readProfileId()],
   );
   return result.rows._array;
 }

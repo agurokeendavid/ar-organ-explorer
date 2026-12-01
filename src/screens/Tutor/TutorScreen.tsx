@@ -1,30 +1,13 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing, textStyles } from '../../theme/tokens';
+import { RootStackScreenProps } from '../../app/navigation/types';
+import { ComingSoon } from '../../components/ComingSoon';
+import { Screen } from '../../components/Screen';
 
-export function TutorScreen() {
+/** M9. Only reachable in debug builds (src/app/pilot.ts). */
+export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
   return (
-    <View style={styles.screen}>
-      <Text style={[textStyles.h1, styles.heading]}>AI Tutor</Text>
-      <Text style={[textStyles.body, styles.body]}>Chat UI lands in M9.</Text>
-    </View>
+    <Screen title="AI Tutor" group="tutor" onBack={navigation.goBack} centered>
+      <ComingSoon message="Chat UI lands in M9." />
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing[8],
-    paddingHorizontal: spacing[24],
-    backgroundColor: colors.bg.app,
-  },
-  heading: {
-    color: colors.text.primary,
-  },
-  body: {
-    color: colors.text.body,
-    textAlign: 'center',
-  },
-});

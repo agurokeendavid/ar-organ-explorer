@@ -34,7 +34,7 @@ type Question = { q: string; options: string[]; answer: number; why: string };
 
 Only the heart currently has full lesson sections and quiz questions; the other five systems have
 organ, parts and stats. Missing sections/questions must degrade gracefully: the Lessons row still
-opens Organ detail, and the lesson/quiz entry shows "Coming soon" instead of an empty reader.
+opens, and the lesson/quiz entry shows "Coming soon" instead of an empty reader.
 
 ## SQLite schema
 
@@ -76,7 +76,17 @@ CREATE TABLE tutor_message (
 CREATE TABLE app_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 ```
 
-Migrations: numbered files under `src/data/migrations/`, applied by `PRAGMA user_version`.
+Migrations: numbered files under `src/data/migrations/`, applied by `PRAGMA user_version`. The block
+above is version 1.
+
+### Version 3: pupil profiles
+
+- `profile (id, name, created_at)`.
+- `profile_id` on `lesson_progress` and `badge` (in their primary keys), `quiz_attempt`,
+  `ar_placement` and `tutor_message`.
+- `activity_progress (profile_id, organ_id, activity_id, completed_at)` replaces the `activity:*` keys.
+- `app_state` keeps only tablet-wide values (`setting:theme`).
+- Existing data becomes the profile "Explorer 1"; a clean install starts with none.
 
 ## Derived values
 

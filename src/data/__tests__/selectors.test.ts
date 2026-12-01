@@ -1,4 +1,5 @@
 import {
+  getBestAttempt,
   getContinueBarPercent,
   getContinueRatio,
   getDayStreak,
@@ -131,5 +132,17 @@ describe('getFirstUnfinishedSection', () => {
   it('starts again from section 0 when everything is done', () => {
     const rows = [0, 1, 2, 3].map(i => row('heart', i));
     expect(getFirstUnfinishedSection('heart', rows, 4)).toBe(0);
+  });
+});
+
+describe('getBestAttempt', () => {
+  it('picks the best share of correct answers for the organ', () => {
+    const rows = [
+      { organ_id: 'heart', score: 2, total: 5, taken_at: 1 },
+      { organ_id: 'heart', score: 4, total: 5, taken_at: 2 },
+      { organ_id: 'lungs', score: 5, total: 5, taken_at: 3 },
+    ];
+    expect(getBestAttempt('heart', rows)?.score).toBe(4);
+    expect(getBestAttempt('skeleton', rows)).toBeUndefined();
   });
 });

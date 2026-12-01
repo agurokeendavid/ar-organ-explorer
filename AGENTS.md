@@ -42,7 +42,9 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
    analytics, crash reporting, or ad SDKs, and do not collect device identifiers, location, or any
    personally identifiable information, unless a task explicitly asks for it and states the
    consent/compliance handling. Offline-first already limits exposure — do not undo that by adding
-   a network SDK "just for metrics."
+   a network SDK "just for metrics." Pupil names are the one
+   exception, asked for by the owner: a nickname is enough, they are optional, they stay in the local
+   database, and a profile can be removed in the app.
 5. **`data/content.json` is trusted content, not a secrets boundary.** It's fine to read and ship
    verbatim; the concern here is unrelated to secrets — see the "verbatim" rule above.
 6. **If you find a secret already committed** (in history or in the working tree), stop and flag
@@ -53,7 +55,7 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
 
 | Concern | Library |
 |---|---|
-| Navigation | `@react-navigation/native` — native-stack + bottom-tabs |
+| Navigation | `@react-navigation/native` — native-stack, with the app's own nav bar/rail (`src/app/shell/NavBar.tsx`) |
 | Local data | `react-native-nitro-sqlite` or `expo-sqlite` (bare) |
 | Key/value | `react-native-mmkv` for flags (onboarding seen, offline toggle) |
 | AR | `@reactvision/react-viro` (ViroReact) + ARCore |
@@ -88,9 +90,10 @@ assets/
 
 - Build `src/theme/tokens.ts` **first**, from `docs/01-design-tokens.md`. Every color, radius,
   spacing and text style must come from it. No literal hex values in screen files.
-- The prototype is drawn at **412 × 892 dp** (Android reference). Prototype pixel values map 1:1
-  to React Native `dp`. Use them as written; do not round to a 4pt grid.
-- Layout with flexbox and `gap`. Match the prototype's gaps exactly.
+- The design has a light and a dark theme and is **tablet-first**: 8–11" tablets in landscape and
+  portrait, and phones (412 dp wide). Read colours, type and breakpoints through `useUi()` /
+  `themed()`; pick layouts from the window size, never from a device name.
+- Layout with flexbox and `gap`. Content never stretches past the token maximum widths.
 - Minimum touch target 44 dp. Some prototype chips are visually smaller — pad the hit area with
   `hitSlop`, do not enlarge the visual.
 - Text must reflow: no fixed heights on text containers, and support Android font scaling up to
@@ -113,9 +116,9 @@ assets/
 
 ## Definition of done for a screen
 
-- Matches the spec's tokens, spacing and copy at 412 dp width.
+- Matches the spec's tokens, layout and copy on a phone (412 dp) and a tablet, light and dark.
 - Works with airplane mode on.
 - All interactive elements navigate or mutate state as `docs/03-navigation-and-state.md` says.
 - No hardcoded colors, fonts or radii.
-- Renders without warnings on a 5" phone and a 10" tablet (tablet may reuse the phone layout in
-  v1; two-pane tablet layouts are out of scope unless a task says otherwise).
+- Renders without warnings on a 5" phone and a 10" tablet in both orientations. Two-pane tablet
+  layouts are in scope where they help (the owner lifted the earlier limit on 2026-12-01).

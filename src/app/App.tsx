@@ -1,26 +1,107 @@
 import 'react-native-gesture-handler';
-import React from 'react';
-import { StyleSheet } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { NavigationContainer } from '@react-navigation/native';
-import { RootNavigator } from './navigation/RootNavigator';
+import {
+  SafeAreaInsetsContext,
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+  useNavigationContainerRef,
+} from '@react-navigation/native';
+import { UiProvider, useUi } from '../theme/ui';
+import { IntroNavigator, PupilNavigator } from './navigation/RootNavigator';
+import { RootStackParamList } from './navigation/types';
 import { ActiveOrganProvider } from './providers/ActiveOrganProvider';
+import { ProfileProvider, useProfiles } from './providers/ProfileProvider';
+import { NavBar } from './shell/NavBar';
 
 export default function App() {
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider>
-        <ActiveOrganProvider>
-          <NavigationContainer>
-            <RootNavigator />
-          </NavigationContainer>
-        </ActiveOrganProvider>
+        <UiProvider>
+          <ProfileProvider>
+            <Root />
+          </ProfileProvider>
+        </UiProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }
 
+function useNavigationTheme() {
+  const { colors, dark } = useUi();
+  return useMemo(() => {
+    const base = dark ? DarkTheme : DefaultTheme;
+    return { ...base, colors: { ...base.colors, background: colors.bg } };
+  }, [colors, dark]);
+}
+
+function Root() {
+  const { current } = useProfiles();
+  const theme = useNavigationTheme();
+
+  if (!current) {
+    return (
+      <NavigationContainer theme={theme}>
+        <IntroNavigator />
+      </NavigationContainer>
+    );
+  }
+  // Keyed by pupil: switching pupils starts from a clean navigation state.
+  return (
+    <ActiveOrganProvider key={current.id}>
+      <PupilShell />
+    </ActiveOrganProvider>
+  );
+}
+
+function PupilShell() {
+  const { layout, colors } = useUi();
+  const theme = useNavigationTheme();
+  const navigation = useNavigationContainerRef<RootStackParamList>();
+  const [currentScreen, setCurrentScreen] = useState<string | undefined>(
+    'Home',
+  );
+
+  const insets = useSafeAreaInsets();
+  // Beside the rail the status bar spans two colours, so wide windows get one strip for it.
+  const strip = layout.wide ? insets.top : 0;
+  const innerInsets = useMemo(
+    () => ({ ...insets, top: insets.top - strip }),
+    [insets, strip],
+  );
+
+  return (
+    <View style={[styles.fill, { backgroundColor: colors.bg }]}>
+      <View style={{ height: strip, backgroundColor: colors.board.bg }} />
+      <SafeAreaInsetsContext.Provider value={innerInsets}>
+        {/* The rail is placed by reversing the row, so rotating never remounts the navigator. */}
+        <View style={[styles.fill, layout.wide && styles.rowReverse]}>
+          <View style={styles.fill}>
+            <NavigationContainer
+              ref={navigation}
+              theme={theme}
+              onStateChange={() =>
+                setCurrentScreen(navigation.getCurrentRoute()?.name)
+              }
+            >
+              <PupilNavigator />
+            </NavigationContainer>
+          </View>
+          <NavBar navigation={navigation} currentScreen={currentScreen} />
+        </View>
+      </SafeAreaInsetsContext.Provider>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  root: { flex: 1 },
+  fill: { flex: 1 },
+  rowReverse: { flexDirection: 'row-reverse' },
 });

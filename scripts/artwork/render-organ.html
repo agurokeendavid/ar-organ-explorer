@@ -1,0 +1,11 @@
+<!-- Dev tool: serve this folder with a GLB copied in as heart.glb, open in Chrome, and screenshot 800x800 with a transparent background. Never shipped. -->
+<!doctype html><body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const n=800,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(n,n);r.setClearColor(0,0);r.toneMapping=T.NoToneMapping;document.body.append(r.domElement);
+const s=new T.Scene();s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.42;
+const d=new T.DirectionalLight(0xffffff,1.25);d.position.set(-2,3,4);s.add(d);
+const a=+(new URLSearchParams(location.search).get('a')||0);
+new GLTFLoader().load('heart.glb',g=>{const m=g.scene;s.add(m);m.updateMatrixWorld(true);const b=new T.Box3().setFromObject(m),c=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3());const L=Math.max(z.x,z.y)*.57;s.remove(m);const pv=new T.Group();m.position.sub(c);pv.add(m);pv.rotation.y=a*Math.PI/180;pv.position.copy(c);s.add(pv);const k=new T.OrthographicCamera(-L,L,L,-L,.001,100);k.position.set(c.x,c.y,c.z+10*z.z);k.lookAt(c);
+m.traverse(o=>{if(o.isMesh){o.material.roughness=.42;console.log(o.name,o.material.color.getHexString())}});r.setScissorTest(true);r.setScissor(0,Math.round(n*.14),n,n);r.render(s,k);document.title='ok'});
+</script></body>

@@ -1,3 +1,4 @@
+import { readProfileId, writeProfileId } from '../currentProfile';
 import { getDb } from '../db';
 import { content } from '../content';
 import { BadgeKey, evaluateBadges } from '../badgeRules';
@@ -8,16 +9,17 @@ import { countUserQuestions } from './tutorThread';
 
 export function getEarnedBadgeKeys(): string[] {
   const result = getDb().execute<{ key: string }>(
-    'SELECT key FROM badge WHERE earned_at IS NOT NULL;',
+    'SELECT key FROM badge WHERE profile_id = ? AND earned_at IS NOT NULL;',
+    [readProfileId()],
   );
   return result.rows._array.map(row => row.key);
 }
 
 function markBadgeEarned(key: string, earnedAt: number): void {
-  getDb().execute('INSERT OR REPLACE INTO badge (key, earned_at) VALUES (?, ?);', [
-    key,
-    earnedAt,
-  ]);
+  getDb().execute(
+    'INSERT OR REPLACE INTO badge (profile_id, key, earned_at) VALUES (?, ?, ?);',
+    [writeProfileId(), key, earnedAt],
+  );
 }
 
 /**
@@ -27,7 +29,10 @@ function markBadgeEarned(key: string, earnedAt: number): void {
  */
 export function evaluateAndPersistBadges(now: number = Date.now()): BadgeKey[] {
   const organSectionCounts = Object.fromEntries(
-    content.organs.map(organ => [organ.id, content.sections[organ.id]?.length ?? 0]),
+    content.organs.map(organ => [
+      organ.id,
+      content.sections[organ.id]?.length ?? 0,
+    ]),
   );
 
   const results = evaluateBadges({
@@ -42,7 +47,10 @@ export function evaluateAndPersistBadges(now: number = Date.now()): BadgeKey[] {
   const alreadyEarned = new Set(getEarnedBadgeKeys());
   const newlyEarned: BadgeKey[] = [];
 
-  for (const [key, earned] of Object.entries(results) as [BadgeKey, boolean][]) {
+  for (const [key, earned] of Object.entries(results) as [
+    BadgeKey,
+    boolean,
+  ][]) {
     if (earned && !alreadyEarned.has(key)) {
       markBadgeEarned(key, now);
       newlyEarned.push(key);

@@ -27,6 +27,12 @@ function withSpring(toValue) {
   return toValue;
 }
 
+const withRepeat = value => value;
+const withSequence = (...values) => values[values.length - 1];
+const withDelay = (_delay, value) => value;
+const useReducedMotion = () => false;
+const cancelAnimation = () => {};
+
 const Animated = {
   View: RN.View,
   Text: RN.Text,
@@ -42,6 +48,11 @@ module.exports = {
   useAnimatedStyle,
   withTiming,
   withSpring,
+  withRepeat,
+  withSequence,
+  withDelay,
+  useReducedMotion,
+  cancelAnimation,
   Easing: {
     out: fn => fn,
     ease: x => x,

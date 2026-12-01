@@ -1,0 +1,41 @@
+import type { GroupKey } from '../../theme/tokens';
+import type { RootStackParamList } from './types';
+
+export type Destination = {
+  key: 'home' | GroupKey;
+  label: string;
+  icon: string;
+  /** Screens that highlight this destination. */
+  screens: (keyof RootStackParamList)[];
+};
+
+// Videos, games, achievements and the tutor join when they are built (README "App flow").
+export const DESTINATIONS: Destination[] = [
+  { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName'] },
+  {
+    key: 'lessons',
+    label: 'Lessons',
+    icon: 'menu-book',
+    screens: ['Lessons', 'Lesson', 'Activity'],
+  },
+  {
+    key: 'model',
+    label: 'AR & 3D',
+    icon: 'view-in-ar',
+    screens: ['Viewer', 'ARScan'],
+  },
+  { key: 'assess', label: 'Quiz', icon: 'quiz', screens: ['Quiz', 'Results'] },
+  {
+    key: 'progress',
+    label: 'Progress',
+    icon: 'insert-chart',
+    screens: ['Progress'],
+  },
+];
+
+export function destinationFor(
+  screen: string | undefined,
+): Destination['key'] | undefined {
+  return DESTINATIONS.find(d => (d.screens as string[]).includes(screen ?? ''))
+    ?.key;
+}

@@ -3,29 +3,28 @@
 ## Route map
 
 ```
-RootStack (native-stack, headers off)
-├─ Onboarding              (first launch only; MMKV flag `onboarding.done`)
-├─ Tabs (bottom-tabs)
-│   ├─ HomeTab      → Home
-│   ├─ LessonsTab   → Lessons
-│   ├─ ARTab        → pushes ARScan on the root stack (tab is a launcher, not a screen)
-│   ├─ QuizTab      → pushes Quiz on the root stack for the active system
-│   └─ MeTab        → Progress
-├─ Lesson        { organId, sectionIndex? }
-├─ OrganDetail   { organId, partName? }
-├─ ARScan        { organId }
-├─ ARView        { organId, partName }
-├─ Viewer        { organId, partName? }
-├─ Quiz          { organId }
-├─ Results       { organId, answers }
-├─ Achievements
-└─ Tutor
+UiProvider (theme, window size) → ProfileProvider (pupils)
+├─ no pupil chosen: IntroNavigator (native-stack)
+│   ├─ Welcome      (tablet has no pupils)
+│   ├─ Who          (tablet has pupils; first screen of every launch)
+│   └─ NewName
+└─ pupil chosen: PupilShell = PupilNavigator (native-stack, headers off) + NavBar
+    ├─ Home
+    ├─ Lessons
+    ├─ Lesson      { organId, sectionIndex? }
+    ├─ Activity    { organId, activityId }
+    ├─ ARScan      { organId }
+    ├─ Viewer      { organId, partName? }
+    ├─ Quiz        { organId }
+    ├─ Results     { organId, answers, newBadgeKeys }
+    ├─ Progress
+    ├─ EditName
+    └─ Tutor       (debug builds only)
 ```
 
-Back behavior in the prototype is simplified (most screens return Home). In the app use the real
-stack: `ARView → ARScan`, `Results → Lessons` (Quiz is removed from the stack after results),
-everything else `goBack()`. Android hardware back must follow the same rules; on ARView it
-should release the AR session before popping.
+The NavBar (rail or bottom bar) resets to `[Home, target]`. Switching, adding or removing a pupil
+remounts the pupil tree, so nothing carries over. Rotating never remounts the navigator.
+Planned: ARView, Videos, Games, Achievements.
 
 ## Screen state
 
@@ -34,7 +33,7 @@ Per-screen local state (`useState`/`useReducer`), matching the prototype:
 | Screen | State |
 |---|---|
 | Lesson | `sectionIndex: 0..3` |
-| OrganDetail / ARView / Viewer | `selectedPart: string` (defaults to `organ.parts[0].name`) |
+| ARView / Viewer | `selectedPart: string` (defaults to `organ.parts[0].name`) |
 | ARView / Viewer | `tool: 'rotate' \| 'scale' \| 'move'`, `labelsVisible: boolean` (default true) |
 | ARScan | `tracking: 'searching' \| 'found' \| 'lost' \| 'dark' \| 'unsupported'` |
 | Quiz | `questionIndex`, `picked: number \| null`, `checked: boolean`, `answers: number[]` |
@@ -48,6 +47,9 @@ Keep it small. One context or Zustand store:
   lesson. Default `heart`.
 - `connectivity` — from NetInfo, **display only**. Drives the tutor status line and composer
   state. Never gates navigation or content.
+- `profile` — the pupil in use (`ProfileProvider`); repositories scope every query with it
+  (`src/data/currentProfile.ts`).
+- `theme` — light/dark, saved for the tablet in `app_state` (`setting:theme`).
 - `progress` — read model over SQLite (per-system `done`/`total`, quiz scores, AR placements,
   streak). Invalidate after each write.
 
@@ -55,9 +57,12 @@ Keep it small. One context or Zustand store:
 
 | Trigger | Effect |
 |---|---|
-| "Allow camera" / "Skip" | set `onboarding.done`, request permission (allow only), reset to Tabs |
-| Home continue card | `Lesson { organId: activeOrgan, sectionIndex: lastSection }` |
-| Organ tile / lessons row | `OrganDetail { organId, partName: firstPart }`, set `activeOrganId` |
+| Get started / New pupil | `NewName`; saving or skipping creates the profile and opens Home |
+| Pupil card on Who | select the profile, open Home |
+| Switch pupil | clear the profile, open Who |
+| Home continue card | `Lesson { organId: activeOrgan, sectionIndex: first unfinished }` |
+| Path step on Lessons | `Lesson`, `Activity` or `Quiz`; set `activeOrganId` |
+| Activity completed | write `activity_progress`; the lesson re-reads it on focus |
 | Lesson "Next section" | `sectionIndex + 1`; write `lesson_progress` |
 | Lesson "Take the quiz" | `Quiz { organId }` with fresh state |
 | Quiz "Check answer" | `checked = true`, append `picked` to `answers` |

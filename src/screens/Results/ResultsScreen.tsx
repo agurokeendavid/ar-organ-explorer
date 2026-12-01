@@ -1,77 +1,135 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
+import { RootStackScreenProps } from '../../app/navigation/types';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { RootStackScreenProps } from '../../app/navigation/types';
+import { Confetti, Pop, Rise } from '../../components/Motion';
+import { Robot } from '../../components/Robot';
+import { Screen } from '../../components/Screen';
 import { content, getOrgan, getQuestions } from '../../data/content';
 import { getResultsNote } from '../../features/quiz/resultsNote';
-import { colors, fontFamily, radius, spacing, textStyles } from '../../theme/tokens';
+import { edge, maxWidth, radius, spacing, raised } from '../../theme/tokens';
+import { themed, useUi } from '../../theme/ui';
 
 function getBadgeName(key: string): string {
-  const earned = content.badges.earned.find(badge => badge.key === key);
-  if (earned) return earned.name;
-  const locked = content.badges.locked.find(badge => badge.key === key);
-  return locked?.name ?? key;
+  const badge = [...content.badges.earned, ...content.badges.locked].find(
+    b => b.key === key,
+  );
+  return badge?.name ?? key;
 }
 
-export function ResultsScreen({ route, navigation }: RootStackScreenProps<'Results'>) {
+export function ResultsScreen({
+  route,
+  navigation,
+}: RootStackScreenProps<'Results'>) {
   const { organId, answers, newBadgeKeys } = route.params;
+  const { colors, text, layout } = useUi();
+  const styles = useStyles();
   const questions = getQuestions(organId);
-  const score = answers.filter((answer, i) => answer === questions[i]?.answer).length;
+  const score = answers.filter(
+    (answer, i) => answer === questions[i]?.answer,
+  ).length;
   const total = questions.length;
-  const organ = getOrgan(organId);
-  const note = getResultsNote(organ?.system ?? '', questions, answers);
+  const note = getResultsNote(
+    getOrgan(organId)?.system ?? '',
+    questions,
+    answers,
+  );
+  const tone = colors.groups.assess;
 
   return (
-    <SafeAreaView style={styles.root} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <Screen title="Results" group="assess" onBack={navigation.goBack}>
+      <Rise style={styles.body}>
         {newBadgeKeys.length > 0 ? (
-          <View style={styles.badgeRow}>
+          <View style={styles.badges}>
             {newBadgeKeys.map(key => (
-              <View key={key} style={styles.badgePill}>
-                <Text style={[textStyles.labelSm, styles.badgePillText]}>{getBadgeName(key)}</Text>
-              </View>
+              <Pop key={key} style={styles.badge}>
+                <Icon name="military-tech" size={24} color={colors.accent.on} />
+                <Text style={[text.bodyStrong, { color: colors.accent.on }]}>
+                  {getBadgeName(key)}
+                </Text>
+              </Pop>
             ))}
           </View>
         ) : null}
 
-        <Text style={styles.score}>
-          {score} / {total}
-        </Text>
-        <Text style={[textStyles.body, styles.note]}>
-          {note}
-        </Text>
+        <View
+          style={[
+            styles.score,
+            { backgroundColor: tone.solid },
+            raised(tone.edge, edge.card),
+          ]}
+        >
+          <Robot mood="glad" size={layout.tablet ? 130 : 96} />
+          <View style={styles.scoreText}>
+            <View
+              style={styles.stars}
+              importantForAccessibility="no-hide-descendants"
+            >
+              {questions.map((question, i) => (
+                <Icon
+                  key={question.q}
+                  name={i < score ? 'star' : 'star-border'}
+                  size={layout.tablet ? 38 : 32}
+                  color={i < score ? colors.star.fill : tone.on}
+                />
+              ))}
+            </View>
+            <Text style={[text.score, { color: tone.on }]}>
+              {score} / {total}
+            </Text>
+            <Text style={[text.bodyStrong, { color: tone.on }]}>{note}</Text>
+          </View>
+          {score === total ? <Confetti /> : null}
+        </View>
 
-        <View style={styles.reviewList}>
-          {questions.map((question, index) => {
-            const answer = answers[index];
-            const isAnswered = answer !== null && answer !== undefined;
-            const isCorrect = isAnswered && answer === question.answer;
+        {questions.map((question, index) => {
+          const answer = answers[index];
+          const isAnswered = answer !== null && answer !== undefined;
+          const isCorrect = isAnswered && answer === question.answer;
+          const mark = !isAnswered
+            ? { solid: colors.text.muted, on: colors.surface }
+            : isCorrect
+            ? colors.success
+            : colors.error;
 
-            return (
-              <View key={question.q} style={styles.reviewRow}>
+          return (
+            <View
+              key={question.q}
+              style={[styles.review, { borderColor: mark.solid }]}
+            >
+              <View style={[styles.mark, { backgroundColor: mark.solid }]}>
                 <Icon
                   name={!isAnswered ? 'remove' : isCorrect ? 'check' : 'close'}
-                  size={20}
-                  color={
-                    !isAnswered
-                      ? colors.text.faint
-                      : isCorrect
-                        ? colors.success.default
-                        : colors.error.default
-                  }
+                  size={24}
+                  color={mark.on}
                 />
-                <View style={styles.reviewDetails}>
-                  <Text style={[textStyles.bodySm, styles.reviewQuestion]}>{question.q}</Text>
-                  <Text style={[textStyles.meta, styles.reviewAnswer]}>
-                    {isAnswered ? `You said: ${question.options[answer]}` : 'Not answered'}
-                  </Text>
-                </View>
               </View>
-            );
-          })}
-        </View>
+              <View style={styles.reviewText}>
+                <Text
+                  style={[text.smallStrong, { color: colors.text.primary }]}
+                >
+                  {question.q}
+                </Text>
+                <Text style={[text.small, { color: colors.text.body }]}>
+                  {isAnswered
+                    ? `You said: ${question.options[answer]}`
+                    : 'Not answered'}
+                </Text>
+                {isCorrect ? null : (
+                  <Text
+                    style={[text.smallStrong, { color: colors.success.solid }]}
+                  >
+                    Correct answer: {question.options[question.answer]}
+                  </Text>
+                )}
+                <Text style={[text.small, { color: colors.text.body }]}>
+                  {question.why}
+                </Text>
+              </View>
+            </View>
+          );
+        })}
 
         <View style={styles.actions}>
           <Button
@@ -80,66 +138,60 @@ export function ResultsScreen({ route, navigation }: RootStackScreenProps<'Resul
           />
           <Button
             label="Back to lessons"
-            variant="ghost"
-            onPress={() => navigation.navigate('Tabs', { screen: 'LessonsTab' })}
+            tone="link"
+            onPress={() => navigation.popTo('Lessons')}
           />
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </Rise>
+    </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: colors.bg.app,
-  },
-  content: {
-    padding: spacing[20],
-    gap: spacing[16],
-  },
-  badgeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing[8],
-  },
-  badgePill: {
-    backgroundColor: colors.accent.ar,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing[12],
-    paddingVertical: spacing[6],
-  },
-  badgePillText: {
-    color: colors.text.onDark,
-  },
-  score: {
-    fontFamily: fontFamily.displayExtraBold,
-    fontSize: 40,
-    color: colors.text.primary,
-  },
-  note: {
-    color: colors.text.body,
-  },
-  reviewList: {
-    gap: spacing[12],
-  },
-  reviewRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing[12],
-  },
-  reviewDetails: {
-    flex: 1,
-    gap: spacing[3],
-  },
-  reviewQuestion: {
-    color: colors.text.primary,
-  },
-  reviewAnswer: {
-    color: colors.text.muted,
-  },
-  actions: {
-    gap: spacing[10],
-    marginTop: spacing[8],
-  },
-});
+const useStyles = themed(({ colors }) =>
+  StyleSheet.create({
+    body: {
+      width: '100%',
+      maxWidth: maxWidth.list,
+      alignSelf: 'center',
+      gap: spacing[14],
+    },
+    badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] },
+    badge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing[6],
+      paddingHorizontal: spacing[14],
+      paddingVertical: spacing[8],
+      borderRadius: radius.pill,
+      backgroundColor: colors.accent.solid,
+    },
+    score: {
+      overflow: 'hidden',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: spacing[14],
+      padding: spacing[16],
+      borderRadius: radius.xl,
+    },
+    scoreText: { flexShrink: 1, gap: spacing[4] },
+    stars: { flexDirection: 'row', flexWrap: 'wrap' },
+    review: {
+      flexDirection: 'row',
+      gap: spacing[12],
+      padding: spacing[14],
+      borderWidth: 2.5,
+      borderRadius: radius.md,
+      backgroundColor: colors.surface,
+    },
+    mark: {
+      width: 38,
+      height: 38,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: radius.chip,
+    },
+    reviewText: { flex: 1, gap: spacing[6] },
+    actions: { gap: spacing[10], marginTop: spacing[8] },
+  }),
+);

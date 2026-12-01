@@ -18,9 +18,9 @@ export type LabelPlacement = {
 
 export const LABEL_EDGE_INSET = 8;
 /** Minimum vertical distance between pill centres on the same side. */
-export const LABEL_MIN_GAP = 34;
+export const LABEL_MIN_GAP = 46;
 /** Half a pill's height; pills are kept this far inside the top/bottom edges. */
-export const LABEL_HALF_HEIGHT = 14;
+export const LABEL_HALF_HEIGHT = 20;
 
 export function layoutLabels(
   labels: readonly LabelInput[],

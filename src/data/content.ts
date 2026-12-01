@@ -94,6 +94,10 @@ export function getQuestions(organId: string): Question[] {
   return content.quiz[organId] ?? [];
 }
 
+export function getActivityForOrgan(organId: string): RouteActivity | undefined {
+  return content.activities?.[organId];
+}
+
 export function getActivity(organId: string, activityId: string): RouteActivity | undefined {
   const activity = content.activities?.[organId];
   return activity?.id === activityId ? activity : undefined;

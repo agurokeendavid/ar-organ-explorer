@@ -47,6 +47,19 @@ export function getQuizzesTakenCount(quizAttemptRows: QuizAttemptRow[]): number 
   return quizAttemptRows.length;
 }
 
+/** The pupil's best attempt at an organ's quiz, by share of correct answers. */
+export function getBestAttempt(
+  organId: string,
+  rows: QuizAttemptRow[],
+): QuizAttemptRow | undefined {
+  return rows
+    .filter(row => row.organ_id === organId && row.total > 0)
+    .reduce<QuizAttemptRow | undefined>(
+      (best, row) => (!best || row.score / row.total > best.score / best.total ? row : best),
+      undefined,
+    );
+}
+
 export function getOrgansInArCount(arPlacementRows: ArPlacementRow[]): number {
   return new Set(arPlacementRows.map(row => row.organ_id)).size;
 }

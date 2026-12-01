@@ -5,7 +5,8 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, textStyles } from '../../theme/tokens';
+import { radius, spacing } from '../../theme/tokens';
+import { themed, useUi } from '../../theme/ui';
 import { LABEL_EDGE_INSET, layoutLabels } from './labelLayout';
 import type { ScreenPoint } from './projection';
 
@@ -25,6 +26,8 @@ export type LabelOverlayProps = {
 };
 
 export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: LabelOverlayProps) {
+  const { text } = useUi();
+  const styles = useStyles();
   const placements = layoutLabels(
     labels.map(l => ({ key: l.partName, anchor: l.anchor })),
     stageWidth,
@@ -66,7 +69,7 @@ export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: Labe
               selected && styles.pillSelected,
             ]}
           >
-            <Text numberOfLines={1} style={[styles.text, selected && styles.textSelected]}>
+            <Text numberOfLines={1} style={[text.smallStrong, styles.text, selected && styles.textSelected]}>
               {p.key}
             </Text>
           </Pressable>
@@ -83,39 +86,36 @@ export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: Labe
   );
 }
 
-const styles = StyleSheet.create({
-  dot: {
-    position: 'absolute',
-    width: DOT,
-    height: DOT,
-    borderRadius: DOT / 2,
-    backgroundColor: colors.text.primary,
-  },
-  line: {
-    position: 'absolute',
-    height: 1,
-    transformOrigin: 'left center',
-    backgroundColor: colors.label.line,
-  },
-  pill: {
-    position: 'absolute',
-    transform: [{ translateY: '-50%' }],
-    backgroundColor: colors.label.bg,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing[10],
-    paddingVertical: spacing[5],
-  },
-  pillSelected: {
-    backgroundColor: colors.primary.default,
-    borderColor: colors.primary.default,
-  },
-  text: {
-    ...textStyles.labelSm,
-    color: colors.text.primary,
-  },
-  textSelected: {
-    color: colors.text.onDark,
-  },
-});
+const useStyles = themed(({ colors }) =>
+  StyleSheet.create({
+    dot: {
+      position: 'absolute',
+      width: DOT,
+      height: DOT,
+      borderRadius: DOT / 2,
+      backgroundColor: colors.label.text,
+    },
+    line: {
+      position: 'absolute',
+      height: 2,
+      transformOrigin: 'left center',
+      backgroundColor: colors.label.line,
+    },
+    pill: {
+      position: 'absolute',
+      transform: [{ translateY: '-50%' }],
+      backgroundColor: colors.label.bg,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: colors.border,
+      paddingHorizontal: spacing[12],
+      paddingVertical: spacing[6],
+    },
+    pillSelected: {
+      backgroundColor: colors.primary.solid,
+      borderColor: colors.primary.solid,
+    },
+    text: { color: colors.label.text },
+    textSelected: { color: colors.primary.on },
+  }),
+);

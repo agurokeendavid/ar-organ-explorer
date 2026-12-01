@@ -1,78 +1,145 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
-import Animated from 'react-native-reanimated';
-import { colors, radius, spacing, textStyles } from '../theme/tokens';
-import { usePressScale } from './usePressScale';
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
+import {
+  GroupKey,
+  edge,
+  minTouch,
+  motion,
+  radius,
+  spacing,
+  raised,
+} from '../theme/tokens';
+import { themed, Ui, useUi } from '../theme/ui';
+import { Icon } from './Icon';
+
+export type ButtonTone =
+  | 'primary'
+  | 'accent'
+  | GroupKey
+  | 'plain'
+  | 'link'
+  | 'danger';
 
 export type ButtonProps = {
   label: string;
   onPress?: () => void;
-  variant?: 'primary' | 'ghost';
+  tone?: ButtonTone;
+  icon?: string;
+  /** 58 dp tall by default; `small` is 50 dp. */
+  small?: boolean;
   disabled?: boolean;
+  style?: StyleProp<ViewStyle>;
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled = false }: ButtonProps) {
-  const { style: pressStyle, onPressIn, onPressOut } = usePressScale();
+function toneColors({ colors }: Ui, tone: ButtonTone) {
+  switch (tone) {
+    case 'plain':
+      return { solid: colors.surface, on: colors.link, edge: colors.border };
+    case 'danger':
+      return {
+        solid: colors.surface,
+        on: colors.error.solid,
+        edge: colors.border,
+      };
+    case 'link':
+      return { solid: undefined, on: colors.link, edge: undefined };
+    case 'primary':
+    case 'accent':
+      return colors[tone];
+    default:
+      return colors.groups[tone];
+  }
+}
+
+/** Chunky button with a raised edge that sinks while pressed. */
+export function Button({
+  label,
+  onPress,
+  tone = 'primary',
+  icon,
+  small = false,
+  disabled = false,
+  style,
+}: ButtonProps) {
+  const ui = useUi();
+  const styles = useStyles();
+  const palette = disabled
+    ? {
+        solid: ui.colors.track,
+        on: ui.colors.text.muted,
+        edge: ui.colors.border,
+      }
+    : toneColors(ui, tone);
+  const flat = tone === 'link';
+  const outlined = !disabled && (tone === 'plain' || tone === 'danger');
 
   return (
-    <Animated.View style={disabled ? undefined : pressStyle}>
-      <Pressable
-        onPress={disabled ? undefined : onPress}
-        onPressIn={disabled ? undefined : onPressIn}
-        onPressOut={disabled ? undefined : onPressOut}
-        android_ripple={undefined}
-        disabled={disabled}
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        accessibilityState={{ disabled }}
-        style={({ pressed }) => [
-          styles.base,
-          variant === 'primary' && styles.primary,
-          variant === 'primary' && pressed && !disabled && styles.primaryPressed,
-          disabled && styles.disabled,
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => [
+        styles.base,
+        small && styles.small,
+        flat && styles.flat,
+        icon ? styles.withIcon : null,
+        outlined && styles.outlined,
+        { backgroundColor: palette.solid, borderColor: palette.edge },
+        palette.edge !== undefined && raised(palette.edge, edge.button),
+        pressed && styles.pressed,
+        style,
+      ]}
+    >
+      {icon ? (
+        <View style={styles.icon}>
+          <Icon name={icon} size={24} color={palette.on} />
+        </View>
+      ) : null}
+      <Text
+        // Android can otherwise wrap a custom bold font one word early and hide the rest.
+        textBreakStrategy="simple"
+        style={[
+          small || flat ? ui.text.bodyStrong : ui.text.button,
+          styles.label,
+          { color: palette.on },
         ]}
       >
-        {({ pressed }) => (
-          <Text
-            style={[
-              textStyles.button,
-              variant === 'primary' || disabled
-                ? styles.labelOnFill
-                : [styles.labelGhost, pressed && !disabled && styles.labelGhostPressed],
-            ]}
-          >
-            {label}
-          </Text>
-        )}
-      </Pressable>
-    </Animated.View>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  base: {
-    height: 54,
-    borderRadius: radius.button,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing[20],
-  },
-  primary: {
-    backgroundColor: colors.primary.default,
-  },
-  primaryPressed: {
-    backgroundColor: colors.primary.pressed,
-  },
-  disabled: {
-    backgroundColor: colors.text.disabled,
-  },
-  labelOnFill: {
-    color: colors.text.onDark,
-  },
-  labelGhost: {
-    color: colors.text.secondary,
-  },
-  labelGhostPressed: {
-    color: colors.text.primary,
-  },
-});
+const useStyles = themed(() =>
+  StyleSheet.create({
+    base: {
+      minHeight: 58,
+      borderRadius: radius.button,
+      // Stretched: the label is as wide as the button, so it never wraps early.
+      alignItems: 'stretch',
+      justifyContent: 'center',
+      paddingHorizontal: spacing[16],
+      paddingVertical: spacing[8],
+    },
+    small: { minHeight: 50, paddingHorizontal: spacing[12] },
+    withIcon: { flexDirection: 'row', alignItems: 'center' },
+    outlined: { borderWidth: 2 },
+    flat: { minHeight: minTouch },
+    pressed: { transform: [{ translateY: motion.pressShift }] },
+    icon: { marginRight: spacing[8] },
+    label: {
+      textAlign: 'center',
+      flexShrink: 1,
+      paddingHorizontal: spacing[3],
+    },
+  }),
+);

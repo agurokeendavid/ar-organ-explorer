@@ -1,3 +1,4 @@
+import { readProfileId, writeProfileId } from '../currentProfile';
 import { getDb } from '../db';
 import { QuizAttemptRow } from '../selectors';
 
@@ -10,22 +11,31 @@ export function recordQuizAttempt(
   questionSet: string = `${organId}:legacy`,
 ): void {
   getDb().execute(
-    'INSERT INTO quiz_attempt (organ_id, score, total, answers, taken_at, question_set) VALUES (?, ?, ?, ?, ?, ?);',
-    [organId, score, total, JSON.stringify(answers), takenAt, questionSet],
+    'INSERT INTO quiz_attempt (profile_id, organ_id, score, total, answers, taken_at, question_set) VALUES (?, ?, ?, ?, ?, ?, ?);',
+    [
+      writeProfileId(),
+      organId,
+      score,
+      total,
+      JSON.stringify(answers),
+      takenAt,
+      questionSet,
+    ],
   );
 }
 
 export function getQuizAttemptsForOrgan(organId: string): QuizAttemptRow[] {
   const result = getDb().execute<QuizAttemptRow>(
-    'SELECT organ_id, score, total, taken_at FROM quiz_attempt WHERE organ_id = ?;',
-    [organId],
+    'SELECT organ_id, score, total, taken_at FROM quiz_attempt WHERE profile_id = ? AND organ_id = ?;',
+    [readProfileId(), organId],
   );
   return result.rows._array;
 }
 
 export function getAllQuizAttempts(): QuizAttemptRow[] {
   const result = getDb().execute<QuizAttemptRow>(
-    'SELECT organ_id, score, total, taken_at FROM quiz_attempt;',
+    'SELECT organ_id, score, total, taken_at FROM quiz_attempt WHERE profile_id = ?;',
+    [readProfileId()],
   );
   return result.rows._array;
 }

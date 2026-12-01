@@ -68,3 +68,49 @@ maybe('migration 002 (C1 circulatory)', () => {
     expect(db.prepare('SELECT COUNT(*) AS n FROM lesson_progress_archive').all()).toEqual([{ n: 0 }]);
   });
 });
+
+maybe('migration 003 (pupil profiles)', () => {
+  it('moves single-pupil data into the first profile', () => {
+    const db = openMemoryDb()!;
+    migrate(db, 0, 2);
+    db.prepare('INSERT INTO lesson_progress VALUES (?, ?, ?)').run('heart', 0, 10);
+    db.prepare(
+      'INSERT INTO quiz_attempt (organ_id, score, total, answers, taken_at, question_set) VALUES (?, ?, ?, ?, ?, ?)',
+    ).run('heart', 4, 5, '[]', 13, 'heart:c1');
+    db.prepare('INSERT INTO badge VALUES (?, ?)').run('first_lesson', 14);
+    db.prepare('INSERT INTO app_state VALUES (?, ?)').run('activity:heart:circulation-routes', '15');
+    db.prepare('INSERT INTO app_state VALUES (?, ?)').run('setting:theme', 'dark');
+
+    migrate(db, 2, 3);
+
+    expect(db.prepare('SELECT id, name FROM profile').all()).toEqual([
+      { id: 1, name: 'Explorer 1' },
+    ]);
+    expect(db.prepare('SELECT * FROM lesson_progress').all()).toEqual([
+      { profile_id: 1, organ_id: 'heart', section_index: 0, completed_at: 10 },
+    ]);
+    expect(db.prepare('SELECT profile_id, score FROM quiz_attempt').all()).toEqual([
+      { profile_id: 1, score: 4 },
+    ]);
+    expect(db.prepare('SELECT * FROM badge').all()).toEqual([
+      { profile_id: 1, key: 'first_lesson', earned_at: 14 },
+    ]);
+    expect(db.prepare('SELECT * FROM activity_progress').all()).toEqual([
+      { profile_id: 1, organ_id: 'heart', activity_id: 'circulation-routes', completed_at: 15 },
+    ]);
+    expect(db.prepare('SELECT key FROM app_state').all()).toEqual([{ key: 'setting:theme' }]);
+  });
+
+  it('creates no profile on a clean install, and keeps pupils apart', () => {
+    const db = openMemoryDb()!;
+    migrate(db, 0, 3);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM profile').all()).toEqual([{ n: 0 }]);
+
+    const ins = db.prepare('INSERT INTO lesson_progress VALUES (?, ?, ?, ?)');
+    ins.run(1, 'heart', 0, 1);
+    ins.run(2, 'heart', 0, 2);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM lesson_progress WHERE profile_id = 2').all()).toEqual([
+      { n: 1 },
+    ]);
+  });
+});

@@ -12,12 +12,12 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M6 built (scaffold, theme, data layer, Home/Lessons, lesson reader, quiz + results, 3D viewer). M7 (AR), M8 (Progress), M9 (Tutor) and M10 (polish) are not built yet |
+| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report. M7 (AR), achievements (M8), M9 (Tutor), M10 (polish), videos and games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
 | 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
-| Pilot build | Only Circulatory is listed. Release builds hide the unfinished Tutor and Me screens, and AR shows a "not ready" message that opens the 3D viewer instead |
-| Verified | Typecheck, lint and 70 tests pass. The full pupil flow was run on an Android emulator in airplane mode, including saved progress, resume, quiz retry, upgrade and 1.3× text |
-| Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a 10" tablet, and science/teacher review |
+| Pilot build | Only Circulatory is listed. Release builds hide the unfinished Tutor, and AR shows a "not ready" message that opens the 3D viewer instead |
+| Verified | Typecheck, lint and 155 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
+| Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a physical tablet, and science/teacher review |
 
 Full details, including the lesson and quiz text, model licence, test evidence and open items,
 are in [`docs/content-delivery/01-circulatory.md`](docs/content-delivery/01-circulatory.md).
@@ -36,9 +36,9 @@ The outline decides what the app contains and how it is grouped.
   side by side. *Earlier plain
   version* is the same flow before the livelier look, kept in case the client prefers it. The other
   pages are earlier proposals.
-- **Not in the app yet.** Nothing in `src/` has changed for this direction. `AGENTS.md` and
-  `docs/01`, `02`, `03`, `04`, `06` and `07` still describe the earlier design and are updated
-  when implementation starts.
+- **Built** (2026-12-01), except AR, videos, games, achievements and the tutor. `AGENTS.md` and
+  `docs/01`, `02`, `03` and `05` describe it; `docs/04`, `06` and `07` still describe the earlier plan
+  for the parts that are not built.
 
 ### App flow
 
@@ -54,22 +54,22 @@ at any time.
 | # | Group | Feature | What the pupil does | State in the app |
 |---|---|---|---|---|
 | 1.1 | Lessons | Organized Lessons | Chooses one of the six body systems | Built; the pilot lists Circulatory only |
-| 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, without illustrations |
+| 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, with a picture from the 3D model |
 | 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | **New.** Scans the printed AR card. The earlier plan was table placement (M7), also not built |
 | 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Not built (M7) |
-| 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built; Organ detail is still a separate screen and is to be merged into it |
+| 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built, with Organ detail merged in |
 | 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | **New.** Not built; no videos supplied |
 | 4.1 | Assessment | Quiz | Answers questions based on the lesson | Built |
-| 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built; the review list still needs the correct answer and explanation |
+| 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
-| 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Not built (M8) |
+| 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
 | 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Not built (M8) |
 | 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Not built (M9) |
 | 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Not built (M9) |
 
-**Navigation.** Phone and portrait tablet: bottom tabs for Home, Lessons, AR & 3D, Quiz and
-Progress; Videos and AI Tutor open from Home. Landscape tablet (840 dp or wider): a left rail with
-Home and all six groups, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
+**Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D, Quiz and
+Progress. Landscape tablet (840 dp or wider): a left rail with the same entries (Videos and AI Tutor
+join when built), and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
 is in the header of every screen.
 
 ### Decisions from the owner and client
@@ -85,11 +85,12 @@ is in the header of every screen.
 | Achievements | Earned for finishing each topic and each game, plus the suggestions below |
 | Name | Pupils enter a name at the start and can change it from Home |
 | Shared tablets | Tablets belong to the school and may be shared, so each pupil has a **profile** with separate progress |
+| Design | The client approved the **livelier Bright Classroom** design |
 | Organ detail | Merged into the 3D Viewer (overview, stats and parts) |
 | 3D models | The project team supplies the other five. Models generated from references are used during development |
 | Tablets | The owner will ask the school for tablets that support Google ARCore |
 
-**Profiles and privacy (proposed).** First name or nickname, at most 20 characters, optional
+**Profiles and privacy (built as proposed).** First name or nickname, at most 20 characters, optional
 (skipping gives "Explorer 1"). Two pupils on one tablet cannot have the same name. Names and
 progress are stored only on that tablet and never sent anywhere, so progress does not follow a pupil
 to another tablet. There is no password: other users of the tablet can see the names and could open
@@ -97,9 +98,7 @@ another profile. A profile can be removed, with a second tap to confirm. Lessons
 scores, badges, streak and tutor chat are kept per profile. Light/dark mode and the camera
 permission belong to the tablet.
 
-**Technical note.** Today's SQLite tables hold one pupil's data. Profiles need a migration that adds
-a profile to `lesson_progress`, `quiz_attempt`, `ar_placement`, `badge`, `tutor_message` and the
-per-pupil `app_state` keys, and keeps existing data in the first profile.
+**Technical note.** Migration 003 adds the profiles and keeps existing data in the first one.
 
 **Illustrations (proposed).** Use pictures rendered from the app's own 3D models, so lessons, AR
 cards and the 3D Viewer show the same organ. Avoid AI-generated anatomy diagrams: they often contain
@@ -124,7 +123,7 @@ wrong parts or labels. Any AI-generated anatomy, including the videos, needs a s
 
 "Lung learner" would be replaced by the Respiratory topic badge.
 
-### Visual style (prototype, pending client approval)
+### Visual style (approved)
 
 Bright Classroom, made livelier: a chalkboard Home, an original robot guide, one strong colour per
 feature group, chunky buttons, a learning path for lessons, a blood drop that travels the route,
@@ -190,8 +189,8 @@ Follow-up questions for the Body Explorer AR app
 10. GAMES (for the final task)
     Which games do you want for each body system?
 
-11. DESIGN
-    Do you like the new look and the robot guide? What name should it have?
+11. ROBOT
+    What name should the robot guide have?
 ```
 
 For the developer: only `heart.glb` is a real model. The other catalog models are placeholders,
@@ -234,8 +233,6 @@ No HTML, CSS or three.js from these files should ship in the app.
 
 ## Fidelity
 
-This section describes the earlier design, until docs 01 and 02 are updated for Bright Classroom.
-
 **High fidelity.** Colors, typography, spacing, radii, copy and interaction states in the
 prototype are final and documented exactly in `docs/01-design-tokens.md` and
 `docs/02-screens.md`. Recreate the UI to match those values. Two known non-final items:
@@ -269,7 +266,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 New flow: Get Started · Enter/Change Name · Who is learning? · Camera access · Home · Lessons · Lesson · Activity · AR Scanner · AR View · 3D Viewer · Videos · Quiz ·
 Results · Games · Progress Report · Achievements · AI Tutor
 
-`docs/02-screens.md` details the earlier 13 screens. Get Started and
+`docs/02-screens.md` details each screen. Get Started and
 Camera access replace Onboarding/Permissions, and Organ detail moves into the 3D Viewer.
 
 ## Assets used in the design

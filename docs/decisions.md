@@ -106,7 +106,7 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   answers stay interpretable. Badges already earned are kept.
 - Migrations now run inside a transaction each.
 
-## Client outline and Bright Classroom (2026-12-01, not implemented yet)
+## Client outline and Bright Classroom (2026-12-01)
 
 - Source: `design/outline_parts_and_features_ar_learning_application.jpg` and the owner's answers,
   recorded in README.md under "Approved direction".
@@ -119,3 +119,21 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   password. Needs a migration of the single-pupil tables (README, "Technical note").
 - **Organ detail** merges into the 3D Viewer.
 - **AR cards:** a ready-made PDF of six cards, printed by the school. No printing from the app.
+
+## Bright Classroom build (2026-12-01)
+
+- The client approved the livelier design. Built: theme and dark mode, adaptive layouts, Get started,
+  profiles, Home, Lessons path, Lesson, Activity, 3D Viewer (with Organ detail), Quiz, Results,
+  Progress Report. Not built: AR (M7), videos, games, achievements, tutor (M9).
+- **No new native library:** the robot and drops are bundled PNGs, the blood map is plain views and
+  the raised edges are `boxShadow`.
+- **Navigation:** one native stack with our own bar/rail. The unused `@react-navigation/bottom-tabs`
+  was removed, as were the dev-only component gallery and data panel.
+- **AR & 3D in the nav bar opens the 3D Viewer** until AR exists; AR Scanner on Home shows the fallback.
+- **Progress Report was brought forward from M8** because it needs no new content. Achievements wait
+  for the client's badge names.
+- **`android:gwpAsanMode="never"`:** Android's GWP-ASan memory sampler, on for a random few launches,
+  froze the app ("isn't responding"): it walks a Hermes fiber stack, crashes and deadlocks. Forced on
+  with system properties it froze 11 of 12 observed launches at one sampling rate (0 of 3 at another) on the API 37 x86_64 emulator. Those properties
+  override the manifest, so the opt-out itself was not provable there; without forcing, 8 of 8
+  launches were clean. Cost: no GWP-ASan bug sampling in this app.
