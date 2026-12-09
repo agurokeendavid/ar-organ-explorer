@@ -11,6 +11,7 @@ import {
   isActivityComplete,
   markActivityComplete,
 } from '../../data/repositories/activityProgress';
+import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import {
   initialRouteActivityState,
   RouteActivityState,
@@ -56,7 +57,10 @@ function RouteActivityView({
   );
 
   useEffect(() => {
-    if (state.complete) markActivityComplete(organId, activity.id);
+    if (state.complete) {
+      markActivityComplete(organId, activity.id);
+      evaluateAndPersistBadges();
+    }
   }, [state.complete, organId, activity.id]);
 
   const route = activity.routes[state.routeIndex];

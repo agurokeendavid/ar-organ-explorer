@@ -1,5 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { AchievementsScreen } from '../../screens/Achievements/AchievementsScreen';
 import { ActivityScreen } from '../../screens/Activity/ActivityScreen';
 import { ARScanScreen } from '../../screens/ARScan/ARScanScreen';
 import { HomeScreen } from '../../screens/Home/HomeScreen';
@@ -50,6 +51,7 @@ export function PupilNavigator() {
       <Stack.Screen name="Quiz" component={QuizScreen} />
       <Stack.Screen name="Results" component={ResultsScreen} />
       <Stack.Screen name="Progress" component={ProgressScreen} />
+      <Stack.Screen name="Achievements" component={AchievementsScreen} />
       <Stack.Screen name="EditName" component={EditNameScreen} />
       <Stack.Screen name="Tutor" component={TutorScreen} />
     </Stack.Navigator>

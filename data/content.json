@@ -437,53 +437,107 @@
     }
   ],
   "badges": {
-    "earned": [
+    "$note": "Names and wording proposed in README (Achievements), pending client approval. {topic} badges are made for each published topic. A badge with a feature is shown only once that feature is built.",
+    "list": [
       {
         "key": "first_lesson",
         "name": "First lesson",
-        "icon": "auto_stories"
+        "how": "Finish your first section",
+        "icon": "auto-stories",
+        "tone": "lessons"
+      },
+      {
+        "key": "topic",
+        "name": "{topic} Expert",
+        "how": "Finish the {topic} topic",
+        "icon": "star",
+        "tone": "progress",
+        "perTopic": true
+      },
+      {
+        "key": "blood_traveler",
+        "name": "Blood Traveler",
+        "how": "Follow blood through both routes",
+        "icon": "water-drop",
+        "tone": "videos",
+        "topic": "heart"
       },
       {
         "key": "quiz_starter",
         "name": "Quiz starter",
-        "icon": "task_alt"
-      },
-      {
-        "key": "ar_beginner",
-        "name": "AR beginner",
-        "icon": "view_in_ar"
-      },
-      {
-        "key": "streak_3",
-        "name": "3-day streak",
-        "icon": "local_fire_department"
-      },
-      {
-        "key": "lung_learner",
-        "name": "Lung learner",
-        "icon": "air"
-      },
-      {
-        "key": "curious_mind",
-        "name": "Curious mind",
-        "icon": "psychology"
-      }
-    ],
-    "locked": [
-      {
-        "key": "ar_adventurer",
-        "name": "AR Adventurer",
-        "how": "Place 3 different organs in AR"
+        "how": "Finish your first quiz",
+        "icon": "quiz",
+        "tone": "assess"
       },
       {
         "key": "quiz_ace",
         "name": "Quiz Ace",
-        "how": "Score 10/10 on any quiz"
+        "how": "Get every answer right in a quiz",
+        "icon": "emoji-events",
+        "tone": "assess"
+      },
+      {
+        "key": "ar_beginner",
+        "name": "AR beginner",
+        "how": "Scan your first AR card",
+        "icon": "view-in-ar",
+        "tone": "model",
+        "feature": "ar"
+      },
+      {
+        "key": "ar_adventurer",
+        "name": "AR Adventurer",
+        "how": "Scan 3 different AR cards",
+        "icon": "view-in-ar",
+        "tone": "model",
+        "feature": "ar",
+        "minTopics": 3
+      },
+      {
+        "key": "video_fan",
+        "name": "Video Fan",
+        "how": "Watch your first video",
+        "icon": "play-circle",
+        "tone": "videos",
+        "feature": "videos"
+      },
+      {
+        "key": "curious_mind",
+        "name": "Curious mind",
+        "how": "Ask the AI Tutor 5 questions",
+        "icon": "smart-toy",
+        "tone": "tutor",
+        "feature": "tutor"
+      },
+      {
+        "key": "streak_3",
+        "name": "3-day streak",
+        "how": "Learn 3 days in a row",
+        "icon": "local-fire-department",
+        "tone": "progress"
+      },
+      {
+        "key": "game_player",
+        "name": "Game Player",
+        "how": "Finish your first game",
+        "icon": "sports-esports",
+        "tone": "lessons",
+        "feature": "games"
+      },
+      {
+        "key": "game_champion",
+        "name": "Game Champion",
+        "how": "Finish every game",
+        "icon": "sports-esports",
+        "tone": "lessons",
+        "feature": "games"
       },
       {
         "key": "full_explorer",
         "name": "Full Explorer",
-        "how": "Finish all six organ systems"
+        "how": "Finish all six organ systems",
+        "icon": "military-tech",
+        "tone": "model"
       }
     ]
   },

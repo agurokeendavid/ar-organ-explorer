@@ -12,7 +12,7 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report. M7 (AR), achievements (M8), M9 (Tutor), M10 (polish), videos and games are not built yet |
+| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report. plus Achievements (M8). M7 (AR), M9 (Tutor), M10 (polish), videos and games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
 | 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
 | Pilot build | Only Circulatory is listed. Release builds hide the unfinished Tutor, and AR shows a "not ready" message that opens the 3D viewer instead |
@@ -63,7 +63,7 @@ at any time.
 | 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
-| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Not built (M8) |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Badges for AR, videos, games and the tutor appear when those are built |
 | 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Not built (M9) |
 | 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Not built (M9) |
 
@@ -104,7 +104,7 @@ permission belong to the tablet.
 cards and the 3D Viewer show the same organ. Avoid AI-generated anatomy diagrams: they often contain
 wrong parts or labels. Any AI-generated anatomy, including the videos, needs a science teacher's check.
 
-**Achievements (proposed; names pending client approval).**
+**Achievements (built with these proposed names; pending client approval).** The names and wording are in `data/content.json` → `badges`, so renaming one is a content change.
 
 | Badge | Earned when the pupil |
 |---|---|

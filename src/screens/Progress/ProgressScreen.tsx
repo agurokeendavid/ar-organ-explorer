@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { RootStackScreenProps } from '../../app/navigation/types';
+import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Rise } from '../../components/Motion';
 import { OrganImage } from '../../components/OrganImage';
@@ -149,6 +150,13 @@ export function ProgressScreen({
             </View>
           );
         })}
+
+        <Button
+          label="See achievements"
+          tone="accent"
+          icon="military-tech"
+          onPress={() => navigation.navigate('Achievements')}
+        />
       </Rise>
     </Screen>
   );

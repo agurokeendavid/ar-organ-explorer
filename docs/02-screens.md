@@ -12,8 +12,8 @@ tokens when they are.
 
 - **Navigation:** Home, Lessons, AR & 3D (opens the 3D Viewer), Quiz, Progress. Bottom bar on phones
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
-  pupil is chosen. Each entry opens above Home, so Back returns to Home. Videos, Games,
-  Achievements and AI Tutor are added when they are built.
+  pupil is chosen. Each entry opens above Home, so Back returns to Home. Videos, Games
+  and AI Tutor are added when they are built. Achievements opens from Progress and Home.
 - **Header band:** the group's colour (chalkboard for Home and the pupil screens), 48 dp back button,
   title, optional subtitle, and the sun/moon **light/dark switch**. The choice belongs to the tablet.
   On wide windows a chalkboard strip sits behind the status bar.
@@ -141,18 +141,19 @@ wrong, and the explanation. **Try again**, **Back to lessons**.
 ## 11. Progress Report (5.1)
 
 Lessons finished (whole topics), quizzes taken, activities finished; per system: a star per section
-and the best quiz score. For the current pupil only.
+and the best quiz score; **See achievements**† (accent button). For the current pupil only.
 
-## 12. Achievements (Earlier spec, M8; see README for the proposed badges)
+## 12. Achievements (5.2)
 
-- Title "Achievements" (`h2`) + "6 of 9 earned" (`meta`).
-- **Earned grid** — 3 columns, gap 12: 56 dp `accent.ar` circle with the badge's Material icon in
-  white, name under it (`labelSm`, centered). Earned set: First lesson (`auto_stories`),
-  Quiz starter (`task_alt`), AR beginner (`view_in_ar`), 3-day streak
-  (`local_fire_department`), Lung learner (`air`), Curious mind (`psychology`).
-- **Locked list** — rows with a `lock` icon in a `surface.sunkenAlt` circle, name (`titleRow`,
-  `text.muted`) and the unlock condition (`bodySm`): "AR Adventurer — Place 3 different organs in
-  AR", "Quiz Ace — Score 10/10 on any quiz", "Full Explorer — Finish all six organ systems".
+Header band in the Progress colour: "Achievements", subtitle "N of M earned"†. A grid of badge cards
+(2 columns on phones, 3 on tablets, 4 on wide windows, gap 16). Each card: a ribbon medal in the
+badge's group colour with its icon, the name, how to earn it, and **Earned** (success) or **Not yet**
+(muted). Not-yet cards have a dashed neutral border and a grey medal. Opened from Progress (**See
+achievements**) and Home (Learning Progress → Achievements). The list, names and wording come from
+`content.json` → `badges` (README → Achievements). A topic badge ("Circulatory Expert") is shown
+for each published topic; badges for unbuilt features (AR, videos, games, and the tutor in release
+builds) are hidden. Badges earned outside Results pop up as **New badge: …**† at the top of any
+pupil screen for 4 s; tapping it opens Achievements.
 
 ---
 

@@ -13,7 +13,7 @@ type Content = {
   sections: Record<string, Section[]>;   // organId → lesson sections
   quiz: Record<string, Question[]>;      // organId → questions
   tutor: { q: string; a: string }[];     // saved offline answers
-  badges: { earned: Badge[]; locked: LockedBadge[] };
+  badges: { list: BadgeEntry[] };
 };
 
 type Organ = {
@@ -105,15 +105,20 @@ above is version 1.
 | Key | Condition |
 |---|---|
 | `first_lesson` | any `lesson_progress` row |
+| `topic_<organId>` | every section of that topic completed (one per topic, e.g. Circulatory Expert) |
+| `blood_traveler` | `activity_progress` for `heart` / `circulation-routes` |
 | `quiz_starter` | any `quiz_attempt` |
+| `quiz_ace` | a `quiz_attempt` with `score = total` (and `total > 0`) |
 | `ar_beginner` | any `ar_placement` |
-| `streak_3` | streak ≥ 3 |
-| `lung_learner` | any `lesson_progress` for `lungs` |
-| `curious_mind` | ≥ 5 tutor questions asked |
 | `ar_adventurer` | `COUNT(DISTINCT organ_id) FROM ar_placement >= 3` |
-| `quiz_ace` | a `quiz_attempt` with `score = total` |
+| `curious_mind` | ≥ 5 tutor questions asked |
+| `streak_3` | streak ≥ 3 (lessons, quizzes, AR and activities all count) |
 | `full_explorer` | all six systems have every section completed |
+| `video_fan`, `game_player`, `game_champion` | no rule until videos and games are built |
 
+Rules live in `src/data/badgeRules.ts`; names, wording, icons and which feature a badge needs live in
+`content.json` → `badges.list`. Earned rows whose key is no longer listed (the old `lung_learner`)
+are kept but not shown.
 Evaluate after each write, in one function, so badge logic has a single home.
 
 ## Prototype seed data

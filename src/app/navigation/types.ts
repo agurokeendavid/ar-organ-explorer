@@ -20,6 +20,7 @@ export type RootStackParamList = {
     newBadgeKeys: string[];
   };
   Progress: undefined;
+  Achievements: undefined;
   EditName: undefined;
   Tutor: undefined;
 };

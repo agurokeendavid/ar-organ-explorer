@@ -6,17 +6,11 @@ import { Icon } from '../../components/Icon';
 import { Confetti, Pop, Rise } from '../../components/Motion';
 import { Robot } from '../../components/Robot';
 import { Screen } from '../../components/Screen';
-import { content, getOrgan, getQuestions } from '../../data/content';
+import { getOrgan, getQuestions } from '../../data/content';
+import { getAppBadgeName } from '../../features/achievements/appBadges';
 import { getResultsNote } from '../../features/quiz/resultsNote';
 import { edge, maxWidth, radius, spacing, raised } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
-
-function getBadgeName(key: string): string {
-  const badge = [...content.badges.earned, ...content.badges.locked].find(
-    b => b.key === key,
-  );
-  return badge?.name ?? key;
-}
 
 export function ResultsScreen({
   route,
@@ -46,7 +40,7 @@ export function ResultsScreen({
               <Pop key={key} style={styles.badge}>
                 <Icon name="military-tech" size={24} color={colors.accent.on} />
                 <Text style={[text.bodyStrong, { color: colors.accent.on }]}>
-                  {getBadgeName(key)}
+                  {getAppBadgeName(key)}
                 </Text>
               </Pop>
             ))}

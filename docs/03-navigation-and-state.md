@@ -18,13 +18,14 @@ UiProvider (theme, window size) → ProfileProvider (pupils)
     ├─ Quiz        { organId }
     ├─ Results     { organId, answers, newBadgeKeys }
     ├─ Progress
+    ├─ Achievements
     ├─ EditName
     └─ Tutor       (debug builds only)
 ```
 
 The NavBar (rail or bottom bar) resets to `[Home, target]`. Switching, adding or removing a pupil
 remounts the pupil tree, so nothing carries over. Rotating never remounts the navigator.
-Planned: ARView, Videos, Games, Achievements.
+Planned: ARView, Videos, Games.
 
 ## Screen state
 

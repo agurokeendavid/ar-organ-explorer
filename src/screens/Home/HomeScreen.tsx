@@ -132,6 +132,10 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
           label: 'Progress Report',
           onPress: () => navigation.navigate('Progress'),
         },
+        {
+          label: 'Achievements',
+          onPress: () => navigation.navigate('Achievements'),
+        },
       ],
     },
   ];

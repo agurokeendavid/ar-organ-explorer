@@ -95,7 +95,10 @@ export function QuizScreen({
       Date.now(),
       getQuestionSetVersion(organ.id),
     );
-    const newBadgeKeys = evaluateAndPersistBadges();
+    // Results shows new badges itself, so no shell pop-up here.
+    const newBadgeKeys = evaluateAndPersistBadges(Date.now(), {
+      announce: false,
+    });
 
     navigation.replace('Results', {
       organId: organ.id,

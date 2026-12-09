@@ -1,4 +1,5 @@
 import { readProfileId, writeProfileId } from '../currentProfile';
+import type { ActivityProgressRow } from '../badgeRules';
 import { getDb } from '../db';
 
 // Lesson activities (e.g. the circulation route tap-through). First completion wins.
@@ -31,4 +32,12 @@ export function countActivitiesComplete(): number {
     [readProfileId()],
   );
   return result.rows.item(0)?.count ?? 0;
+}
+
+export function getAllActivityProgress(): ActivityProgressRow[] {
+  const result = getDb().execute<ActivityProgressRow>(
+    'SELECT organ_id, activity_id, completed_at FROM activity_progress WHERE profile_id = ?;',
+    [readProfileId()],
+  );
+  return result.rows._array;
 }

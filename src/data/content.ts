@@ -65,15 +65,34 @@ export type RouteActivity = {
   source?: string;
 };
 
-export type Badge = { key: string; name: string; icon: string };
-export type LockedBadge = { key: string; name: string; how: string };
+/** App features a badge can depend on; the badge is shown only once its feature is built. */
+export type BadgeFeature = 'ar' | 'videos' | 'tutor' | 'games';
+
+/**
+ * One badge as written in content.json. `{topic}` in `name`/`how` is filled per published topic
+ * when `perTopic` is set (key becomes `topic_<organId>`).
+ */
+export type BadgeEntry = {
+  key: string;
+  name: string;
+  how: string;
+  /** MaterialIcons name. */
+  icon: string;
+  tone: 'lessons' | 'model' | 'videos' | 'assess' | 'progress' | 'tutor';
+  perTopic?: boolean;
+  /** Shown only while this topic is published. */
+  topic?: string;
+  feature?: BadgeFeature;
+  /** Shown only once at least this many topics are published. */
+  minTopics?: number;
+};
 
 export type Content = {
   organs: Organ[];
   sections: Record<string, Section[]>;
   quiz: Record<string, Question[]>;
   tutor: { q: string; a: string }[];
-  badges: { earned: Badge[]; locked: LockedBadge[] };
+  badges: { list: BadgeEntry[] };
   activities?: Record<string, RouteActivity>;
   /** Organs whose reviewed content is published, keyed by organ id → content version. */
   contentVersion?: Record<string, string>;

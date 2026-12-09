@@ -19,6 +19,7 @@ import { RootStackParamList } from './navigation/types';
 import { ActiveOrganProvider } from './providers/ActiveOrganProvider';
 import { ProfileProvider, useProfiles } from './providers/ProfileProvider';
 import { NavBar } from './shell/NavBar';
+import { BadgeToast } from '../features/achievements/BadgeToast';
 
 export default function App() {
   return (
@@ -96,6 +97,11 @@ function PupilShell() {
           </View>
           <NavBar navigation={navigation} currentScreen={currentScreen} />
         </View>
+        <BadgeToast
+          onOpen={() =>
+            navigation.isReady() && navigation.navigate('Achievements')
+          }
+        />
       </SafeAreaInsetsContext.Provider>
     </View>
   );

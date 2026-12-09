@@ -6,62 +6,89 @@ import {
   getOrgansInArCount,
 } from './selectors';
 
-export type BadgeKey =
-  | 'first_lesson'
-  | 'quiz_starter'
-  | 'ar_beginner'
-  | 'streak_3'
-  | 'lung_learner'
-  | 'curious_mind'
-  | 'ar_adventurer'
-  | 'quiz_ace'
-  | 'full_explorer';
+export type ActivityProgressRow = {
+  organ_id: string;
+  activity_id: string;
+  completed_at: number;
+};
+
+/** The circulation route activity that earns Blood Traveler. */
+export const BLOOD_TRAVELER_ACTIVITY = {
+  organId: 'heart',
+  activityId: 'circulation-routes',
+};
+
+/** Key of the per-topic "Expert" badge, e.g. `topic_heart` for Circulatory Expert. */
+export const topicBadgeKey = (organId: string) => `topic_${organId}`;
 
 export type BadgeContext = {
   lessonProgress: LessonProgressRow[];
   quizAttempts: QuizAttemptRow[];
   arPlacements: ArPlacementRow[];
+  activityProgress: ActivityProgressRow[];
   tutorQuestionCount: number;
   /** Every organ id the app knows about, with the authored section count for that organ. */
   organSectionCounts: Record<string, number>;
   now?: Date;
 };
 
-function isFullyExplored(ctx: BadgeContext): boolean {
-  const organIds = Object.keys(ctx.organSectionCounts);
-  if (organIds.length === 0) {
+function isTopicFinished(ctx: BadgeContext, organId: string): boolean {
+  const required = ctx.organSectionCounts[organId];
+  if (!required) {
     return false;
   }
-
-  return organIds.every(organId => {
-    const required = ctx.organSectionCounts[organId];
-    if (!required) {
-      return false;
-    }
-    const completed = new Set(
-      ctx.lessonProgress.filter(row => row.organ_id === organId).map(row => row.section_index),
-    ).size;
-    return completed >= required;
-  });
+  const completed = new Set(
+    ctx.lessonProgress
+      .filter(row => row.organ_id === organId)
+      .map(row => row.section_index),
+  ).size;
+  return completed >= required;
 }
 
-export function evaluateBadges(ctx: BadgeContext): Record<BadgeKey, boolean> {
+function isFullyExplored(ctx: BadgeContext): boolean {
+  const organIds = Object.keys(ctx.organSectionCounts);
+  return (
+    organIds.length > 0 &&
+    organIds.every(organId => isTopicFinished(ctx, organId))
+  );
+}
+
+/**
+ * Which badges the pupil has earned, by key. Badges for features that are not built yet
+ * (videos, games) have no rule and so are never earned here.
+ */
+export function evaluateBadges(ctx: BadgeContext): Record<string, boolean> {
   const activityTimestamps = [
     ...ctx.lessonProgress.map(row => row.completed_at),
     ...ctx.quizAttempts.map(row => row.taken_at),
     ...ctx.arPlacements.map(row => row.placed_at),
+    ...ctx.activityProgress.map(row => row.completed_at),
   ];
   const streak = getDayStreak(activityTimestamps, ctx.now);
 
+  const topics = Object.fromEntries(
+    Object.keys(ctx.organSectionCounts).map(organId => [
+      topicBadgeKey(organId),
+      isTopicFinished(ctx, organId),
+    ]),
+  );
+
   return {
     first_lesson: ctx.lessonProgress.length > 0,
+    ...topics,
+    blood_traveler: ctx.activityProgress.some(
+      row =>
+        row.organ_id === BLOOD_TRAVELER_ACTIVITY.organId &&
+        row.activity_id === BLOOD_TRAVELER_ACTIVITY.activityId,
+    ),
     quiz_starter: ctx.quizAttempts.length > 0,
+    quiz_ace: ctx.quizAttempts.some(
+      row => row.total > 0 && row.score === row.total,
+    ),
     ar_beginner: ctx.arPlacements.length > 0,
-    streak_3: streak >= 3,
-    lung_learner: ctx.lessonProgress.some(row => row.organ_id === 'lungs'),
-    curious_mind: ctx.tutorQuestionCount >= 5,
     ar_adventurer: getOrgansInArCount(ctx.arPlacements) >= 3,
-    quiz_ace: ctx.quizAttempts.some(row => row.score === row.total),
+    curious_mind: ctx.tutorQuestionCount >= 5,
+    streak_3: streak >= 3,
     full_explorer: isFullyExplored(ctx),
   };
 }

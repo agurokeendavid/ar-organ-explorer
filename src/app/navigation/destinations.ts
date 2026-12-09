@@ -9,7 +9,7 @@ export type Destination = {
   screens: (keyof RootStackParamList)[];
 };
 
-// Videos, games, achievements and the tutor join when they are built (README "App flow").
+// Videos, games and the tutor join when they are built (README "App flow").
 export const DESTINATIONS: Destination[] = [
   { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName'] },
   {
@@ -29,7 +29,7 @@ export const DESTINATIONS: Destination[] = [
     key: 'progress',
     label: 'Progress',
     icon: 'insert-chart',
-    screens: ['Progress'],
+    screens: ['Progress', 'Achievements'],
   },
 ];
 
