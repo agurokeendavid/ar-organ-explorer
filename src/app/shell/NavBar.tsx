@@ -39,7 +39,8 @@ export function NavBar({ navigation, currentScreen }: Props) {
       Record<Destination['key'], { name: string; params?: object }>
     > = {
       lessons: { name: 'Lessons' },
-      model: { name: 'Viewer', params },
+      // AR is the entry point (M7); the scanner offers the 3D viewer when AR can't run.
+      model: { name: 'ARScan', params },
       assess: { name: 'Quiz', params },
       progress: { name: 'Progress' },
       tutor: { name: 'Tutor' },

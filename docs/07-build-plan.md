@@ -43,11 +43,17 @@ selection — no camera. This comes **before** AR so label and transform logic i
 ARCore in the loop. **Done when** all six models (or placeholders) load, labels attach to named
 nodes, and rotate/scale/move behave within the documented caps.
 
-## M7 — AR scan + AR view
-Permission flow, ARCore availability check, ViroReact scene, plane detection, all five tracking
-states, placement, and the `buttons` control layout reusing M6's label/transform code. Fallback
-to the viewer when AR is unavailable. **Done when** an organ anchors on a table, keeps its anchor
-through tool and label changes, and a placement is recorded.
+## M7 — AR scan + AR view (built 2026-12-10)
+Permission flow, ARCore availability check, ViroReact scene, all five tracking states, placement,
+and the `buttons` control layout reusing M6's label/transform code. Fallback to the viewer when AR
+is unavailable. **Done when** an organ anchors, keeps its anchor through tool and label changes,
+and a placement is recorded.
+As built: the printed AR card is the entry (ARCore Augmented Images), with table placement as a
+fallback (owner, 2026-12-10); the AR view is a phase of the scanner route. ViroReact 3.2.3, usage
+ping off, ARM-only libraries guarded. Checked on emulators: permission explainer, denial, "don't ask
+again" → Settings, ARCore missing, x86 fallback, startup timeout, chrome in both themes and
+orientations at 1.3×. **Still open:** anchoring, labels and placement writes on a real ARCore
+device (checklist in docs/content-delivery/01-circulatory.md).
 
 ## M8 — Progress + Achievements
 Stat grid, per-system rows, badge strip, earned grid and locked list, all from M2's selectors.

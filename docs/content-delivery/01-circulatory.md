@@ -473,7 +473,8 @@ the walkthrough below.
 ### Not yet tested
 
 - **Physical, representative school Android device** (low-end, arm64): not available.
-- **ARCore-capable physical device / AR placement**: not available, and AR (M7) isn't built.
+- **ARCore-capable physical device**: not available. AR (M7) is built, but card scanning, table
+  placement, AR labels and placement writes need one (checklist under M7 below).
 - **Real TalkBack listen-through** of the core flow.
 - **10" tablet** hardware (the tablet emulator was checked on 2026-12-01, below).
 
@@ -547,6 +548,46 @@ Fixed in this pass: badge pop-up covered the screen title and had a stray comma 
 label; the lesson picture scrolled away on wide windows, leaving an empty column; phone landscape
 was cramped and had a one-column lesson; "1 lessons finished" and similar labels; one lint warning.
 
+## M7 AR Scanner and AR View — device results (2026-12-10)
+
+Project checks: `tsc` 0 errors · `eslint` 0 problems · **17 suites, 206 tests** (new:
+`src/features/ar/__tests__/arLogic.test.ts`: tracking-state reducer, card → organ mapping, ARCore
+and permission gate, AR pose and labels, placement writes, usage ping off). Release builds, airplane
+mode on, API 37 emulators. Emulators can't scan a printed card, so the AR scene itself was not run.
+
+| Check | Result |
+| --- | --- |
+| Tablet, x86_64 build (Viro has no x86 libraries): app starts, AR & 3D → "AR isn't ready on this device yet." → Open 3D viewer → Back to Home; no camera request | ✅ (before the guard in `MainApplication`, the x86 build crashed at launch: fixed) |
+| Tablet, arm64 build under ARM translation: Viro loads, ARCore check answers "checking" then "unknown" (no Google Play Services for AR) → fallback | ✅ |
+| Tablet, temporary test build with the ARCore check forced to "supported" (not committed): Camera access explainer → Allow camera → Don't allow → "The camera is off." → Don't allow again → (next tap) Open Settings → granted in Settings → back in the app the camera opens | ✅ |
+| Same build, camera open: full-bleed chrome (close, organ pill, help), pulsing reticle, card coach text, "Place on a table" → table mode with disabled **Place organ**, help card, Close → Home with the nav bar back; light and dark; portrait at 1.3× | ✅ |
+| ARCore not installed: Viro sends the pupil to the Play Store (offline here); after Back the scanner keeps waiting while in front, then shows the fallback with "This tablet may need Google Play Services for AR." | ✅ after a fix (the timer used to run while the Play Store was open) |
+| Phone, x86_64: AR fallback in portrait and landscape, light and dark, 1.3× | ✅ after a fix (smaller robot in short landscape) |
+| Changing the font size with the app open | ✅ after a fix: crashed since M0 (react-native-screens restore); now restarts at "Who is learning?" |
+
+### Checklist for a real ARCore phone or tablet
+
+Install an **arm64** release APK, print `docs/ar-cards/body-explorer-ar-cards.pdf` at 100% on
+matte paper, turn on airplane mode (after Google Play Services for AR is installed).
+
+1. AR & 3D → Camera access → Allow camera. The camera opens full screen, the nav bar hides.
+2. Point at the Circulatory card on a table: the heart appears standing on the card within a few
+   seconds, about card-sized, its front towards you. AR beginner pops up (first time per pupil).
+3. Labels: up to three pills whose lines end on the right chambers/vessels. If every line is off by
+   the same factor (about 2–3×), Viro's `project()` answers in dp, not pixels: remove the
+   `PixelRatio` division in `OrganARView.tsx`.
+4. Rotate / Scale / Move pills and one-finger drag, pinch, labels toggle, Reset, a part chip and a
+   label tap (info sheet, Back to parts). The heart never jumps to a new spot.
+5. Cover or move the card away: after about a second the heart hides with "Move slowly and point at
+   your AR card again."; point back and it returns. Shake the tablet: "lost"; dim the room: "Too dark
+   to track — try more light".
+6. Close, reopen AR, tap **Place on a table**, point at the table: the reticle turns solid with
+   "Tap to place"; tap — the heart sits on the table facing you; repeat step 4.
+7. Progress → "organs in AR" is 1; Achievements shows AR beginner earned.
+8. Settings → Apps → camera permission off → AR & 3D: "The camera is off." flow; deny twice →
+   Open Settings.
+9. Note the device, Android version, how long the card takes to detect, and the frame rate.
+
 ## Owner test walkthrough (≈ 15 minutes)
 
 1. Copy `dist/ar-organ-explorer-1.1-c1-classroom.apk` to an Android 7+ phone or tablet (64-bit) and
@@ -564,7 +605,9 @@ was cramped and had a one-column lesson; "1 lessons finished" and similar labels
 7. Choose **Back to lessons** (or **Take the quiz**). The row should read 4/4.
 8. Take the quiz from the **Quiz** tab: get one wrong on purpose, check the feedback, finish,
    then **Try again**.
-9. Tap the **AR** tab: you should see the "AR isn't ready" message and **Open 3D viewer**.
+9. Tap the **AR & 3D** tab. On a tablet without ARCore you should see "AR isn't ready on this device
+   yet." and **Open 3D viewer**. On an ARCore tablet, follow the M7 checklist above with the printed
+   card (or **Place on a table**).
 10. Optional: Settings → Display → font size to the largest setting, and turn on TalkBack,
     then repeat steps 3–5.
 
@@ -576,7 +619,7 @@ Please send feedback per step number, plus your device model and Android version
 | --- | --- | --- | --- |
 | 1 | **Science/clinical review** of the lesson excerpts, part descriptions, quiz selection and model (identity, orientation, relative positions, labels). Also flag: "Pulmonary artery" covers the trunk; chamber casts as a representation | **Blocked: reviewer not designated** | Client to name the reviewer; record their approval and date here |
 | 2 | **Teacher review** of the app UI copy listed above, the four-section grouping, the 5-item quiz choice, and grade/curriculum fit | Pending | Teacher reviewer |
-| 3 | **AR placement on an ARCore phone** | **Blocked: no physical device; M7 (ViroReact scene, permissions, ARCore check) not built** | Needs an ARCore device and the go-ahead for M7. Until then every device gets the 3D-viewer fallback |
+| 3 | **AR on an ARCore device**: card scanning, table placement, labels, placement writes (M7 checklist above) | **Blocked: no physical device.** M7 is built and its permission, unsupported and fallback paths pass on emulators | Owner, with an ARCore tablet and the printed card PDF |
 | 4 | Physical representative school device run (performance, install size 75.6 MB) | Blocked: no device. On 2026-11-27 the owner said they have no Android device yet; C1 was merged to `main` untested on hardware so design work can continue | Owner, when a device is available |
 | 5 | Audible TalkBack walkthrough; physical 10" tablet check | Pending | Owner pilot or next session with a device |
 | 6 | DOCX figures (1–8, infographic) not shipped: rights unknown | Pending rights decision | Client to confirm licence or supply cleared art |
@@ -586,3 +629,4 @@ Please send feedback per step number, plus your device model and Android version
 | 10 | Placeholder GLBs for the five unpublished topics are still packaged (registry needs static requires), but no pilot path reaches them | Audit note | Removed or replaced as C2–C6 land |
 | 11 | Release is signed with the debug keystore | Blocker for distribution only | Configure local release signing before any store/MDM release |
 | 12 | Owner approval of C1 before starting C2 (Respiratory) | **Waiting** | Owner |
+| 13 | AR cards: only Circulatory has a card; table placement kept as a fallback until the client answers follow-up 1; card tracking quality (ARCore image score) not measured | Pending | Client answer; make the other cards when their models are final (`scripts/build-ar-cards.mjs`) |

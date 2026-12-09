@@ -49,6 +49,12 @@ Text/background pairs are checked at 4.5:1 or better, in both themes, by
 | `label.bg` | `rgba(255,255,255,0.94)` | `rgba(31,35,44,0.94)` |  |
 | `label.line` | `rgba(35,38,46,0.6)` | `rgba(241,243,247,0.6)` |  |
 | `label.text` | `#23262e` | `#f1f3f7` |  |
+| `camera.control` | `rgba(0,0,0,0.35)` | same | AR close/help buttons on the camera image (M7) |
+| `camera.pill` | `rgba(0,0,0,0.45)` | same | AR organ-name pill |
+| `camera.on` | `#ffffff` | same | icons and coach text on the camera image |
+| `camera.shadow` | `rgba(0,0,0,0.6)` | same | coach-text shadow |
+| `camera.reticle` | `rgba(255,255,255,0.7)` | same | AR reticle ring |
+| `camera.bg` | `#000000` | same | behind the camera before the first frame |
 | `star.fill` | `#ffc83d` | `#ffc83d` |  |
 | `star.line` | `#8a5c00` | `#8a5c00` |  |
 | `blood.rich` | `#cf3355` | `#ff7f98` |  |
@@ -130,6 +136,7 @@ break (`src/theme/layout.ts`).
 | Robot | 1.2 s bob, 4 dp |
 | Heart picture | beat to 1.05, then rest |
 | Confetti | one 1.6 s burst: correct answer, full score, activity done |
+| AR reticle | 1.6 s pulse to 1.08 while searching; solid once a card or surface is found |
 
 All of these stop when the device asks for reduced motion.
 

@@ -18,6 +18,7 @@ import { IntroNavigator, PupilNavigator } from './navigation/RootNavigator';
 import { RootStackParamList } from './navigation/types';
 import { ActiveOrganProvider } from './providers/ActiveOrganProvider';
 import { ProfileProvider, useProfiles } from './providers/ProfileProvider';
+import { useIsImmersive } from './shell/immersive';
 import { NavBar } from './shell/NavBar';
 import { BadgeToast } from '../features/achievements/BadgeToast';
 
@@ -71,8 +72,10 @@ function PupilShell() {
   );
 
   const insets = useSafeAreaInsets();
+  // The AR camera is full-bleed: no nav bar and no status-bar strip while it is open.
+  const immersive = useIsImmersive();
   // Beside the rail the status bar spans two colours, so wide windows get one strip for it.
-  const strip = layout.wide ? insets.top : 0;
+  const strip = layout.wide && !immersive ? insets.top : 0;
   const innerInsets = useMemo(
     () => ({ ...insets, top: insets.top - strip }),
     [insets, strip],
@@ -100,7 +103,9 @@ function PupilShell() {
               }
             />
           </View>
-          <NavBar navigation={navigation} currentScreen={currentScreen} />
+          {immersive ? null : (
+            <NavBar navigation={navigation} currentScreen={currentScreen} />
+          )}
         </View>
       </SafeAreaInsetsContext.Provider>
     </View>

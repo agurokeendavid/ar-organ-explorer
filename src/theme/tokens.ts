@@ -46,6 +46,8 @@ export type ThemeColors = {
   };
   stage: { inner: string; outer: string };
   label: { bg: string; line: string; text: string };
+  /** AR chrome drawn straight on the camera image (same in light and dark). */
+  camera: { control: string; pill: string; on: string; shadow: string; reticle: string; bg: string };
   star: { fill: string; line: string };
   blood: { rich: string; poor: string };
   groups: Record<GroupKey, GroupColors>;
@@ -77,6 +79,14 @@ export const lightColors: ThemeColors = {
     bg: 'rgba(255,255,255,0.94)',
     line: 'rgba(35,38,46,0.6)',
     text: '#23262e',
+  },
+  camera: {
+    control: 'rgba(0,0,0,0.35)',
+    pill: 'rgba(0,0,0,0.45)',
+    on: '#ffffff',
+    shadow: 'rgba(0,0,0,0.6)',
+    reticle: 'rgba(255,255,255,0.7)',
+    bg: '#000000',
   },
   star: { fill: '#ffc83d', line: '#8a5c00' },
   blood: { rich: '#cf3355', poor: '#2f6be0' },
@@ -152,6 +162,14 @@ export const darkColors: ThemeColors = {
     bg: 'rgba(31,35,44,0.94)',
     line: 'rgba(241,243,247,0.6)',
     text: '#f1f3f7',
+  },
+  camera: {
+    control: 'rgba(0,0,0,0.35)',
+    pill: 'rgba(0,0,0,0.45)',
+    on: '#ffffff',
+    shadow: 'rgba(0,0,0,0.6)',
+    reticle: 'rgba(255,255,255,0.7)',
+    bg: '#000000',
   },
   star: { fill: '#ffc83d', line: '#8a5c00' },
   blood: { rich: '#ff7f98', poor: '#8db8ff' },
@@ -265,4 +283,5 @@ export const motion = {
   robotBob: { duration: 1200, translateY: -4 },
   heartBeat: { scale: 1.05, step: 160, rest: 780 },
   confetti: { duration: 1600, fall: 220 },
+  reticle: { duration: 1600, scale: 1.08 },
 } as const;

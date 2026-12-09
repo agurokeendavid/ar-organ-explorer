@@ -2,43 +2,54 @@
 
 ## Stack
 
-ViroReact (`@reactvision/react-viro`) over Google ARCore, Android only. No Unity, no WebView.
+ViroReact (`@reactvision/react-viro` 3.2.3) over Google ARCore, Android only. No Unity, no WebView.
+Built in M7 (2026-12-10); choices and deviations are in `docs/decisions.md` → "M7 AR Scanner and AR
+View". All Viro code is in `src/features/ar/viro/` and loads only when AR opens. ViroReact's usage
+ping is switched off (manifest and JS). Viro ships ARM libraries only: x86 devices get the 3D viewer.
+Nothing in AR uses the network.
 
 ## Scene
 
 ```
-ViroARSceneNavigator
+ViroARSceneNavigator                          (src/features/ar/viro/OrganARView.tsx)
 └─ ViroARScene (onTrackingUpdated)
    ├─ ViroAmbientLight  intensity 260
    ├─ ViroSpotLight     direction [0,-1,-0.2], castsShadow
-   ├─ ViroARPlaneSelector          ← surface detection + placement
-   │   └─ ViroNode (anchor)
-   │       ├─ Viro3DObject  source: organ .glb, type "GLB"
-   │       └─ ViroFlexView / ViroText labels, one per labelled part
-   └─ ViroQuad (shadow receiver, opacity 0.2)
+   ├─ card mode:  ViroARImageMarker target "card_<organ>"   ← ARCore Augmented Images
+   │   └─ organ model
+   └─ table mode: ViroNode at the centre-ray hit point, facing the camera
+       └─ organ model
+organ model = ViroNode (pose: arModelPose) ⊃ ViroQuad shadow receiver, Viro3DObject (GLB),
+              one empty ViroNode per visible label (projected to the RN LabelOverlay)
 ```
 
 Rules:
 - One anchor per session. Changing tool, labels or selected part must not re-anchor the model.
 - Normalize scale on load: fit the model's bounding box to ~0.18 m on its longest axis, then
-  apply user scale on top. This is what keeps the UI independent of model geometry.
+  apply user scale on top. This is what keeps the UI independent of model geometry. In AR the box
+  and node origins come from `src/features/ar/modelMeta.json` (`scripts/build-model-meta.mjs`).
 - Cap user scale to 0.5×–3× of the normalized size; cap rotation to the Y axis for `rotate`
   (free-axis rotation confuses this age group).
+- Card first, table as a fallback (owner, 2026-12-10). Printed cards: `docs/ar-cards/`, made by
+  `scripts/build-ar-cards.mjs`; each card image is also the tracked target
+  (`assets/ar-cards/card_<organ>.png`, 80 mm wide). Make a card only from a final model.
 
 ## Tracking states
 
-Map `onTrackingUpdated` to the five states in `docs/02-screens.md` §6:
+`onTrackingUpdated` → `cameraTrackingFromViro` → `scanReducer` → the five states in
+`docs/02-screens.md` §6:
 
-| Viro reason | UI state |
+| Viro / ARCore | UI state |
 |---|---|
-| `TRACKING_NORMAL`, no plane yet | searching |
-| plane found | found |
-| `TRACKING_LIMITED` + `EXCESSIVE_MOTION` | lost — "Move the phone slowly…" |
-| `TRACKING_LIMITED` + `INSUFFICIENT_FEATURES`/low light | dark — "Too dark to track…" |
-| ARCore unavailable / not installed | unsupported — offer the 3D viewer |
+| `TRACKING_NORMAL`, no card in view / no surface under the reticle | searching |
+| card fully tracked / surface hit under the reticle | found (card mode: placed at once) |
+| `TRACKING_LIMITED` + `EXCESSIVE_MOTION`; card out of full tracking for 0.9 s | lost |
+| `TRACKING_LIMITED` + `INSUFFICIENT_FEATURES` or `INSUFFICIENT_LIGHT` | dark — "Too dark to track…" |
+| ARCore unsupported / unknown, no Viro libraries (x86), or no tracking within 20 s | unsupported — offer the 3D viewer |
 
-Check ARCore availability at AR entry (not at app start) and route to the 3D viewer when it is
-missing. AR must never be a hard requirement for any lesson, quiz or badge except the AR badges.
+Check ARCore availability at AR entry (not at app start), then the camera permission, and route to
+the 3D viewer when either is missing. AR must never be a hard requirement for any lesson, quiz or
+badge except the AR badges.
 
 ## Part labels
 
@@ -52,9 +63,8 @@ names, add a rename map in `src/features/ar/nodeAliases.ts` — never hardcode c
 
 ## The 3D viewer (non-AR)
 
-Same node/label logic without a camera. Use `ViroSceneNavigator` (VR-less 3D scene) so the model
-and label code is shared, or `react-native-filament` if Viro's non-AR path proves unstable —
-record whichever you pick in `docs/decisions.md`.
+Same node/label logic without a camera, rendered with `react-native-filament` (decided in M6 and
+kept in M7). The transform, label and control code in `src/features/ar/` is shared with AR.
 
 ## Model pipeline
 
@@ -74,7 +84,8 @@ Draco or meshopt compression, ≤ 3 MB on disk. Generated (e.g. Tripo) or licens
 fine; the prototype's three.js shapes are **not** shippable.
 
 Before adding a model: name its part nodes, bake it to a Y-up, meters-scale, origin-at-centroid
-GLB, and confirm it loads in ViroReact on a physical device. Models are bundled in the APK —
+GLB, run `node scripts/build-model-meta.mjs`, and confirm it loads in ViroReact on a physical
+device. When it is final, render its AR card (`scripts/build-ar-cards.mjs`) and add it to `AR_CARDS`. Models are bundled in the APK —
 verify the total APK size stays reasonable; if not, move to on-demand asset packs and keep a
 "downloading" state that never blocks the lessons.
 

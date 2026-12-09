@@ -12,12 +12,12 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). M7 (AR), videos and games are not built yet |
+| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Videos and games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
 | 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
-| Pilot build | Only Circulatory is listed. The AI Tutor answers from saved answers with no internet, and AR shows a "not ready" message that opens the 3D viewer instead |
-| Verified | Typecheck, lint and 176 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
-| Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a physical tablet, and science/teacher review |
+| Pilot build | Only Circulatory is listed. The AI Tutor answers from saved answers with no internet. AR scans the printed Circulatory card (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the heart on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
+| Verified | Typecheck, lint and 206 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
+| Not yet verified | A physical Android phone, AR on an ARCore device (card scanning, table placement, labels, placement writes; emulators can't), a TalkBack listen-through, a physical tablet, and science/teacher review |
 
 Full details, including the lesson and quiz text, model licence, test evidence and open items,
 are in [`docs/content-delivery/01-circulatory.md`](docs/content-delivery/01-circulatory.md).
@@ -56,20 +56,20 @@ at any time.
 |---|---|---|---|---|
 | 1.1 | Lessons | Organized Lessons | Chooses one of the six body systems | Built; the pilot lists Circulatory only |
 | 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, with a picture from the 3D model |
-| 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | **New.** Scans the printed AR card. The earlier plan was table placement (M7), also not built |
-| 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Not built (M7) |
+| 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | Built (M7): scans the printed AR card; "Place on a table" as a fallback. Needs an ARCore device |
+| 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Built (M7): labels, info sheet, Rotate / Scale / Move, Reset |
 | 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built, with Organ detail merged in |
 | 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | **New.** Not built; no videos supplied |
 | 4.1 | Assessment | Quiz | Answers questions based on the lesson | Built |
 | 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
-| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9; badges for AR, videos and games appear when those are built |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; badges for videos and games appear when those are built |
 | 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Saved answers only, works with no internet |
 | 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them |
 
-**Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D, Quiz and
-Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor (Videos
+**Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D (opens the AR
+Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor (Videos
 joins when built), and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
 is in the header of every screen.
 
@@ -77,7 +77,7 @@ is in the header of every screen.
 
 | Topic | Decision |
 |---|---|
-| AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, in a **ready-made PDF of six cards** that the school prints once. Whether table placement is dropped is still open |
+| AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, in a **ready-made PDF of six cards** that the school prints once (Circulatory only so far, the others follow their final models). Table placement stays as a fallback for now (owner, 2026-12-10); the client may still drop it (follow-up 1) |
 | Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic |
 | Games | Planned later and built as the **final task** |
 | AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
@@ -114,7 +114,7 @@ wrong parts or labels. Any AI-generated anatomy, including the videos, needs a s
 | Blood Traveler | Completes both *Follow the blood* routes |
 | Quiz starter | Finishes the first quiz |
 | Quiz Ace | Gets every answer right in a quiz (the current copy says 10/10, but quizzes have 5 items) |
-| AR beginner | Scans the first AR card |
+| AR beginner | Scans the first AR card (a table placement also counts for now) |
 | AR Adventurer | Scans 3 different AR cards (shown once 3 systems are published) |
 | Video Fan | Watches the first video |
 | Curious mind | Asks the AI Tutor 5 questions |
@@ -144,8 +144,8 @@ Follow-up questions for the Body Explorer AR app
    Each body system will have a printed card with a picture of its 3D model.
    When a pupil points the tablet camera at the card, the 3D model appears.
    We will give you a PDF file with all six cards, and the school prints it.
-   Before, the plan was to place the 3D model on a table without a card.
-   Can we remove that and use only the printed cards?
+   The app can also place the 3D model on a table when a pupil has no card.
+   Should we keep this as a backup, or use only the printed cards?
 
 2. TABLETS
    AR scanning works only on tablets that support Google ARCore.

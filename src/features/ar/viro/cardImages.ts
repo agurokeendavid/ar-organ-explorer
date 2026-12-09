@@ -1,0 +1,7 @@
+// Card images the app tracks, keyed by AR_CARDS target. Each one is the exact picture printed in
+// docs/ar-cards/body-explorer-ar-cards.pdf (both come from scripts/build-ar-cards.mjs).
+// Metro needs static requires, so every card is listed here.
+
+export const cardImages: Record<string, number | undefined> = {
+  card_heart: require('../../../../assets/ar-cards/card_heart.png'),
+};

@@ -10,7 +10,7 @@ tokens when they are.
 
 ## Shell
 
-- **Navigation:** Home, Lessons, AR & 3D (opens the 3D Viewer), Quiz, Progress. Bottom bar on phones
+- **Navigation:** Home, Lessons, AR & 3D (opens the AR Scanner, which offers the 3D Viewer), Quiz, Progress. Bottom bar on phones
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
   pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor is on the rail
   only (the bottom bar keeps five entries). Videos and Games are added when they are built. Achievements opens from Progress and Home.
@@ -71,55 +71,78 @@ windows, above them otherwise. The blood drop travels; travelled vessels turn bl
 red (oxygen-rich). A wrong stop shakes and shows `tryAgain`. Finished routes are listed; completion
 shows `allDone`, confetti and **Done**. All words come from `content.activities`.
 
-## 6. AR scan / placement (Earlier spec, M7)
+## 6. AR Scanner (2.1, M7)
 
-**Today:** a card with the robot, "AR isn't ready on this device yet.", "You can turn and explore the
-model in 3D instead." and **Open 3D viewer**. The client wants a printed card scanned instead of, or as
-well as, table placement (README).
+**Purpose:** find the pupil's printed AR card (or, with no card, a table) and anchor the organ.
+One AR session covers scanning and the AR view (§7), so the anchor survives everything after it.
 
-**Purpose:** find a surface and place the organ.
+**Before the camera** (a normal screen with the model header band, "AR Scanner" and the organ name):
+- *Checking:* spinner, "Getting AR ready…"†. ARCore is checked here, never at app start.
+- *Camera access* (first time, prototype copy): camera icon well, **Camera access**, "Used only for
+  AR mode. Everything else works without it.", **Allow camera** (model button) and **Skip — use
+  without AR** (plain, opens the 3D Viewer).
+- *Denied*†: no-photography icon, **The camera is off.**, "AR needs the camera to see your AR card.
+  Everything else works without it.", **Allow camera**, **Open 3D viewer**.
+- *Blocked ("don't ask again")*†: same title, "To use AR, turn on the camera for this app in Settings.
+  Everything else works without it.", **Open Settings** (re-checked on return), **Open 3D viewer**.
+- *Unsupported* (no ARCore, x86 device, or AR never started): the robot, "AR isn't ready on this
+  device yet.", "You can turn and explore the model in 3D instead.", and **Open 3D viewer**. When AR
+  started but never tracked, also "This tablet may need Google Play Services for AR."†
 
-Full-bleed camera preview; all chrome overlays it, `light-content` status bar.
+**Camera** (full-bleed, nav bar hidden, `light-content` status bar; chrome uses `camera.*` tokens):
+- **Top bar** — safe-area top + 18 dp: 38 dp round close button (`camera.control`, `close`, 48 dp hit
+  area, "Close AR") → previous screen; centre pill (`camera.pill`, radius 999, padding `7 14`) with
+  the organ name; 38 dp `help-outline` button ("How AR works") → help card.
+- **Reticle** — centred 140 dp ring, 2 dp `camera.reticle`, pulsing to 1.08 over 1.6 s while
+  searching; solid 3 dp `camera.on` once a card or surface is found. No pulse with reduced motion.
+- **Coach text** — under the reticle, `bodyStrong`, `camera.on` with an 8 dp `camera.shadow`,
+  TalkBack live region.
+- **Bottom panel** — `surface` at 96%, radius 20, margin 16, padding `14 16`, max 760 dp (tablet)
+  or 560 dp (phone):
+  - *Card mode (default):* "No AR card? Place the model on a table instead."† and **Place on a
+    table** (plain).
+  - *Table mode:* **Place organ** (model button, disabled until a surface is under the reticle) and
+    **Scan an AR card instead** (link).
+- **Help card**† — scrim, "How AR works", three numbered steps, **Got it**, **Open 3D viewer**.
 
-- **Top bar** — 18 dp padding: circular 38 dp close button (`rgba(0,0,0,0.35)`, white `close`)
-  → previous screen; center pill (`rgba(0,0,0,0.45)`, radius 999, padding `7 14`) reading the
-  organ name; right 38 dp button with `help` icon.
-- **Reticle** — centered, ~140 dp, white 2 dp ring at 70% opacity, pulsing (see Motion).
-- **Coach text** — centered under the reticle, white 15 dp 600 with a 60% black 8 dp shadow:
-  "Point at a flat surface, then tap to place."
-- **Bottom bar** — `dark.surface` at 92% opacity, radius 20, margin 16, padding `14 16`:
-  a large `accent.ar` **Place** button (height 54, radius 15, label "Place organ") plus an organ
-  switcher row of small thumbnails.
-- Tap on a detected plane, or the Place button → **AR view** with the organ's first part selected.
+**Tracking states** (all five; copy marked † is new):
 
-**Tracking states** (all required): searching (reticle pulsing + coach text), surface found
-(reticle solid, label "Tap to place"), lost tracking (`dark.surface` toast: "Move the phone
-slowly to find the surface again"), too dark ("Too dark to track — try more light"),
-ARCore unsupported (fall back to the 3D viewer with a one-line explainer).
+| State | Card mode | Table mode |
+|---|---|---|
+| searching | pulsing reticle, "Point the camera at your AR card."† | "Point at a flat surface, then tap to place." |
+| found | the organ appears on the card → AR view | solid reticle, "Tap to place"; tap anywhere or **Place organ** → AR view |
+| lost (motion, or the card left the view for 0.9 s) | "Move slowly and point at your AR card again."†; the model hides | "Move the phone slowly to find the surface again" |
+| dark (too few features or too little light) | "Too dark to track — try more light" | same |
+| unsupported | the fallback card above | same |
+
+A card for a topic that isn't published says "<system> is coming soon. Try another AR card."† and
+places nothing. An anchored organ writes one `ar_placement` row per session and checks badges.
+
+**Printed cards:** `docs/ar-cards/body-explorer-ar-cards.pdf` (80 mm cards, print at 100%), made by
+`scripts/build-ar-cards.mjs` from the 3D viewer render. Only Circulatory has a card until the other
+models are final.
 
 ---
 
-## 7. AR view (labels + info sheet) (Earlier spec, M7)
+## 7. AR View (2.2, M7)
 
-**Purpose:** inspect the placed organ, read part labels, manipulate it.
+**Purpose:** inspect the anchored organ, read part labels, manipulate it. Same session as §6.
 
-- Placed model anchored in world space; the app must keep the anchor across tool changes.
-- **Labels** — up to 3 visible leader-line labels, white pill (`rgba(255,255,255,0.92)`,
-  radius 999, padding `5 10`, 12.5/600, `text.primary`) with a 1 dp line to the anchor point.
-  Toggled by the labels button. Anchor points come from named nodes in the GLB
-  (see `docs/04-ar-and-3d.md`), not hardcoded screen coordinates.
-- **Control bar** — three layouts, selectable in the prototype's Tweaks panel; **ship
-  `buttons`** and keep the others behind a dev flag:
-  - `buttons` (default): a `dark.surface` bar, radius 20, margin 16, holding tool pills
-    "Rotate / Scale / Move" (padding `9 16`, radius 11; selected `primary`, unselected
-    `dark.control`), plus icon buttons `label` (labels on/off), `restart_alt` (reset).
-  - `gesture`: no tool pills — one-finger drag rotates, pinch scales, two-finger drag moves;
-    only the labels and reset icons remain, with a first-run hint toast.
-  - `radial`: a 56 dp `accent.ar` FAB bottom-right that fans four 44 dp circular buttons.
-- **Info sheet** — bottom sheet, `surface`, top radius 16, padding 16, shadow per tokens:
-  selected part name (700/16.5), its sentence (`bodySm`, `text.body`), and a ghost
-  "Back to parts" row. Tapping a label or a labelled mesh selects that part and updates the sheet.
-- Reset returns rotation/scale to defaults and re-selects the first part.
+- The model sits on the card or table (normalized to 0.18 m, lifted by half its height) with a soft
+  shadow. Tool, label and part changes never re-anchor it.
+- **Labels** — up to 3, the selected part first: the viewer's `LabelOverlay` pills (`label.*`
+  tokens, selected = `primary`) with a leader line to the projected node. Anchors come from named
+  GLB nodes (`modelMeta.json`), never screen coordinates. Labels behind the camera or off screen
+  hide. Tapping a label selects that part and opens the info sheet.
+- **Gestures** — one-finger drag applies the tool (rotate: Y only; scale: 0.5×–3×; move: across the
+  surface, ±0.18 m), pinch always scales. Same rules as the 3D Viewer.
+- **Bottom panel** (same panel as §6): the shared `buttons` **ControlBar** (Rotate / Scale / Move,
+  labels on/off, Reset), then the part chips (horizontal scroll, 48 dp) or the **info sheet** (part
+  name `h3`, its sentence `body`, **Back to parts** link, scrolls within 30% of the window), then the
+  model credit.
+- Reset: tool → rotate, transform → default, part → first, sheet closed. Labels keep their toggle.
+- A "lost"/"dark"/coming-soon message shows as a `surface` toast under the top bar.
+- The `gesture` and `radial` control layouts were not built (the spec ships `buttons`).
 
 ---
 

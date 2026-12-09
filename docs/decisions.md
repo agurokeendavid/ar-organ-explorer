@@ -92,8 +92,8 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - Only organs with an entry in `content.json` → `contentVersion` are listed to pupils
   (`getPublishedOrgans`). Unfinished milestone screens (Tutor/M9, Progress/M8) are hidden
   in release builds via `src/app/pilot.ts`, and are still reachable in debug builds.
-- AR (M7) isn't built. `ARScanScreen` shows the spec's "unsupported" state with the 3D
-  viewer for every device, and requests no camera permission.
+- AR (M7) was built on 2026-12-10 (see "M7 AR Scanner and AR View"). Before that, `ARScanScreen`
+  showed the "unsupported" state on every device and asked for no camera.
 
 ## Lesson progress semantics (C1)
 
@@ -113,7 +113,8 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Pupil name:** the owner asked for a name at first launch, editable from Home. Proposed handling
   under the child-privacy guardrail in AGENTS.md: nickname allowed, optional, on-device only, no
   account, never sent anywhere.
-- **AR entry:** scan a printed picture of the bundled model. Dropping table placement is unconfirmed.
+- **AR entry:** scan a printed picture of the bundled model. Table placement stays as a fallback
+  (owner, 2026-12-10; see M7 below) until the client answers follow-up question 1.
 - **Tutor:** offline saved answers only; no remote client is planned.
 - **Profiles:** tablets are shared, so each pupil gets a local profile with separate progress and no
   password. Needs a migration of the single-pupil tables (README, "Technical note").
@@ -129,7 +130,7 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   the raised edges are `boxShadow`.
 - **Navigation:** one native stack with our own bar/rail. The unused `@react-navigation/bottom-tabs`
   was removed, as were the dev-only component gallery and data panel.
-- **AR & 3D in the nav bar opens the 3D Viewer** until AR exists; AR Scanner on Home shows the fallback.
+- **AR & 3D in the nav bar opened the 3D Viewer** until AR existed; since M7 it opens the AR Scanner.
 - **Progress Report was brought forward from M8** because it needs no new content. Achievements wait
   for the client's badge names.
 - **`android:gwpAsanMode="never"`:** Android's GWP-ASan memory sampler, on for a random few launches,
@@ -159,7 +160,7 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   the tablet has no pupils, read from the profiles table; no MMKV flag, since a second flag could
   disagree with the profiles after a pupil is removed.
 - **Camera-permission denial moves to M7.** No screen asks for the camera until AR exists, so there
-  is nothing to deny yet; the AR Scanner fallback already opens the 3D viewer.
+  is nothing to deny yet; the AR Scanner fallback already opens the 3D viewer. (Done in M7.)
 - **Badge pop-up at the bottom of the content area**, not over the header, where it hid the title.
   It now has its own TalkBack label (it read ", New badge: …").
 - **Lesson two-pane in any landscape window** (`sideBySide`), with the picture pane fixed and the
@@ -168,3 +169,66 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **`short` layout** for landscape windows under 480 dp tall: compact bottom bar (icon beside label,
   48 dp items) and header padding, about 45 dp more content height on a phone on its side.
 - Progress stat labels use the singular for one ("1 lesson finished").
+
+## M7 AR Scanner and AR View (2026-12-10)
+
+- **Library:** `@reactvision/react-viro` **3.2.3** (pinned `~3.2.3`; 3.2.x is the line for RN 0.88)
+  with ARCore 1.43 from its `arcore_client` AAR. Viro ships prebuilt AARs, so it is linked by hand
+  (`android/settings.gradle`, `android/app/build.gradle`, `MainApplication.kt`), not by autolinking
+  or the Expo plugin. `play-services-location` is left out: no Geospatial API, no location.
+- **AR entry (owner, 2026-12-10): card first, table as a fallback.** The scanner looks for the
+  printed AR card (ARCore Augmented Images through `ViroARImageMarker`); "Place on a table" switches
+  to the earlier plane-placement flow in the same session. If the client drops table placement
+  (README follow-up 1), remove that button and the `table` mode in `scanState.ts`.
+- **Card for an unpublished topic:** shows "<system> is coming soon" and places nothing. Only the
+  heart card exists, so this is unit-tested but can't be seen on a device yet.
+- **AR View is a phase of the `ARScan` route, not its own route.** A route change would tear down the
+  AR session and lose the anchor; the spec requires the anchor to survive tool and label changes.
+- **One anchor per session.** Card mode: the model is a child of the image marker. Table mode: a
+  node at the centre-ray hit point (`performARHitTestWithRay` along the camera's forward vector),
+  turned to face the pupil. Not an ARCore plane anchor: Viro 3.2's `createAnchoredNode` can't hold
+  children, and `ViroARPlaneSelector` can't be selected from a button. A small drift is possible.
+- **Card out of view:** after 0.9 s without full tracking (ARCore's last-known pose doesn't count)
+  the model hides and a "Move slowly and point at your AR card again" toast shows. The owner didn't
+  choose "keep the model when the card is lost".
+- **Labels in AR:** ViroReact can't read sub-node positions, so `scripts/build-model-meta.mjs`
+  writes each GLB's box and node origins to `src/features/ar/modelMeta.json` (re-run when a model
+  changes; a test checks every content node is in it). Each visible label is an empty Viro node at
+  its part; ~8×/s its world position (`getTransformAsync`) goes through `project()` into the
+  viewer's `LabelOverlay`. Viro's `project()` is taken to answer in physical pixels (divided by
+  `PixelRatio`); confirm on a device (checklist item in docs/content-delivery/01-circulatory.md).
+- **Usage ping off.** Viro 3.x sends ReactVision a request on every navigator mount (random install
+  id, package name, device model, versions). AGENTS.md allows no telemetry, so it is off natively
+  (`com.reactvision.ViroTelemetryEnabled=false` in the manifest) and in JS
+  (`ViroTelemetry.setEnabled(false)` in `src/features/ar/viro/index.ts`, the only Viro entry point).
+  A test checks both. Re-check after any Viro upgrade.
+- **AR Optional install:** `com.google.ar.core` is `optional`, and the camera, motion sensors and
+  GLES 3 (which Viro's AAR marks required) are `required="false"`, so tablets without them still
+  install the app. Viro's recording, storage, NFC, vibration and Quest permissions are removed with
+  `tools:node="remove"`; CAMERA is the only dangerous permission. WorkManager (a Viro dependency)
+  still adds WAKE_LOCK, RECEIVE_BOOT_COMPLETED and FOREGROUND_SERVICE (normal permissions).
+- **ARM only.** Viro ships arm64-v8a/armeabi-v7a libraries only. `MainApplication` registers the Viro
+  package only if `libviro_renderer.so` loads, so x86/x86_64 devices (and emulators) start normally
+  and get the 3D viewer. The packaged `libc++_shared.so` is Viro's copy (same NDK 27 toolchain,
+  clang r522817b, identical exported symbols); re-check on a Viro or NDK upgrade.
+- **ARCore check at AR entry**, retried while ARCore answers "transient". ARCore reports
+  "supported" for a capable device without Google Play Services for AR; Viro then asks the Play
+  Store to install it. If tracking never starts within 20 s of foreground time (the clock pauses
+  while the Play Store is open), the scanner shows the fallback with "This tablet may need Google
+  Play Services for AR." Limited tracking (a dim room) counts as started.
+- **Camera permission:** asked only when AR starts on a capable device, after the prototype's
+  "Camera access" explainer. Denied → "The camera is off" with Allow camera / Open 3D viewer;
+  "don't ask again" → Open Settings, re-read on return. react-native-permissions can't tell
+  "blocked" from "denied" on Android before a request, so re-entering after a block shows the
+  denied card first and one tap on Allow camera shows the Settings card.
+- **Placements and badges:** one `ar_placement` row per organ per AR session (card or table), then
+  `evaluateAndPersistBadges()`. `ar` is in `BUILT_FEATURES`, so AR beginner and AR Adventurer show.
+  AR beginner reads "Scans the first AR card", but a table placement earns it too (the table has
+  no source column); restrict it if the client drops or keeps table placement separately.
+- **Navigation:** the nav bar's AR & 3D opens the AR Scanner (AR is the entry point); every
+  fallback offers the 3D viewer. The nav bar hides while the camera is open (`useImmersive`).
+- **The 3D viewer stays on Filament**; only the pure label/transform code is shared.
+- **Pre-existing crash fixed:** `MainActivity` now calls `super.onCreate(null)`, as
+  react-native-screens requires. Before, recreating the activity (e.g. changing the font size with
+  the app open) crashed it ("Screen fragments should never be restored"). The app now restarts at
+  "Who is learning?" instead.
