@@ -1,26 +1,42 @@
 # 06 — AI Tutor
 
-## v1 behavior (offline, no API)
+Client outline 6.1 (AI Tutor) and 6.2 (Question-and-Answer Assistance). Built in M9 (2026-12-10).
 
-The tutor is a **modular feature** that looks and behaves like a chat assistant but answers from
-bundled content in v1.
+## v1 behavior (offline saved answers only)
 
-1. The screen opens with one bot message: "Hi Ana! Ask me anything about the human body."
-2. Suggested-question chips list every entry in `content.json → tutor`. Tapping one appends the
-   question as a user bubble and its stored answer as a bot bubble.
-3. Free typing is enabled when connectivity is up but has no online model behind it in v1 —
-   match typed text against the saved questions (normalized, then a simple keyword score). If
-   nothing scores above the threshold, reply: "I don't have that one saved yet. Try one of the
-   questions below." and re-show the chips.
-4. When offline, disable the text field, change the placeholder to "Offline — pick a saved
-   question", grey the send button, and set the header status to "saved answers only". The chips
-   stay fully usable — offline is a normal state, never an error.
-5. The thread persists in `tutor_message` and restores on reopen.
+Many pupils have no internet, so the client chose **offline saved answers only**. The tutor looks
+like a chat assistant but every answer comes from `content.json → tutor`, shown verbatim. The
+screen needs no connectivity and never checks it.
+
+1. The thread opens with one bot greeting using the current pupil's name: "Hi {name}! Ask me
+   anything about the human body." The greeting is drawn, not stored, so a renamed pupil sees the
+   new name.
+2. **Saved questions** chips list every entry in `content.json → tutor`. Tapping one appends the
+   question as a user bubble and its saved answer as a bot bubble. Chips already asked show a tick
+   on a pale background and can be tapped again.
+3. **Typing works offline too** (owner decision, 2026-12-10). Typed text is matched against the
+   saved questions: normalized (lower case, no punctuation), filler words dropped, plurals made
+   singular, then scored by keyword overlap (Dice coefficient, threshold 0.5,
+   `src/features/tutor/matcher.ts`). Below the threshold the reply is "I don't have that one saved
+   yet. Try one of the questions below." The text box and Send are never disabled for connectivity;
+   Send is disabled only while the field is empty.
+4. The header status always reads "saved answers only".
+5. The thread persists in `tutor_message` per pupil profile and restores on reopen. Every write is
+   followed by `evaluateAndPersistBadges()`, so **Curious mind** (5 questions) pops up on the spot.
+
+### Content
+
+- The first five Q&As (heart, lungs, food, brain, bones) are the original seed content.
+- Five Circulatory Q&As were added in M9 with the owner's approval. Each answer is copied
+  word for word from the C1 lesson text (`content.sections.heart`). Only the question wording is
+  new. Each has `organId` and a `source`; a unit test checks the answers against the lesson.
+- Who writes further Q&As is still open (README follow-up question 6). All tutor answers need the
+  same teacher review as the lessons (question 7).
 
 ## The API boundary
 
-Define one interface and keep the UI behind it, so an online model can be dropped in later
-without touching the screen:
+The UI only talks to one interface (`src/features/tutor/client.ts`), so an online model can be
+added later without touching the screen:
 
 ```ts
 export interface TutorClient {
@@ -29,14 +45,15 @@ export interface TutorClient {
 ```
 
 - `OfflineTutorClient` — the matcher above. Always available.
-- `RemoteTutorClient` — later: app → own secure service → third-party model. Never call a model
-  provider directly from the device, and never ship a provider key in the app.
-- Selection: remote when connectivity is up **and** a remote client is configured; otherwise
-  offline. Any remote failure or timeout (3 s) falls back to the offline client silently and
-  labels the bubble `offline`.
+- `createTutorClient(remote?)` — returns the offline client when no remote is given (v1). With a
+  remote, any failure or a timeout of 3 s falls back to the offline client silently.
+- `RemoteTutorClient` — **not built, not wired, no keys.** If an online tutor is ever approved:
+  app → the project's own secure service → model provider. Never call a provider from the device
+  and never ship a provider key.
 
-## Guardrails for the eventual remote client
+## Guardrails for an eventual remote client
 
 Elementary audience, so: a system prompt fixed to child-appropriate anatomy Science, a topic
-check that redirects off-topic questions, no personal data in requests, and a logged transcript
-only on-device. Note these constraints in code comments where the remote client is stubbed.
+check that redirects off-topic questions, no personal data in requests (never the pupil's name),
+and transcripts kept on the device only. These are repeated in the code comment where the remote
+client would plug in.

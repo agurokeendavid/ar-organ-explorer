@@ -434,6 +434,36 @@
     {
       "q": "Why do we have bones?",
       "a": "Bones hold you up, let you move, and shield soft organs. Your ribs are a cage around your heart and lungs."
+    },
+    {
+      "q": "What are the three major parts of the circulatory system?",
+      "a": "The circulatory system is made up of three major parts: the heart, blood, and blood vessels. These parts work together to ensure that every part of the body receives the materials it needs.",
+      "organId": "heart",
+      "source": "Circulatory System.docx › Introduction (lesson section 1). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What do red blood cells do?",
+      "a": "Red blood cells carry oxygen from the lungs to different parts of the body.",
+      "organId": "heart",
+      "source": "Circulatory System.docx › B. Blood (lesson section 2). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What is the difference between arteries and veins?",
+      "a": "Arteries carry blood away from the heart. Most arteries carry oxygen-rich blood to different parts of the body. Veins carry blood back toward the heart. Most veins carry oxygen-poor blood from the body back to the heart.",
+      "organId": "heart",
+      "source": "Circulatory System.docx › C. Blood Vessels (lesson section 2), the Arteries and Veins items joined. Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are pulmonary and systemic circulation?",
+      "a": "Pulmonary circulation = Heart to lungs and back.\nSystemic circulation = Heart to body and back",
+      "organId": "heart",
+      "source": "Circulatory System.docx › Easy Way to Remember box (lesson section 3). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "Why does my heart beat faster when I run?",
+      "a": "When you run or exercise, your heart beats faster to deliver more oxygen and nutrients to the working muscles.",
+      "organId": "heart",
+      "source": "Circulatory System.docx › A. The Heart, Example (lesson section 2). Question wording is app copy pending teacher review."
     }
   ],
   "badges": {

@@ -20,7 +20,7 @@ UiProvider (theme, window size) → ProfileProvider (pupils)
     ├─ Progress
     ├─ Achievements
     ├─ EditName
-    └─ Tutor       (debug builds only)
+    └─ Tutor
 ```
 
 The NavBar (rail or bottom bar) resets to `[Home, target]`. Switching, adding or removing a pupil
@@ -38,7 +38,7 @@ Per-screen local state (`useState`/`useReducer`), matching the prototype:
 | ARView / Viewer | `tool: 'rotate' \| 'scale' \| 'move'`, `labelsVisible: boolean` (default true) |
 | ARScan | `tracking: 'searching' \| 'found' \| 'lost' \| 'dark' \| 'unsupported'` |
 | Quiz | `questionIndex`, `picked: number \| null`, `checked: boolean`, `answers: number[]` |
-| Tutor | `messages: { fromBot: boolean; text: string }[]` |
+| Tutor | `messages: { id; fromBot; text }[]` (from `tutor_message`), `draft`, `busy` |
 
 ## Shared state
 
@@ -46,8 +46,9 @@ Keep it small. One context or Zustand store:
 
 - `activeOrganId` — what the AR and Quiz tabs act on. Set whenever the user opens an organ or
   lesson. Default `heart`.
-- `connectivity` — from NetInfo, **display only**. Drives the tutor status line and composer
-  state. Never gates navigation or content.
+- `connectivity` — not used in v1. The tutor answers offline only and its status always reads
+  "saved answers only" (docs/06). If an online tutor is added, NetInfo is display only and never
+  gates navigation or content.
 - `profile` — the pupil in use (`ProfileProvider`); repositories scope every query with it
   (`src/data/currentProfile.ts`).
 - `theme` — light/dark, saved for the tablet in `app_state` (`setting:theme`).
@@ -72,7 +73,7 @@ Keep it small. One context or Zustand store:
 | AR place | `ARView { organId, partName: firstPart }`; write `ar_placement` |
 | Label / part chip tap | `selectedPart`, info sheet content follows |
 | Reset in AR | tool → `rotate`, transform → default, part → first |
-| Tutor suggested chip | append user message + saved answer; persist the thread |
+| Tutor saved-question chip / Send | write the question and the answer to `tutor_message`, then `evaluateAndPersistBadges()` |
 
 ## Progress writes
 

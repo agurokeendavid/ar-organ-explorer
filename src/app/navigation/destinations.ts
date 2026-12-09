@@ -7,9 +7,11 @@ export type Destination = {
   icon: string;
   /** Screens that highlight this destination. */
   screens: (keyof RootStackParamList)[];
+  /** Only on the wide-window rail; the bottom bar keeps five entries (README "Navigation"). */
+  railOnly?: boolean;
 };
 
-// Videos, games and the tutor join when they are built (README "App flow").
+// Videos and games join when they are built (README "App flow").
 export const DESTINATIONS: Destination[] = [
   { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName'] },
   {
@@ -30,6 +32,13 @@ export const DESTINATIONS: Destination[] = [
     label: 'Progress',
     icon: 'insert-chart',
     screens: ['Progress', 'Achievements'],
+  },
+  {
+    key: 'tutor',
+    label: 'AI Tutor',
+    icon: 'smart-toy',
+    screens: ['Tutor'],
+    railOnly: true,
   },
 ];
 

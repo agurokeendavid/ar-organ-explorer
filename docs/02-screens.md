@@ -12,8 +12,8 @@ tokens when they are.
 
 - **Navigation:** Home, Lessons, AR & 3D (opens the 3D Viewer), Quiz, Progress. Bottom bar on phones
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
-  pupil is chosen. Each entry opens above Home, so Back returns to Home. Videos, Games
-  and AI Tutor are added when they are built. Achievements opens from Progress and Home.
+  pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor is on the rail
+  only (the bottom bar keeps five entries). Videos and Games are added when they are built. Achievements opens from Progress and Home.
 - **Header band:** the group's colour (chalkboard for Home and the pupil screens), 48 dp back button,
   title, optional subtitle, and the sun/moon **light/dark switch**. The choice belongs to the tablet.
   On wide windows a chalkboard strip sits behind the status bar.
@@ -157,23 +157,25 @@ pupil screen for 4 s; tapping it opens Achievements.
 
 ---
 
-## 13. AI Tutor (Earlier spec, M9; offline answers only)
+## 13. AI Tutor (6.1, 6.2; M9, offline saved answers only)
 
-**Purpose:** answer body questions; fully usable offline from saved answers.
+Tutor colour band, "AI Tutor", subtitle "saved answers only" (always; the screen never checks
+connectivity). See `docs/06-ai-tutor.md` for behaviour.
 
-- Header: back button, "Tutor" (700/15.5) with status line "connected" or "saved answers only"
-  (`micro`, `text.muted`), and a ghost toggle reading "Go offline" / "Go online"
-  (prototype-only control; in the app the status reflects real connectivity).
-- **Message list** — bot bubbles `surface` + border, radius 16 (tight bottom-left), padding
-  `12 14`, `bodySm`/`text.body`, max width 78%; user bubbles `primary` fill, white, radius 16
-  (tight bottom-right), right-aligned. First bot message: "Hi Ana! Ask me anything about the
-  human body."
-- **Suggested questions** — wrapping chips above the input, one per key in `content.json` →
-  `tutor`. Tapping appends the question as a user bubble and its saved answer as a bot bubble.
-- **Composer** — row, gap 10: field height 46, radius 14, `surface` (offline:
-  `surface.sunkenAlt`), placeholder "Type a question…" (offline: "Offline — pick a saved
-  question", input disabled); 46 dp send button, radius 14, `primary` (offline:
-  `text.disabled`, disabled) with white `send` icon.
+- **Thread** — the robot (glad, 170 dp tablet / 120 dp phone) above the bubbles; scrolls to the
+  newest message. Greeting: "Hi {name}! Ask me anything about the human body." with the current
+  pupil's name. Bot bubbles: `surface` with a 2.5 dp tutor-colour border; user bubbles: `primary`
+  fill, right-aligned. Radius `md`, padding `12 16`, max width 84%, `body` text.
+- **Saved questions panel** — `surface` card, radius `lg`, 2 dp `border`, padding 14:
+  "Saved questions", one chip per entry in `content.json → tutor` (tutor `solid` with a raised
+  edge; once asked: tutor `tint` with a tick), then the composer.
+- **Composer** — "Type a question…" field (min height 50, radius `sm`, 2 dp border, `bg` fill,
+  200 characters) and a **Send** button, disabled while the field is empty. The keyboard's send key
+  also sends. The body pads itself above the on-screen keyboard.
+- **Layouts** — wide windows: thread on the left, the panel as a 380 dp column on the right, chips
+  wrapping and scrolling. Tablet portrait: one column, chips wrap in a 260 dp scroll area. Phone:
+  one column, chips in one horizontal row.
+- **No match** — "I don't have that one saved yet. Try one of the questions below."
 
 ---
 

@@ -137,3 +137,18 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   with system properties it froze 11 of 12 observed launches at one sampling rate (0 of 3 at another) on the API 37 x86_64 emulator. Those properties
   override the manifest, so the opt-out itself was not provable there; without forcing, 8 of 8
   launches were clean. Cost: no GWP-ASan bug sampling in this app.
+
+## M9 AI Tutor (2026-12-10)
+
+- **Offline saved answers only, typing on.** The matcher is local, so typed questions work with no
+  internet too; the composer is never disabled for connectivity and NetInfo is not used.
+  `TutorClient` stays as the boundary; no remote client, service or key exists.
+- **Five Circulatory Q&As added** with the owner's approval. Answers are copied verbatim from the
+  C1 lesson; question wording is new app copy pending teacher review.
+- **AI Tutor is rail-only** in the navigation, as in the prototype; the bottom bar keeps five
+  entries. Home lists it under AI Support.
+- **Keyboard:** edge-to-edge Android does not resize the window for the keyboard, so the tutor pads
+  its body by the keyboard overlap (`useKeyboardOverlap`).
+- **Nav labels stretch to the item width** so Android does not wrap a bold label early (it showed
+  "AI" for "AI Tutor").
+- `SHOW_UNFINISHED_SCREENS` was removed; no screen is debug-only now.

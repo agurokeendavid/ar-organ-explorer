@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { RootStackScreenProps } from '../../app/navigation/types';
-import { SHOW_UNFINISHED_SCREENS } from '../../app/pilot';
 import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { useProfiles } from '../../app/providers/ProfileProvider';
 import { Button } from '../../components/Button';
@@ -138,17 +137,15 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
         },
       ],
     },
-  ];
-  if (SHOW_UNFINISHED_SCREENS) {
-    groups.push({
+    {
       key: 'tutor',
       name: 'AI Support',
       icon: 'smart-toy',
       items: [
         { label: 'AI Tutor', onPress: () => navigation.navigate('Tutor') },
       ],
-    });
-  }
+    },
+  ];
 
   return (
     <Screen

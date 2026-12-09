@@ -12,7 +12,7 @@ type Content = {
   organs: Organ[];
   sections: Record<string, Section[]>;   // organId → lesson sections
   quiz: Record<string, Question[]>;      // organId → questions
-  tutor: { q: string; a: string }[];     // saved offline answers
+  tutor: { q: string; a: string; organId?: string; source?: string }[]; // saved offline answers
   badges: { list: BadgeEntry[] };
 };
 

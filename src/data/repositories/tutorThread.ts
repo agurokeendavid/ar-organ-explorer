@@ -21,7 +21,7 @@ export function appendMessage(
 
 export function getThread(): TutorMessageRow[] {
   const result = getDb().execute<TutorMessageRow>(
-    'SELECT id, from_bot, text, sent_at FROM tutor_message WHERE profile_id = ? ORDER BY sent_at ASC;',
+    'SELECT id, from_bot, text, sent_at FROM tutor_message WHERE profile_id = ? ORDER BY sent_at ASC, id ASC;',
     [readProfileId()],
   );
   return result.rows._array;

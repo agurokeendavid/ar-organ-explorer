@@ -12,11 +12,11 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report. plus Achievements (M8). M7 (AR), M9 (Tutor), M10 (polish), videos and games are not built yet |
+| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus Achievements (M8) and the offline AI Tutor (M9). M7 (AR), M10 (polish), videos and games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
 | 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
-| Pilot build | Only Circulatory is listed. Release builds hide the unfinished Tutor, and AR shows a "not ready" message that opens the 3D viewer instead |
-| Verified | Typecheck, lint and 155 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
+| Pilot build | Only Circulatory is listed. The AI Tutor answers from saved answers with no internet, and AR shows a "not ready" message that opens the 3D viewer instead |
+| Verified | Typecheck, lint and 175 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
 | Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a physical tablet, and science/teacher review |
 
 Full details, including the lesson and quiz text, model licence, test evidence and open items,
@@ -36,7 +36,8 @@ The outline decides what the app contains and how it is grouped.
   side by side. *Earlier plain
   version* is the same flow before the livelier look, kept in case the client prefers it. The other
   pages are earlier proposals.
-- **Built** (2026-12-01), except AR, videos, games, achievements and the tutor. `AGENTS.md` and
+- **Built** (2026-12-01), except AR, videos, games, achievements and the tutor. Achievements
+  followed on 2026-12-10 (M8), then the tutor (M9). `AGENTS.md` and
   `docs/01`, `02`, `03` and `05` describe it; `docs/04`, `06` and `07` still describe the earlier plan
   for the parts that are not built.
 
@@ -63,13 +64,13 @@ at any time.
 | 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
-| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Badges for AR, videos, games and the tutor appear when those are built |
-| 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Not built (M9) |
-| 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Not built (M9) |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9; badges for AR, videos and games appear when those are built |
+| 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Saved answers only, works with no internet |
+| 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them |
 
 **Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D, Quiz and
-Progress. Landscape tablet (840 dp or wider): a left rail with the same entries (Videos and AI Tutor
-join when built), and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
+Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor (Videos
+joins when built), and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
 is in the header of every screen.
 
 ### Decisions from the owner and client
@@ -79,7 +80,7 @@ is in the header of every screen.
 | AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, in a **ready-made PDF of six cards** that the school prints once. Whether table placement is dropped is still open |
 | Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic |
 | Games | Planned later and built as the **final task** |
-| AI Tutor | **Offline saved answers only**, because many public school pupils have no internet |
+| AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
 | Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. The five after Circulatory stay hidden until C1 is approved |
 | Illustrations | The Word module images are **not used** (some are blurred) |
 | Achievements | Earned for finishing each topic and each game, plus the suggestions below |

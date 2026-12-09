@@ -53,7 +53,9 @@ through tool and label changes, and a placement is recorded.
 Stat grid, per-system rows, badge strip, earned grid and locked list, all from M2's selectors.
 **Done when** every badge's earned and locked presentation is verified.
 
-## M9 — AI Tutor
+## M9 — AI Tutor (built 2026-12-10)
+Offline saved answers only, typing included (docs/06). On the rail and in Home → AI Support in
+release builds.
 Chat UI, suggested chips, offline matcher behind `TutorClient`, persisted thread, offline
 composer state and header status. **Done when** the whole screen works in airplane mode and the
 remote client is stubbed but unwired.

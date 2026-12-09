@@ -42,6 +42,7 @@ export function NavBar({ navigation, currentScreen }: Props) {
       model: { name: 'Viewer', params },
       assess: { name: 'Quiz', params },
       progress: { name: 'Progress' },
+      tutor: { name: 'Tutor' },
     };
     const target = targets[key];
     navigation.dispatch(
@@ -52,7 +53,8 @@ export function NavBar({ navigation, currentScreen }: Props) {
     );
   };
 
-  const items = DESTINATIONS.map(item => {
+  const shown = DESTINATIONS.filter(item => layout.wide || !item.railOnly);
+  const items = shown.map(item => {
     const selected = item.key === active;
     const palette =
       item.key === 'home'
@@ -159,7 +161,8 @@ const useStyles = themed(({ colors }) =>
       gap: spacing[3],
       paddingVertical: spacing[6],
     },
-    label: { textAlign: 'center' },
+    // Stretched to the item's width so Android never wraps a bold label one word early.
+    label: { textAlign: 'center', alignSelf: 'stretch' },
     pressed: { opacity: 0.7 },
   }),
 );

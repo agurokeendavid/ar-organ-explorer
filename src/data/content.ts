@@ -87,11 +87,20 @@ export type BadgeEntry = {
   minTopics?: number;
 };
 
+/** A saved tutor question and its answer, shown verbatim. */
+export type TutorEntry = {
+  q: string;
+  a: string;
+  /** Topic the answer comes from, when it is taken from a lesson. */
+  organId?: OrganId;
+  source?: string;
+};
+
 export type Content = {
   organs: Organ[];
   sections: Record<string, Section[]>;
   quiz: Record<string, Question[]>;
-  tutor: { q: string; a: string }[];
+  tutor: TutorEntry[];
   badges: { list: BadgeEntry[] };
   activities?: Record<string, RouteActivity>;
   /** Organs whose reviewed content is published, keyed by organ id → content version. */
