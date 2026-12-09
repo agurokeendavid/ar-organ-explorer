@@ -39,6 +39,7 @@ export function ProgressScreen({
 
   useFocusEffect(useCallback(() => setReport(load()), []));
 
+  const lessonsDone = report.organs.filter(o => o.ratio >= 1).length;
   const stats: {
     tone: GroupKey;
     icon: string;
@@ -48,20 +49,21 @@ export function ProgressScreen({
     {
       tone: 'lessons',
       icon: 'menu-book',
-      value: report.organs.filter(o => o.ratio >= 1).length,
-      label: 'lessons finished',
+      value: lessonsDone,
+      label: lessonsDone === 1 ? 'lesson finished' : 'lessons finished',
     },
     {
       tone: 'assess',
       icon: 'quiz',
       value: report.attempts.length,
-      label: 'quizzes taken',
+      label: report.attempts.length === 1 ? 'quiz taken' : 'quizzes taken',
     },
     {
       tone: 'progress',
       icon: 'water-drop',
       value: report.activities,
-      label: 'activities finished',
+      label:
+        report.activities === 1 ? 'activity finished' : 'activities finished',
     },
   ];
 

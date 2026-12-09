@@ -103,7 +103,8 @@ Line height = size × ratio. Text reflows up to the 1.3× system scale.
 | Tablet type and gutters (32 dp, phone 18 dp) | shorter side ≥ 600 dp |
 | `wide`: left rail (116 dp) and two-pane screens | width ≥ 840 dp and height ≥ 480 dp |
 | `twoColumns`: Home cards side by side | width ≥ 700 dp |
-| `sideBySide`: 3D model beside its text | any landscape window ≥ 600 dp wide |
+| `sideBySide`: 3D model (and the lesson picture) beside its text | any landscape window ≥ 600 dp wide |
+| `short`: compact bottom bar (icon beside label) and header | landscape, not `wide`, height < 480 dp |
 | Maximum widths | content 1080, reading column 640, lists 760, forms 560 |
 | Touch targets | 48 dp or more; buttons 50–58 dp |
 

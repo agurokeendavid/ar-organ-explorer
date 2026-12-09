@@ -14,6 +14,8 @@ tokens when they are.
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
   pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor is on the rail
   only (the bottom bar keeps five entries). Videos and Games are added when they are built. Achievements opens from Progress and Home.
+  On a short landscape window (a phone on its side) the bar is compact, with each icon beside its
+  label, and the header band has less padding.
 - **Header band:** the group's colour (chalkboard for Home and the pupil screens), 48 dp back button,
   title, optional subtitle, and the sun/moon **light/dark switch**. The choice belongs to the tablet.
   On wide windows a chalkboard strip sits behind the status bar.
@@ -56,8 +58,9 @@ before them are done; the quiz is always open. Zigzag on tall windows, a row on 
 
 ## 4. Lesson (1.2)
 
-Wide: left pane with step bars, the organ picture, its credit and **Open 3D viewer**; right pane with
-the section (number, title, body, keyword note with the robot). Otherwise one column. **Activity:
+Landscape (any window ≥ 600 dp wide, so phones on their side too): left pane with step bars, the
+organ picture, its credit and **Open 3D viewer**, which stays in place; right pane with the section
+(number, title, body, keyword note with the robot), which scrolls on its own. Otherwise one column. **Activity:
 Follow the blood** opens the activity; **Next section** stays disabled with the content's hint until
 it is done. Last section: **Take the quiz** and **Back to lessons**. Each section opens at its top.
 
@@ -152,8 +155,9 @@ badge's group colour with its icon, the name, how to earn it, and **Earned** (su
 achievements**) and Home (Learning Progress → Achievements). The list, names and wording come from
 `content.json` → `badges` (README → Achievements). A topic badge ("Circulatory Expert") is shown
 for each published topic; badges for unbuilt features (AR, videos, games, and the tutor in release
-builds) are hidden. Badges earned outside Results pop up as **New badge: …**† at the top of any
-pupil screen for 4 s; tapping it opens Achievements.
+builds) are hidden. Badges earned outside Results pop up as **New badge: …**† at the bottom of
+the content area (above the bottom bar, or beside the rail) for 4 s, so the screen title stays
+readable; tapping it opens Achievements.
 
 ---
 

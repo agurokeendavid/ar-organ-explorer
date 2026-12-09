@@ -70,13 +70,22 @@ export function NavBar({ navigation, currentScreen }: Props) {
         accessibilityState={{ selected }}
         style={({ pressed }) => [
           layout.wide ? styles.railItem : styles.barItem,
+          layout.short && styles.barItemShort,
           selected && { backgroundColor: palette.solid },
           pressed && styles.pressed,
         ]}
       >
-        <Icon name={item.icon} size={layout.wide ? 30 : 27} color={ink} />
+        <Icon
+          name={item.icon}
+          size={layout.wide ? 30 : layout.short ? 24 : 27}
+          color={ink}
+        />
         <Text
-          style={[text.nav, styles.label, { color: ink }]}
+          style={[
+            text.nav,
+            layout.short ? styles.labelShort : styles.label,
+            { color: ink },
+          ]}
           maxFontSizeMultiplier={1.3}
         >
           {item.label}
@@ -161,6 +170,15 @@ const useStyles = themed(({ colors }) =>
       gap: spacing[3],
       paddingVertical: spacing[6],
     },
+    // A phone on its side: icon beside the label, so the bar takes less of the short height.
+    barItemShort: {
+      flexDirection: 'row',
+      maxWidth: 200,
+      minHeight: 48,
+      gap: spacing[6],
+      paddingVertical: spacing[3],
+    },
+    labelShort: { flexShrink: 1 },
     // Stretched to the item's width so Android never wraps a bold label one word early.
     label: { textAlign: 'center', alignSelf: 'stretch' },
     pressed: { opacity: 0.7 },

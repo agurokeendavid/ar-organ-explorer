@@ -11,6 +11,8 @@ export type Layout = {
   twoColumns: boolean;
   /** Model beside its text: any landscape window, even a phone or very large text. */
   sideBySide: boolean;
+  /** Landscape window too short for the rail (a phone on its side): compact header and bar. */
+  short: boolean;
 };
 
 /**
@@ -32,5 +34,6 @@ export function getLayout(
     wide,
     twoColumns: room >= breakpoints.twoColumns,
     sideBySide: wide || (width > height && width >= breakpoints.tablet),
+    short: !wide && width > height && height < breakpoints.wideMinHeight,
   };
 }

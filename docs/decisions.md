@@ -152,3 +152,19 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Nav labels stretch to the item width** so Android does not wrap a bold label early (it showed
   "AI" for "AI Tutor").
 - `SHOW_UNFINISHED_SCREENS` was removed; no screen is debug-only now.
+
+## M10 Onboarding and polish (2026-12-10)
+
+- **Onboarding is the existing intro** (Get started, Name, Who is learning?). "First launch" means
+  the tablet has no pupils, read from the profiles table; no MMKV flag, since a second flag could
+  disagree with the profiles after a pupil is removed.
+- **Camera-permission denial moves to M7.** No screen asks for the camera until AR exists, so there
+  is nothing to deny yet; the AR Scanner fallback already opens the 3D viewer.
+- **Badge pop-up at the bottom of the content area**, not over the header, where it hid the title.
+  It now has its own TalkBack label (it read ", New badge: …").
+- **Lesson two-pane in any landscape window** (`sideBySide`), with the picture pane fixed and the
+  section scrolling on its own. Before, the picture scrolled away and left an empty column, and
+  phones on their side and large-text tablets had no two-pane lesson at all.
+- **`short` layout** for landscape windows under 480 dp tall: compact bottom bar (icon beside label,
+  48 dp items) and header padding, about 45 dp more content height on a phone on its side.
+- Progress stat labels use the singular for one ("1 lesson finished").

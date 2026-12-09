@@ -12,11 +12,11 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus Achievements (M8) and the offline AI Tutor (M9). M7 (AR), M10 (polish), videos and games are not built yet |
+| Milestones | M0–M6 built, now in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). M7 (AR), videos and games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. C2–C6 wait for owner approval of C1 |
 | 3D model | `assets/models/heart.glb` is a real heart from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other five GLBs are still placeholders and are hidden from pupils |
 | Pilot build | Only Circulatory is listed. The AI Tutor answers from saved answers with no internet, and AR shows a "not ready" message that opens the 3D viewer instead |
-| Verified | Typecheck, lint and 175 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
+| Verified | Typecheck, lint and 176 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
 | Not yet verified | A physical Android phone, AR placement (needs M7 and an ARCore phone), a TalkBack listen-through, a physical tablet, and science/teacher review |
 
 Full details, including the lesson and quiz text, model licence, test evidence and open items,

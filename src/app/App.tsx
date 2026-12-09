@@ -94,14 +94,14 @@ function PupilShell() {
             >
               <PupilNavigator />
             </NavigationContainer>
+            <BadgeToast
+              onOpen={() =>
+                navigation.isReady() && navigation.navigate('Achievements')
+              }
+            />
           </View>
           <NavBar navigation={navigation} currentScreen={currentScreen} />
         </View>
-        <BadgeToast
-          onOpen={() =>
-            navigation.isReady() && navigation.navigate('Achievements')
-          }
-        />
       </SafeAreaInsetsContext.Provider>
     </View>
   );

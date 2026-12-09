@@ -60,8 +60,11 @@ Chat UI, suggested chips, offline matcher behind `TutorClient`, persisted thread
 composer state and header status. **Done when** the whole screen works in airplane mode and the
 remote client is stubbed but unwired.
 
-## M10 — Onboarding + polish pass
-Onboarding screen, first-launch flag, permission denial path. Then a pass against
+## M10 — Onboarding + polish pass (built 2026-12-10)
+Onboarding is the Bright Classroom intro: Get started → Name → Who is learning?. The first-launch
+flag is "this tablet has no pupils yet" (profiles in SQLite), so no separate MMKV flag is kept. The
+camera-permission denial path moves to M7, because nothing asks for the camera before AR exists.
+Then a pass against
 `docs/02-screens.md`: spacing, copy, press states, motion timings, 1.3× font scaling, 5" and 10"
 devices, and a full airplane-mode run of every screen. **Done when** each screen's
 "definition of done" in `AGENTS.md` holds.

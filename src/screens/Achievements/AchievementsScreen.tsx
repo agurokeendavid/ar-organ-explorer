@@ -69,7 +69,7 @@ export function AchievementsScreen({
                   cardWidth ? { width: cardWidth } : styles.cardFallback,
                   isEarned
                     ? { borderColor: tone.solid }
-                    : { borderColor: colors.border, borderStyle: 'dashed' },
+                    : [styles.locked, { borderColor: colors.border }],
                 ]}
               >
                 <Medal
@@ -124,6 +124,7 @@ const useStyles = themed(({ colors }) =>
       backgroundColor: colors.surface,
     },
     cardFallback: { flexBasis: '45%', flexGrow: 1 },
+    locked: { borderStyle: 'dashed' },
     centered: { textAlign: 'center' },
     name: { color: colors.text.primary },
   }),

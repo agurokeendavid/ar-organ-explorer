@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { RootStackScreenProps } from '../../app/navigation/types';
@@ -107,6 +107,137 @@ export function LessonScreen({
 
   const position = `Section ${sectionIndex + 1} of ${sections.length}`;
 
+  const sidePane = (
+    <>
+      <StepBars
+        count={sections.length}
+        filled={sectionIndex + 1}
+        label={position}
+      />
+      {getOrganImage(organ.id) ? (
+        <View style={styles.stage}>
+          <OrganImage
+            organId={organ.id}
+            size={layout.wide ? 330 : layout.tablet ? 310 : 190}
+            beat
+            label={`3D model of the ${organ.id}`}
+          />
+        </View>
+      ) : null}
+      {organ.modelCredit ? (
+        <Text style={[text.credit, { color: colors.text.muted }]}>
+          {organ.modelCredit}
+        </Text>
+      ) : null}
+      <Button
+        label="Open 3D viewer"
+        tone="model"
+        icon="view-in-ar"
+        small
+        onPress={() => navigation.navigate('Viewer', { organId: organ.id })}
+      />
+    </>
+  );
+
+  const sheet = (
+    <Rise trigger={sectionIndex} style={styles.sheet}>
+      <View style={styles.titleRow}>
+        <View style={styles.number}>
+          <Text
+            style={[text.h2, { color: colors.groups.lessons.on }]}
+            maxFontSizeMultiplier={1.2}
+          >
+            {sectionIndex + 1}
+          </Text>
+        </View>
+        <Text style={[text.h2, styles.title]} accessibilityRole="header">
+          {section.title}
+        </Text>
+      </View>
+
+      <LessonBody body={section.body} />
+
+      {section.keyword ? (
+        <RobotNote>
+          <Text style={[text.h3, { color: colors.text.primary }]}>
+            {section.keyword}
+          </Text>
+          <Text style={[text.body, { color: colors.text.body }]}>
+            {section.definition}
+          </Text>
+        </RobotNote>
+      ) : null}
+
+      {activity ? (
+        <Button
+          label={`Activity: ${activity.title}`}
+          tone="assess"
+          icon={activityDone ? 'check-circle' : 'water-drop'}
+          onPress={() =>
+            navigation.navigate('Activity', {
+              organId: organ.id,
+              activityId: activity.id,
+            })
+          }
+        />
+      ) : null}
+
+      {isLastSection ? (
+        <View style={styles.actions}>
+          {hasQuiz ? <Button label="Take the quiz" onPress={takeQuiz} /> : null}
+          <Button
+            label="Back to lessons"
+            tone={hasQuiz ? 'link' : 'primary'}
+            onPress={backToLessons}
+          />
+        </View>
+      ) : (
+        <View style={styles.actions}>
+          {blockedByActivity ? (
+            <Text style={[text.small, styles.hint]}>
+              {activity.continueHint}
+            </Text>
+          ) : null}
+          <Button
+            label="Next section"
+            onPress={goToNextSection}
+            disabled={blockedByActivity}
+          />
+        </View>
+      )}
+    </Rise>
+  );
+
+  // Landscape windows: the picture column stays in place and only the reading sheet scrolls, so a
+  // long section never leaves an empty column beside the text.
+  if (layout.sideBySide) {
+    return (
+      <Screen
+        title={organ.lessonTitle}
+        subtitle={position}
+        group="lessons"
+        onBack={navigation.goBack}
+        fixed
+      >
+        <View style={[styles.panes, styles.fill, styles.stretch]}>
+          <ScrollView
+            style={styles.side}
+            contentContainerStyle={styles.sideContent}
+          >
+            {sidePane}
+          </ScrollView>
+          <ScrollView
+            ref={scrollRef}
+            style={styles.fill}
+            contentContainerStyle={styles.sheetScroll}
+          >
+            {sheet}
+          </ScrollView>
+        </View>
+      </Screen>
+    );
+  }
+
   return (
     <Screen
       title={organ.lessonTitle}
@@ -116,104 +247,8 @@ export function LessonScreen({
       scrollRef={scrollRef}
     >
       <View style={styles.panes}>
-        <View style={styles.side}>
-          <StepBars
-            count={sections.length}
-            filled={sectionIndex + 1}
-            label={position}
-          />
-          {getOrganImage(organ.id) ? (
-            <View style={styles.stage}>
-              <OrganImage
-                organId={organ.id}
-                size={layout.wide ? 330 : layout.tablet ? 310 : 190}
-                beat
-                label={`3D model of the ${organ.id}`}
-              />
-            </View>
-          ) : null}
-          {organ.modelCredit ? (
-            <Text style={[text.credit, { color: colors.text.muted }]}>
-              {organ.modelCredit}
-            </Text>
-          ) : null}
-          <Button
-            label="Open 3D viewer"
-            tone="model"
-            icon="view-in-ar"
-            small
-            onPress={() => navigation.navigate('Viewer', { organId: organ.id })}
-          />
-        </View>
-
-        <Rise trigger={sectionIndex} style={styles.sheet}>
-          <View style={styles.titleRow}>
-            <View style={styles.number}>
-              <Text
-                style={[text.h2, { color: colors.groups.lessons.on }]}
-                maxFontSizeMultiplier={1.2}
-              >
-                {sectionIndex + 1}
-              </Text>
-            </View>
-            <Text style={[text.h2, styles.title]} accessibilityRole="header">
-              {section.title}
-            </Text>
-          </View>
-
-          <LessonBody body={section.body} />
-
-          {section.keyword ? (
-            <RobotNote>
-              <Text style={[text.h3, { color: colors.text.primary }]}>
-                {section.keyword}
-              </Text>
-              <Text style={[text.body, { color: colors.text.body }]}>
-                {section.definition}
-              </Text>
-            </RobotNote>
-          ) : null}
-
-          {activity ? (
-            <Button
-              label={`Activity: ${activity.title}`}
-              tone="assess"
-              icon={activityDone ? 'check-circle' : 'water-drop'}
-              onPress={() =>
-                navigation.navigate('Activity', {
-                  organId: organ.id,
-                  activityId: activity.id,
-                })
-              }
-            />
-          ) : null}
-
-          {isLastSection ? (
-            <View style={styles.actions}>
-              {hasQuiz ? (
-                <Button label="Take the quiz" onPress={takeQuiz} />
-              ) : null}
-              <Button
-                label="Back to lessons"
-                tone={hasQuiz ? 'link' : 'primary'}
-                onPress={backToLessons}
-              />
-            </View>
-          ) : (
-            <View style={styles.actions}>
-              {blockedByActivity ? (
-                <Text style={[text.small, styles.hint]}>
-                  {activity.continueHint}
-                </Text>
-              ) : null}
-              <Button
-                label="Next section"
-                onPress={goToNextSection}
-                disabled={blockedByActivity}
-              />
-            </View>
-          )}
-        </Rise>
+        <View style={[styles.side, styles.sideContent]}>{sidePane}</View>
+        {sheet}
       </View>
     </Screen>
   );
@@ -222,11 +257,15 @@ export function LessonScreen({
 const useStyles = themed(({ colors, layout }) =>
   StyleSheet.create({
     panes: {
-      flexDirection: layout.wide ? 'row' : 'column',
-      alignItems: layout.wide ? 'flex-start' : 'stretch',
+      flexDirection: layout.sideBySide ? 'row' : 'column',
+      alignItems: layout.sideBySide ? 'flex-start' : 'stretch',
       gap: spacing[20],
     },
-    side: { width: layout.wide ? '38%' : '100%', gap: spacing[12] },
+    fill: { flex: 1 },
+    stretch: { alignItems: 'stretch' },
+    side: { width: layout.sideBySide ? '38%' : '100%', flexGrow: 0 },
+    sideContent: { gap: spacing[12] },
+    sheetScroll: { paddingBottom: spacing[16] },
     stage: {
       alignItems: 'center',
       justifyContent: 'center',
@@ -238,8 +277,7 @@ const useStyles = themed(({ colors, layout }) =>
       backgroundColor: colors.stage.outer,
     },
     sheet: {
-      flex: layout.wide ? 1 : undefined,
-      maxWidth: layout.wide ? maxWidth.reading : undefined,
+      maxWidth: layout.sideBySide ? maxWidth.reading : undefined,
       gap: spacing[16],
       padding: layout.tablet ? spacing[22] : spacing[16],
       borderWidth: 2,

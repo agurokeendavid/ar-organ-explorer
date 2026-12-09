@@ -527,6 +527,26 @@ arm64 code has not been run on any device.
 - Fixed: status bar clock invisible over the rail, long button labels losing a word, sections and
   questions opening scrolled, dark switch highlight, 3D labels offset by the stage border.
 
+## M10 polish pass — device results (2026-12-10)
+
+Release build (x86_64, no Metro), **airplane mode and 1.3× text** throughout, API 37 emulators.
+Project checks: `tsc` 0 errors · `eslint` 0 problems · **16 suites, 176 tests**. No network calls
+exist in `src/`, so every screen works with the radio off. **Still no physical device or TalkBack
+listen-through.**
+
+| Check | Result |
+| --- | --- |
+| Tablet landscape, from a cleared install: Get started → empty-name error → name → Home, Lessons, every lesson section, activity (wrong stop, both routes), quiz (right and wrong), Results, Progress, Achievements, AI Tutor, AR Scanner fallback, 3D Viewer | ✅ |
+| Tablet dark mode: Achievements, Change your name with remove confirmation, 3D Viewer, Who is learning? | ✅ |
+| Tablet portrait: Home (bottom bar, AI Support card) | ✅ |
+| Second pupil via Skip for now ("Explorer 1"): starts at 0, earns First lesson | ✅ |
+| Phone portrait: Get started, Home, Quiz, Progress, Lesson, 3D Viewer | ✅ |
+| Phone landscape: Home, Lesson | ✅ after fixes (was cramped) |
+
+Fixed in this pass: badge pop-up covered the screen title and had a stray comma in its TalkBack
+label; the lesson picture scrolled away on wide windows, leaving an empty column; phone landscape
+was cramped and had a one-column lesson; "1 lessons finished" and similar labels; one lint warning.
+
 ## Owner test walkthrough (≈ 15 minutes)
 
 1. Copy `dist/ar-organ-explorer-1.1-c1-classroom.apk` to an Android 7+ phone or tablet (64-bit) and

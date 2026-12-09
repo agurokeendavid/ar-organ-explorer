@@ -67,6 +67,16 @@ describe('getLayout', () => {
   it('gives large text more room', () => {
     expect(getLayout(960, 600, 1.3)).toMatchObject({ wide: false });
     expect(getLayout(1280, 800, 1.3)).toMatchObject({ wide: true });
-    expect(getLayout(600, 960, 1.3)).toMatchObject({ tablet: false, twoColumns: false });
+    expect(getLayout(600, 960, 1.3)).toMatchObject({
+      tablet: false,
+      twoColumns: false,
+    });
+  });
+
+  it('marks only short landscape windows as short', () => {
+    expect(getLayout(892, 412)).toMatchObject({ short: true });
+    expect(getLayout(412, 892)).toMatchObject({ short: false });
+    expect(getLayout(1280, 800)).toMatchObject({ short: false });
+    expect(getLayout(960, 600, 1.3)).toMatchObject({ short: false });
   });
 });

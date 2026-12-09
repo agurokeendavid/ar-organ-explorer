@@ -72,7 +72,8 @@ export function Screen({
           styles.header,
           side,
           {
-            paddingTop: insets.top + spacing[12],
+            paddingTop: insets.top + (layout.short ? spacing[6] : spacing[12]),
+            paddingBottom: layout.short ? spacing[6] : spacing[12],
             backgroundColor: band ? band.solid : colors.board.bg,
             borderBottomColor: band ? band.edge : colors.board.wood,
           },

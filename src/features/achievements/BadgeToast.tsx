@@ -19,9 +19,11 @@ const SHOW_MS = 4000;
 /**
  * "New badge" pop-up over the pupil screens, for badges earned outside Results (lesson sections,
  * activities). Tapping it opens Achievements. Only badges shown on Achievements are announced.
+ * It sits at the bottom of the content area (above the bottom bar, beside the rail), so it never
+ * covers the screen title in the header band.
  */
 export function BadgeToast({ onOpen }: { onOpen: () => void }) {
-  const { colors, text } = useUi();
+  const { colors, text, layout } = useUi();
   const insets = useSafeAreaInsets();
   const [names, setNames] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -49,11 +51,16 @@ export function BadgeToast({ onOpen }: { onOpen: () => void }) {
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.layer, { top: insets.top + spacing[12] }]}
+      style={[
+        styles.layer,
+        // The bottom bar already pads for the system navigation; beside the rail nothing does.
+        { bottom: (layout.wide ? insets.bottom : 0) + spacing[16] },
+      ]}
     >
       <Pop key={names.join('|')}>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={`New badge: ${names.join(', ')}`}
           accessibilityHint="Opens Achievements"
           onPress={() => {
             setNames([]);
