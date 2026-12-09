@@ -6,7 +6,7 @@
 | Phase / runtime ID | C1 pilot · `heart` · content version `heart:c1` |
 | Source | `docs/AR CONTENTS/Circulatory System.docx` (local, git-ignored) |
 | Topic brief | [content-topics/01-circulatory.md](../content-topics/01-circulatory.md) |
-| Pilot build | `ar-organ-explorer-1.1-c1-classroom.apk` — versionName `1.1-c1-classroom`, versionCode 3 (see [Build](#build)) |
+| Pilot build | `ar-organ-explorer-1.2-m7-ar.apk` — versionName `1.2-m7-ar`, versionCode 4, arm64 only (see [Installing the AR pilot APK](#installing-the-ar-pilot-apk-on-an-arcore-device)); previous: `1.1-c1-classroom` (versionCode 3) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
 | Owner approval to start C2 | _Pending_ |
 
@@ -565,10 +565,57 @@ mode on, API 37 emulators. Emulators can't scan a printed card, so the AR scene 
 | Phone, x86_64: AR fallback in portrait and landscape, light and dark, 1.3× | ✅ after a fix (smaller robot in short landscape) |
 | Changing the font size with the app open | ✅ after a fix: crashed since M0 (react-native-screens restore); now restarts at "Who is learning?" |
 
+### Installing the AR pilot APK on an ARCore device
+
+**File:** `dist/ar-organ-explorer-1.2-m7-ar.apk` (63 MB, versionName `1.2-m7-ar`, versionCode 4).
+SHA-256 `3a3202b5b13b5931488d431f9a294d8ee5d7eb7cbfc91cacfb99a5dad29d3197`. It is built for
+**64-bit ARM (arm64-v8a)** only and signed with the project's debug key, so it is for a pilot
+sideload, not a store. `dist/` is git-ignored: send the file itself, not a repo link.
+
+**What the device needs**
+- Android 7.0 or newer, 64-bit ARM (almost every phone or tablet since 2017).
+- For AR: a model on Google's ARCore list (https://developers.google.com/ar/devices) and
+  **Google Play Services for AR** installed. Without them the app still works and AR & 3D shows
+  the 3D viewer instead.
+- About 200 MB free. No account, sign-in or internet is needed to use the app.
+
+**Before installing (online, about 2 minutes)**
+1. On the device, open the Play Store and install or update **Google Play Services for AR**.
+   If the Play Store says the device isn't compatible, it can't do AR; the rest of the app can
+   still be tested.
+2. Print `docs/ar-cards/body-explorer-ar-cards.pdf` at **100% / actual size** (not "fit to page"),
+   on matte paper if possible, and cut out the card. Showing the PDF on a laptop screen also works
+   for a quick test, but screens reflect light; paper is more reliable.
+
+**Install**
+1. Copy the APK to the device: USB cable (into *Download*), Google Drive, email to yourself, or
+   Quick Share/Nearby Share.
+2. On the device, open the file (Files app → *Download*) and tap **Install**. If Android asks,
+   allow **Install unknown apps** for that app (Files, Drive, Chrome…), go back and tap
+   **Install** again. If Play Protect warns about an unrecognised app, choose **Install anyway**.
+   (It warns because the build is not from the Play Store.)
+3. If the friend already has an earlier pilot (1.0 or 1.1), it upgrades in place and keeps the
+   pupils' progress. If Android says **App not installed**, uninstall the old one first.
+4. With a computer instead: enable *Developer options → USB debugging*, connect, and run
+   `adb install -r dist/ar-organ-explorer-1.2-m7-ar.apk`.
+
+**First run**
+1. Turn on **airplane mode** (optional, but this is how a classroom would use it).
+2. Open **AR Organ Explorer** → **Get started** → type a name or skip.
+3. Tap **AR & 3D** → **Allow camera** → **While using the app**, then follow the checklist below
+   from step 2. If the app shows "AR isn't ready on this device yet." with "This tablet may need
+   Google Play Services for AR.", go back to *Before installing*, step 1.
+
+**Privacy:** the app sends nothing anywhere. Names and progress stay on the device; the camera is
+used only while AR is open and nothing is recorded or saved. Uninstalling removes everything.
+
+**Report back:** device model and Android version, the checklist step numbers that failed, and
+screenshots (power + volume down). A screen recording of the AR part helps most.
+
 ### Checklist for a real ARCore phone or tablet
 
-Install an **arm64** release APK, print `docs/ar-cards/body-explorer-ar-cards.pdf` at 100% on
-matte paper, turn on airplane mode (after Google Play Services for AR is installed).
+Install `dist/ar-organ-explorer-1.2-m7-ar.apk` as described above, with the card printed and
+airplane mode on.
 
 1. AR & 3D → Camera access → Allow camera. The camera opens full screen, the nav bar hides.
 2. Point at the Circulatory card on a table: the heart appears standing on the card within a few

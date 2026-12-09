@@ -82,8 +82,8 @@ android {
         applicationId "com.arorganexplorer"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.1-c1-classroom"
+        versionCode 4
+        versionName "1.2-m7-ar"
     }
     signingConfigs {
         debug {
