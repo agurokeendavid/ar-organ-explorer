@@ -9,7 +9,7 @@
 | Pilot build | **None built for C3** (the owner asked for no installable APK unless requested). Testing used a temporary x86_64 release build on emulators only. Latest pilot remains `1.3-c2-respiratory` (versionCode 5) |
 | Started | 2026-12-12, on the owner's go-ahead to start C3 (C1 and C2 device and reviewer checks stay open) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
-| Owner approval to start C4 | _Pending_ |
+| Owner approval to start C4 | **Given 2026-12-12** (owner: “I approve starting C4 now. The C1–C3 device and reviewer checks stay open as recorded.”) — see [04-skeletal.md](04-skeletal.md) |
 
 ## Competency and objectives (from the source)
 
@@ -696,5 +696,5 @@ Please send feedback per step number, plus your device model and Android version
 | 7 | Source issues: liver step list gap, "function n well", duplicate figure numbers, no stomach Remember line, items 19–20 without letters | For the content author | Fix in the DOCX |
 | 8 | Optional food-route tap-through activity | Deferred | Consider with the interactive games task |
 | 9 | No pilot APK for C3 | By owner request | Build on request |
-| 10 | Owner approval of C3 before starting C4 (Skeletal) | **Waiting** | Owner |
+| 10 | Owner approval of C3 before starting C4 (Skeletal) | **Done 2026-12-12** (C4 started; items 1–9 and 11 stay open) | Owner |
 | 11 | Phone at 1.3× font: the 3D-viewer label pill truncates "Gullet (esophagus)" (shared one-line pill design; the chip and info card show the full name) | UI, shared | Decide whether pills may wrap or the label should be shorter; affects all topics |

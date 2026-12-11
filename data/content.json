@@ -277,47 +277,73 @@
     },
     {
       "id": "skeleton",
-      "name": "Skeleton",
+      "name": "Skeletal system",
       "system": "Skeletal system",
       "model": "skeleton.glb",
-      "lessonTitle": "Bones and joints",
-      "blurb": "Holds you up and protects your organs.",
-      "totalLessons": 6,
+      "modelCredit": "3D model: BodyParts3D © DBCLS, CC BY-SA 2.1 JP",
+      "lessonTitle": "Skeletal System",
+      "blurb": "The skeletal system is one of the major systems of the human body. It is made up of bones, joints, cartilage, and ligaments that work together to provide support, protection, and movement.",
+      "totalLessons": 4,
       "stats": [
         {
           "value": "206",
-          "label": "bones"
+          "label": "bones in an adult",
+          "source": "Skeletal System.docx › Introduction, paragraph 3: “An adult human body normally has 206 bones, while babies are born with more bones that gradually join together as they grow.”"
         },
         {
-          "value": "~30%",
-          "label": "of body weight"
+          "value": "2",
+          "label": "main divisions",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton: “The human skeleton is divided into two major groups:” 1. Axial Skeleton, 2. Appendicular Skeleton"
         }
       ],
       "parts": [
         {
           "name": "Skull",
-          "description": "A bony helmet around the brain.",
-          "node": "skull"
+          "description": "Skull – protects the brain.",
+          "node": "skull",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 1. Axial Skeleton, list item 1"
         },
         {
-          "name": "Ribs",
-          "description": "A cage protecting the heart and lungs.",
-          "node": "ribs"
+          "name": "Vertebral column",
+          "description": "Vertebral column – supports the body and protects the spinal cord.",
+          "node": "vertebral_column",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 1. Axial Skeleton, list item 2"
         },
         {
-          "name": "Spine",
-          "description": "Stacked bones that let you bend and stand.",
-          "node": "spine"
+          "name": "Rib cage",
+          "description": "Rib cage – protects the heart and lungs.",
+          "node": "rib_cage",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 1. Axial Skeleton, list item 3"
         },
         {
-          "name": "Pelvis",
-          "description": "Joins your legs to your spine.",
-          "node": "pelvis"
+          "name": "Sternum",
+          "description": "Sternum – forms the front part of the rib cage.",
+          "node": "sternum",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 1. Axial Skeleton, list item 4"
         },
         {
-          "name": "Femur",
-          "description": "The thigh bone. The longest bone you have.",
-          "node": "femur"
+          "name": "Shoulder girdle",
+          "description": "Shoulder girdle – connects the arms to the main skeleton.",
+          "node": "shoulder_girdle",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 2. Appendicular Skeleton, list item 1"
+        },
+        {
+          "name": "Arms and hands",
+          "description": "Arms and hands – help in lifting, holding, and grasping objects.",
+          "node": "arms_hands",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 2. Appendicular Skeleton, list item 2"
+        },
+        {
+          "name": "Pelvic girdle",
+          "description": "Pelvic girdle – connects the legs to the main skeleton.",
+          "node": "pelvic_girdle",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 2. Appendicular Skeleton, list item 3"
+        },
+        {
+          "name": "Legs and feet",
+          "description": "Legs and feet – support body weight and help in walking, running, and jumping.",
+          "node": "legs_feet",
+          "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 2. Appendicular Skeleton, list item 4 (Figure 4 caption run into it in Word dropped)"
         }
       ]
     }
@@ -429,6 +455,41 @@
         "definition": "The digestive system makes nutrients available to the body. These nutrients help us grow, repair damaged tissues, and perform daily activities.",
         "figure": "",
         "source": "Digestive System.docx › How Nutrients Help the Body? with Table 2 (Nutrients in the Body) shown as a list and its Remember line (keyword card); How to Keep the Digestive System Healthy? (typo “function\\tn well” fixed); Summary of the Lesson."
+      }
+    ],
+    "skeleton": [
+      {
+        "title": "Introduction",
+        "body": "Have you ever wondered how you are able to stand, walk, run, jump, or bend your body? What keeps your body from becoming soft and shapeless? What protects your brain, heart, and lungs from injury?\n\nThese activities are made possible by the skeletal system.\n\nThe skeletal system is one of the major systems of the human body. It is made up of bones, joints, cartilage, and ligaments that work together to provide support, protection, and movement. An adult human body normally has 206 bones, while babies are born with more bones that gradually join together as they grow.\n\nThe skeleton serves as the framework of the body. It gives the body its shape, supports its weight, and protects important internal organs. It also works with the muscular system to allow the body to perform different movements.\n\n### Functions of Skeletal System\n\nThe skeletal system performs several important functions that help the body work properly.\n• Providing Support and Shape. Bones form the framework of the body. They help us stand upright, maintain our body shape, and support our weight. Without bones, our bodies would not have a firm structure.\n• Protecting Internal Organs. Some bones protect important organs from injury.\n• The skull protects the brain.\n• The rib cage protects the heart and lungs.\n• The vertebral column or backbone protects the spinal cord.\n• Allowing Body Movement. Bones work together with muscles and joints to produce movement. Muscles pull on bones, while joints allow bones to move in different directions. This allows us to walk, run, jump, bend, and perform everyday activities.\n• Producing Blood Cells. Some bones contain a soft tissue called bone marrow. The red bone marrow produces blood cells, including red blood cells, white blood cells, and platelets.\n• Storing Minerals. Bones store important minerals such as calcium and phosphorus. These minerals help keep bones strong and support other body functions.\n\nRemember: Our bones do more than give our body shape and help us stand. They also protect our important organs, help us move, store minerals, and produce blood cells. Let us discover these amazing functions!",
+        "keyword": "Remember",
+        "definition": "The skeletal system provides the body's framework, protects important organs, and works with muscles and joints to make movement possible.",
+        "figure": "",
+        "source": "Skeletal System.docx › Introduction and its Remember line (keyword card); Functions of Skeletal System (items 1–5, with the three protecting bones under item 2) and its Remember line. Figure 1 (Overview of Skeletal System) and the functions pictures not shipped: rights unverified."
+      },
+      {
+        "title": "Major Parts of the Skeletal System",
+        "body": "The skeletal system is made up of bones and other structures that work together to support the body and allow movement.\n\n### Bones\n\nBones are hard and strong structures that form the framework of the body. They support body weight, protect internal organs, and work with muscles to produce movement. The human skeleton contains bones of different shapes and sizes. Each bone has a specific location and function.\n\n### Two Main Divisions of the Human Skeleton\n\nThe human skeleton is divided into two major groups:\n\n### 1. Axial Skeleton\n\nThe axial skeleton forms the central part of the body. It supports the head, neck, and trunk and protects important organs.\n\nIt includes:\n• Skull – protects the brain.\n• Vertebral column – supports the body and protects the spinal cord.\n• Rib cage – protects the heart and lungs.\n• Sternum – forms the front part of the rib cage.\n\n### 2. Appendicular Skeleton\n\nThe appendicular skeleton includes the bones of the arms, legs, shoulders, and hips. These bones help the body perform movements such as walking, running, lifting, and reaching. It includes:\n• Shoulder girdle – connects the arms to the main skeleton.\n• Arms and hands – help in lifting, holding, and grasping objects.\n• Pelvic girdle – connects the legs to the main skeleton.\n• Legs and feet – support body weight and help in walking, running, and jumping.",
+        "keyword": "Remember",
+        "definition": "The axial skeleton protects and supports the central part of the body, while the appendicular skeleton helps us move our arms and legs.",
+        "figure": "",
+        "showModel": true,
+        "source": "Skeletal System.docx › Major Parts of the Skeletal System (intro; A. Bones); Two Main Divisions of the Human Skeleton (1. Axial Skeleton; 2. Appendicular Skeleton) and its Remember line (keyword card). Figures 2–4 (Major Bones of the Human Body, Axial Skeleton, Appendicular Skeleton) not shipped: rights unverified; the 3D model shows the same parts."
+      },
+      {
+        "title": "Joints",
+        "body": "A joint is the place where two or more bones meet. Joints allow the bones to move and help the body perform different activities.\n\nFor example, when you bend your elbow, the bones of your upper arm and forearm move at the elbow joint.\n\n### Types of Joints\n\nThere are different types of joints in the human body. Some allow a wide range of movement, while others allow only limited movement or no movement at all.\n\n### 1. Hinge Joint\n\nA hinge joint allows movement mainly in one direction, similar to the opening and closing of a door. Examples are:\n• Elbow joint\n• Knee joint\n\nFunction: Allows the arms and legs to bend and straighten.\n\n### 2. Ball-and-Socket Joint\n\nA ball-and-socket joint allows movement in many directions. One rounded bone fit into a cup-like opening of another bone. Examples are:\n• Shoulder joint\n• Hip joint\n\nFunction: Allows the arms and legs to move forward, backward, sideways, and rotate.\n\n### 3. Pivot Joint\n\nA pivot joint allows one bone to rotate around another bone. Examples are:\n• Joint between the first and second vertebrae in the neck.\n\nFunction: Allows the head to turn from side to side.\n\n### 4. Gliding Joint\n\nA gliding joint allows bones to slide or glide over one another.\n\nExamples:\n• Some joints in the wrist\n• Some joints in the ankle\n\nFunction: Allows small sliding movements of the hands and feet.\n\n### Comparison of the Different Types of Joints\n\nType of Joint – Example – Movement\n• Hinge – Elbow and knee – Bends and straightens\n• Ball-and-socket – Shoulder and hip – Moves in many directions\n• Pivot – Neck – Rotates or turns\n• Gliding – Wrist and ankle – Slides or glides\n\n### Cartilage and Ligaments\n\nAside from bones and joints, other structures help keep the skeletal system strong and functioning properly.\n\nCartilage is a smooth and flexible tissue found at the ends of many bones. It covers the ends of bones where they meet at joints.\n\nIts main functions are:\n• Reduces friction between bones.\n• Prevents bones from rubbing directly against each other.\n• Helps absorb shock during movement.\n• Supports flexible body parts such as the nose and ears.\n\nLigaments are strong bands of connective tissue that connect one bone to another bone. Their main functions are:\n• Hold bones together at joints.\n• Help keep joints stable.\n• Prevent excessive or unusual movement that may cause injury.\n\nRemember the Difference:\n• Bones provide support and protection.\n• Joints connect bones and allow movement.\n• Cartilage cushions the ends of bones.\n• Ligaments connect bones to other bones",
+        "keyword": "Remember",
+        "definition": "Joints allow bones to move. Different types of joints allow different kinds of movement.",
+        "figure": "",
+        "source": "Skeletal System.docx › B. Joints (intro; Types of Joints 1–4 with examples and functions; Table 1, Comparison of the Different Types of Joints, shown as a list) and its Remember line (keyword card); C. Cartilage and Ligaments with the Remember the Difference box. Figures 5–9 (joint and cartilage diagrams) not shipped: rights unverified; the lesson text and list carry the comparison without the model."
+      },
+      {
+        "title": "How Bones and Joints Work Together to Produce Movement?",
+        "body": "The skeletal system does not work alone. Bones and joints work together with muscles to produce body movements. Bones provide support and act as levers, joints serve as points where bones move, and muscles provide the force needed for movement.\n\nFor example, when you bend your arm, the muscles pull on the bones, causing them to move at the elbow joint.\n\n### Example: Bending and Straightening the Arm\n\n### A. Bending the Arm\n\nWhen you bend your arm to bring your hand closer to your shoulder:\n• The brain sends a message through the nerves to the arm muscles.\n• The biceps muscle contracts or tightens.\n• The triceps muscle relaxes.\n• The contracting biceps pulls on the forearm bones through tendons.\n• The forearm moves at the elbow joint.\n• The arm bends.\n\n### B. Straightening the Arm\n\nWhen you straighten your bent arm:\n• The brain sends another message through the nerves.\n• The triceps muscle contracts.\n• The biceps muscle relaxes.\n• The triceps pulls on the forearm bones through tendons.\n• The forearm moves in the opposite direction at the elbow joint.\n• The arm straightens.\n\n### Process of Body Movement\n\nWhen we perform activities such as walking, running, jumping, or writing, the skeletal and muscular systems work together.\n\nFor example, when you walk, the bones in your legs move at the hip, knee, and ankle joints. The muscles contract and relax to pull the bones, allowing your legs and feet to move forward and backward.\n\nRemember: The brain sends the message, the muscles provide the force, the bones move, and the joints allow movement.\n\n### How to Keep the Skeletal System Healthy?\n\nOur bones and joints need proper care to remain strong and healthy. Developing healthy habits while we are young can help prevent bone problems and injuries as we grow older.\n\nHere are some simple ways to take care of the skeletal system:\n• Eat Calcium-Rich Foods. Eat foods such as milk, cheese, yogurt, small fish with edible bones, and green leafy vegetables. Calcium helps keep bones strong.\n• Get Enough Vitamin D. Vitamin D helps the body absorb calcium. Safe exposure to sunlight and eating foods such as eggs and fish can help provide vitamin D.\n• Exercise Regularly. Walking, running, dancing, jumping, and playing sports help strengthen bones and muscles.\n• Maintain Proper Posture. Sit, stand, and walk properly to help maintain good body alignment and reduce unnecessary strain.\n• Avoid Carrying Heavy Objects Improperly. Use proper body movements when lifting or carrying objects to prevent injuries.\n• Get Enough Sleep and Rest. Adequate sleep supports the body's growth and development.\n• Protect Your Body from Injuries. Wear appropriate protective equipment when participating in sports, cycling, or other physical activities\n\n### Summary of the Lesson\n\nThe skeletal system is one of the major systems of the human body. It is made up of bones, joints, cartilage, and ligaments that work together to provide support, protection, and movement.\n• Bones form the framework of the body, support body weight, protect internal organs, store minerals, and help produce blood cells.\n• Joints are places where two or more bones meet. They allow the body to bend, turn, rotate, and perform different movements.\n• Cartilage is a smooth and flexible tissue that cushions the ends of bones and reduces friction.\n• Ligaments are strong tissues that connect bones to other bones and help stabilize joints.\n\nThe human skeleton is divided into two major groups: the axial skeleton and the appendicular skeleton. The axial skeleton includes the skull, vertebral column, and rib cage, while the appendicular skeleton includes the bones of the arms, legs, shoulders, and hips.\n\nThere are different types of joints, including hinge, ball-and-socket, pivot, and gliding joints. Each type allows specific movements.\n\nThe skeletal system works together with the muscular system to produce body movement. Muscles pull on bones, while joints allow bones to move. Through this cooperation, we can walk, run, jump, bend, and perform everyday activities.\n\nBy eating nutritious foods, exercising regularly, maintaining proper posture, and protecting our bodies from injuries, we can keep our skeletal system strong and healthy.",
+        "keyword": "Remember",
+        "definition": "Bones cannot move by themselves. Muscles pull on bones, while joints allow bones to move. Together, these structures make body movement possible.",
+        "figure": "",
+        "source": "Skeletal System.docx › How Bones and Joints Work Together to Produce Movement? (intro; Example: Bending and Straightening the Arm, A and B) and its Remember line (keyword card); Process of Body Movement (heading “How Does Body Movement Happen?” left out: it only introduces Figure 11) with its Remember line; How to Keep the Skeletal System Healthy?; Summary of the Lesson. Figures 10–11 not shipped: rights unverified."
       }
     ]
   },
@@ -723,6 +784,103 @@
         "section": 3,
         "source": "Digestive System.docx › Assessment item 18"
       }
+    ],
+    "skeleton": [
+      {
+        "q": "A child accidentally falls while playing and hits the back of his head. Which part of the skeletal system provides protection to the brain?",
+        "options": [
+          "Vertebral column",
+          "Rib cage",
+          "Skull",
+          "Pelvis"
+        ],
+        "answer": 2,
+        "why": "The skull surrounds and protects the brain from injury.",
+        "feedback": [
+          "The vertebral column protects the spinal cord.",
+          "The rib cage protects the heart and lungs.",
+          "The skull surrounds and protects the brain from injury.",
+          "The pelvis supports the upper body and protects some internal organs in the pelvic area."
+        ],
+        "section": 0,
+        "source": "Skeletal System.docx › Assessment item 2"
+      },
+      {
+        "q": "During a science experiment, learners observe a model of the human skeleton. The teacher explains that the skeleton has two major divisions. Which statement correctly describes these divisions?",
+        "options": [
+          "The axial skeleton includes the central part of the body, while the appendicular skeleton includes the limbs and their supporting girdles.",
+          "The axial skeleton includes only the legs, while the appendicular skeleton includes the head.",
+          "The axial skeleton is responsible for movement, while the appendicular skeleton produces blood cells.",
+          "Both divisions contain exactly the same bones and perform the same functions."
+        ],
+        "answer": 0,
+        "why": "The axial skeleton includes the skull, vertebral column, and rib cage. The appendicular skeleton includes the arms, legs, shoulder girdle, and pelvic girdle.",
+        "feedback": [
+          "The axial skeleton includes the skull, vertebral column, and rib cage. The appendicular skeleton includes the arms, legs, shoulder girdle, and pelvic girdle.",
+          "The axial skeleton includes the central framework, not only the legs.",
+          "Both divisions contribute to body support and movement. The appendicular skeleton does not produce blood cells as its main function.",
+          "The two divisions have different bones and functions."
+        ],
+        "section": 1,
+        "source": "Skeletal System.docx › Assessment item 3"
+      },
+      {
+        "q": "While playing basketball, Mark bends his elbow to throw the ball. Which type of joint allows his elbow to bend and straighten?",
+        "options": [
+          "Pivot joint",
+          "Gliding joint",
+          "Ball-and-socket joint",
+          "Hinge joint"
+        ],
+        "answer": 3,
+        "why": "The elbow is a hinge joint that allows the arm to bend and straighten.",
+        "feedback": [
+          "A pivot joint allows rotation, such as turning the head.",
+          "A gliding joint allows bones to slide over one another.",
+          "A ball-and-socket joint allows movement in many directions, such as at the shoulder.",
+          "The elbow is a hinge joint that allows the arm to bend and straighten."
+        ],
+        "section": 2,
+        "source": "Skeletal System.docx › Assessment item 4"
+      },
+      {
+        "q": "While running, a learner's knees bend and straighten repeatedly. Which statement BEST explains how this movement happens?",
+        "options": [
+          "The bones move independently without the help of muscles.",
+          "The joints produce all the force needed to move the legs.",
+          "The skin pulls the bones to produce movement.",
+          "Muscles pull on the bones while the knee joints allow them to move."
+        ],
+        "answer": 3,
+        "why": "Muscles contract and pull on bones, while the knee joints allow the legs to bend and straighten.",
+        "feedback": [
+          "Bones cannot move independently. They need muscles to provide the pulling force.",
+          "Joints allow movement but do not produce the force needed to move bones.",
+          "The skin covers and protects the body but does not pull bones to produce movement.",
+          "Muscles contract and pull on bones, while the knee joints allow the legs to bend and straighten."
+        ],
+        "section": 3,
+        "source": "Skeletal System.docx › Assessment item 8"
+      },
+      {
+        "q": "Which of the following activities BEST helps maintain a healthy skeletal system?",
+        "options": [
+          "Avoiding all physical activities and staying seated all day.",
+          "Eating sweets instead of nutritious foods.",
+          "Exercising regularly, eating calcium-rich foods, and getting enough sleep.",
+          "Carrying heavy objects using improper posture."
+        ],
+        "answer": 2,
+        "why": "Regular exercise, calcium-rich foods, and enough sleep support bone strength and healthy development.",
+        "feedback": [
+          "Avoiding physical activity may prevent the body from developing strong bones and muscles.",
+          "Sweets alone do not provide the nutrients needed for healthy bones.",
+          "Regular exercise, calcium-rich foods, and enough sleep support bone strength and healthy development.",
+          "Improper lifting and posture can increase the risk of injury."
+        ],
+        "section": 3,
+        "source": "Skeletal System.docx › Assessment item 18"
+      }
     ]
   },
   "tutor": [
@@ -733,10 +891,6 @@
     {
       "q": "What does our brain do?",
       "a": "It controls your body and stores what you learn. It also runs things you never think about, like breathing."
-    },
-    {
-      "q": "Why do we have bones?",
-      "a": "Bones hold you up, let you move, and shield soft organs. Your ribs are a cage around your heart and lungs."
     },
     {
       "q": "What are the three major parts of the circulatory system?",
@@ -839,6 +993,42 @@
       "a": "The large intestine absorbs remaining water and helps prepare undigested materials for removal from the body.",
       "organId": "digestive",
       "source": "Digestive System.docx › E. Large Intestine, Remember line (lesson section 2). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "Why do we have bones?",
+      "a": "Our bones do more than give our body shape and help us stand. They also protect our important organs, help us move, store minerals, and produce blood cells.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › Functions of Skeletal System, Remember line, first two sentences (lesson section 1). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "How many bones does an adult have?",
+      "a": "An adult human body normally has 206 bones, while babies are born with more bones that gradually join together as they grow.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › Introduction, paragraph 3 (lesson section 1). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are the two main divisions of the skeleton?",
+      "a": "The human skeleton is divided into two major groups: the axial skeleton and the appendicular skeleton. The axial skeleton includes the skull, vertebral column, and rib cage, while the appendicular skeleton includes the bones of the arms, legs, shoulders, and hips.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › Summary of the Lesson (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are the types of joints?",
+      "a": "There are different types of joints, including hinge, ball-and-socket, pivot, and gliding joints. Each type allows specific movements.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › Summary of the Lesson (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "How do bones and muscles make us move?",
+      "a": "Bones cannot move by themselves. Muscles pull on bones, while joints allow bones to move. Together, these structures make body movement possible.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › How Bones and Joints Work Together to Produce Movement?, Remember line (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "How can I keep my bones healthy?",
+      "a": "By eating nutritious foods, exercising regularly, maintaining proper posture, and protecting our bodies from injuries, we can keep our skeletal system strong and healthy.",
+      "organId": "skeleton",
+      "source": "Skeletal System.docx › Summary of the Lesson, last paragraph (lesson section 4). Question wording is app copy pending teacher review."
     }
   ],
   "badges": {
@@ -1027,6 +1217,7 @@
   "contentVersion": {
     "heart": "c1",
     "lungs": "c2",
-    "digestive": "c3"
+    "digestive": "c3",
+    "skeleton": "c4"
   }
 }

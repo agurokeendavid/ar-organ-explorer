@@ -271,3 +271,27 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   left for the games task, as for C2.
 - **Unsourced tutor answer replaced.** The general "What happens to food after we eat?" answer was
   not from any source; the same question now has a sourced Digestive answer.
+
+## C4 Skeletal (2026-12-12)
+
+- **Started on the owner's OK** with the C1–C3 device and reviewer checks still open. No pilot
+  APK for C4 (owner: build one only on request); emulator checks used a temporary x86_64 build.
+- **Skeleton model from BodyParts3D 4.0 only.** Every bone is in 4.0's part_of set, so nothing is
+  mixed with 3.0 (offset 10–25 mm in the trunk). Eight pickable parts follow the source's axial and
+  appendicular lists (skull, vertebral column, rib cage, sternum, shoulder girdle, arms and hands,
+  pelvic girdle, legs and feet). About 580k source triangles are simplified to 39.7k with per-part
+  budgets (skull 9k most); no textures, so the 2048² skeleton texture allowance is unused. 4.0 has
+  no coccyx; the vessels and muscles it files under the arm and the eyes and hyoid it files under
+  the skull are left out. Paired and ring-shaped parts anchor their labels on one side with
+  `anchor: { near }`; the shared builder is unchanged.
+- **Placeholder replaced.** The unsourced skeleton entry (parts skull, ribs, spine, pelvis, femur;
+  stat "~30% of body weight") was replaced like C3's; it had no sections, so no progress keys move.
+- **Part descriptions are the source's list lines** ("Skull – protects the brain."), the only
+  source text written per part; each repeats its label. Pending teacher review.
+- **Word table as a list**, as in C3: Table 1 (joint comparison) becomes a header lead line plus
+  "Type – Example – Movement" bullets.
+- **Unsourced tutor answer replaced.** The general "Why do we have bones?" answer was not from any
+  source; the same question now has a sourced Skeletal answer.
+- **Shared viewer left as is.** On tablets the "Arms and hands" chip draws as "Arms and" (Android
+  text measurement); on phones at 1.3× the Skeletal label pills do not truncate. Both are recorded
+  as open items in the C4 delivery doc rather than changed in a content milestone.

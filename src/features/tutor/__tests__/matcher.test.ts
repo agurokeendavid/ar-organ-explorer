@@ -41,6 +41,14 @@ describe('matchQuestion', () => {
     expect(matched('stomach')).toBe('What does the stomach do?');
     expect(matched('what does the small intestine do')).toBe('What does the small intestine do?');
     expect(matched('large intestine')).toBe('What does the large intestine do?');
+    expect(matched('why do we need bones')).toBe('Why do we have bones?');
+    expect(matched('how many bones do we have')).toBe('How many bones does an adult have?');
+    expect(matched('main divisions of the skeleton')).toBe(
+      'What are the two main divisions of the skeleton?',
+    );
+    expect(matched('types of joints')).toBe('What are the types of joints?');
+    expect(matched('how do muscles move bones')).toBe('How do bones and muscles make us move?');
+    expect(matched('healthy bones')).toBe('How can I keep my bones healthy?');
     expect(matched('Tell me about the brain')).toBe('What does our brain do?');
     expect(matched('why is my heart beating faster when I run?')).toBe(
       'Why does my heart beat faster when I run?',

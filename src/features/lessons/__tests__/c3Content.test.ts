@@ -32,7 +32,7 @@ describe('C3 digestive content', () => {
   ].nodes;
 
   it('publishes Digestive after Circulatory and Respiratory, with its own question set', () => {
-    expect(getPublishedOrgans().map(o => o.id)).toEqual(['heart', 'lungs', 'digestive']);
+    expect(getPublishedOrgans().map(o => o.id).slice(0, 3)).toEqual(['heart', 'lungs', 'digestive']);
     expect(getQuestionSetVersion('digestive')).toBe('digestive:c3');
   });
 
