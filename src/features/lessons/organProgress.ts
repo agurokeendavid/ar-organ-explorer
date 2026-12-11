@@ -41,6 +41,19 @@ export function getOrganProgressList(): OrganProgress[] {
   });
 }
 
+/**
+ * The topic Home's Continue card offers: the active topic while it is unfinished, otherwise the
+ * first published topic that still has sections to read, otherwise the active topic again.
+ */
+export function pickContinueOrgan<T extends { organ: { id: string }; ratio: number }>(
+  list: readonly T[],
+  activeOrganId: string,
+): T | undefined {
+  const active = list.find(entry => entry.organ.id === activeOrganId);
+  if (active && active.ratio < 1) return active;
+  return list.find(entry => entry.ratio < 1) ?? active ?? list[0];
+}
+
 export function getOrganProgress(organId: OrganId): OrganProgress | undefined {
   return getOrganProgressList().find(entry => entry.organ.id === organId);
 }

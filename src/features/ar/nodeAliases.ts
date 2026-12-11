@@ -5,8 +5,8 @@
 // Shape: { [organId]: { [contentNodeName]: glbNodeName } }
 // Example: heart: { left_ventricle: 'LV_mesh' }
 //
-// Empty: the placeholders and the C1 heart.glb (built by scripts/build-heart-model.mjs)
-// both name their part nodes with the content.json names directly.
+// Empty: the placeholders and the BodyParts3D models (scripts/build-heart-model.mjs,
+// scripts/build-bp3d-model.mjs) name their part nodes with the content.json names directly.
 
 export const nodeAliases: Record<string, Record<string, string>> = {};
 

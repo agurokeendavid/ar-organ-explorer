@@ -43,10 +43,11 @@ The arrows on Home return here.
 
 ## 2. Home
 
-"Tuesday" / "Hi, {name}", pencil and switch-pupil buttons. A chalkboard **CONTINUE** card (heart
-picture, lesson title, progress; opens the first unfinished section), then the outline's groups as
+"Tuesday" / "Hi, {name}", pencil and switch-pupil buttons. A chalkboard **CONTINUE** card (organ
+picture, lesson title, progress; opens the first unfinished section). It shows the active topic
+while it is unfinished, otherwise the first published topic with sections left (since C2), then the outline's groups as
 colour cards: Lessons (Organized Lessons, Lesson Discussions and Activities), AR and 3D (AR Scanner,
-3D Viewer), Assessment (Quiz, Follow the blood), Learning Progress (Progress Report). Two columns
+3D Viewer), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory), Learning Progress (Progress Report). Two columns
 where they fit. No camera request here.
 
 ## 3. Lessons (1.1)

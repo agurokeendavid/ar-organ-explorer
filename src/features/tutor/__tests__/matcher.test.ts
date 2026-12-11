@@ -30,7 +30,12 @@ describe('matchQuestion', () => {
   it('matches typed variations', () => {
     expect(matched('what does the heart do')).toBe('What does the heart do?');
     expect(matched('heart')).toBe('What does the heart do?');
-    expect(matched('lungs')).toBe('Why do we need lungs?');
+    expect(matched('lungs')).toBe('What do the lungs do?');
+    expect(matched('what does the diaphragm do')).toBe('What does the diaphragm do?');
+    expect(matched('alveoli')).toBe('What are alveoli?');
+    expect(matched('why do we breathe faster when running')).toBe(
+      'Why do I breathe faster when I run?',
+    );
     expect(matched('Tell me about the brain')).toBe('What does our brain do?');
     expect(matched('why is my heart beating faster when I run?')).toBe(
       'Why does my heart beat faster when I run?',

@@ -232,3 +232,21 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   react-native-screens requires. Before, recreating the activity (e.g. changing the font size with
   the app open) crashed it ("Screen fragments should never be restored"). The app now restarts at
   "Who is learning?" instead.
+
+## C2 Respiratory (2026-12-12)
+
+- **Started before C1 sign-off.** The owner chose to build the remaining systems first (C2 → C6, one
+  at a time, pausing after each for the owner's OK), then videos, then games. C1's device and
+  reviewer checks stay open.
+- **Lung model from two BodyParts3D releases.** Release 4.0 has only the lungs' airway and vessel
+  trees, not the outer lung surface, so the lobes and diaphragm come from release 3.0 (same
+  licence, same coordinate frame) and the nose, windpipe and bronchi from 4.0.
+- **Shared model builder.** `scripts/build-bp3d-model.mjs <organ>` with a part list per organ in
+  `scripts/models/`, for C2–C6. `build-heart-model.mjs` stays as it is, so heart.glb doesn't change.
+- **Home Continue moves on.** The card shows the active topic while it is unfinished, otherwise the
+  first unfinished published topic, and makes that the active topic (so the Quiz tab matches).
+- **Tutor answers follow publishing.** Saved answers tied to an unpublished topic are hidden
+  (`getTutorEntries()`), so a topic can be built and kept hidden (Reproductive) without leaking
+  its answers. The unsourced placeholder "Why do we need lungs?" was replaced by sourced answers.
+- **No C2 lesson activity.** The brief's optional breathing tap-through is left for the interactive
+  games task.

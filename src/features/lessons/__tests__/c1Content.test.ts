@@ -24,8 +24,8 @@ describe('C1 circulatory content', () => {
   const sections = getSections('heart');
   const questions = getQuestions('heart');
 
-  it('publishes only the circulatory pilot topic', () => {
-    expect(getPublishedOrgans().map(o => o.id)).toEqual(['heart']);
+  it('publishes the circulatory pilot topic', () => {
+    expect(getPublishedOrgans().map(o => o.id)).toContain('heart');
     expect(getQuestionSetVersion('heart')).toBe('heart:c1');
   });
 

@@ -8,7 +8,7 @@
 | Topic brief | [content-topics/01-circulatory.md](../content-topics/01-circulatory.md) |
 | Pilot build | `ar-organ-explorer-1.2-m7-ar.apk` — versionName `1.2-m7-ar`, versionCode 4, arm64 only (see [Installing the AR pilot APK](#installing-the-ar-pilot-apk-on-an-arcore-device)); previous: `1.1-c1-classroom` (versionCode 3) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
-| Owner approval to start C2 | _Pending_ |
+| Owner approval to start C2 | **Given 2026-12-12**, before the device and reviewer checks below; those stay open. C2: [02-respiratory.md](02-respiratory.md) |
 
 ## Competency and objectives (from the source)
 
@@ -675,5 +675,5 @@ Please send feedback per step number, plus your device model and Android version
 | 9 | Greeting now uses the pupil's own name; other new app copy is marked † in `docs/02-screens.md` | Pending teacher review | Teacher reviewer |
 | 10 | Placeholder GLBs for the five unpublished topics are still packaged (registry needs static requires), but no pilot path reaches them | Audit note | Removed or replaced as C2–C6 land |
 | 11 | Release is signed with the debug keystore | Blocker for distribution only | Configure local release signing before any store/MDM release |
-| 12 | Owner approval of C1 before starting C2 (Respiratory) | **Waiting** | Owner |
-| 13 | AR cards: only Circulatory has a card; table placement kept as a fallback until the client answers follow-up 1; card tracking quality (ARCore image score) not measured | Pending | Client answer; make the other cards when their models are final (`scripts/build-ar-cards.mjs`) |
+| 12 | Owner approval to start C2 (Respiratory) | **Given 2026-12-12** (C1 device and reviewer checks still open) | Done; C2 delivered in 02-respiratory.md |
+| 13 | AR cards: Circulatory and (since C2) Respiratory have cards; table placement kept as a fallback until the client answers follow-up 1; card tracking quality (ARCore image score) not measured | Pending | Client answer; make the other cards when their models are final (`scripts/build-ar-cards.mjs`) |

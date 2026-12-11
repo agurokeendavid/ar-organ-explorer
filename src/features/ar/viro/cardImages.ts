@@ -4,4 +4,5 @@
 
 export const cardImages: Record<string, number | undefined> = {
   card_heart: require('../../../../assets/ar-cards/card_heart.png'),
+  card_lungs: require('../../../../assets/ar-cards/card_lungs.png'),
 };

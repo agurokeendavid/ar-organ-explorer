@@ -136,6 +136,15 @@ export function getQuestionSetVersion(organId: string): string {
   return `${organId}:${content.contentVersion?.[organId] ?? 'legacy'}`;
 }
 
+/**
+ * Saved tutor answers a pupil can see: the general ones and those of published topics. An
+ * answer tied to a topic that is still hidden (e.g. waiting for teacher approval) stays out.
+ */
+export function getTutorEntries(): TutorEntry[] {
+  const published = content.contentVersion ?? {};
+  return content.tutor.filter(entry => !entry.organId || entry.organId in published);
+}
+
 /** Topics shown to pupils: only those with published (reviewed-source) content. */
 export function getPublishedOrgans(): Organ[] {
   const published = content.contentVersion ?? {};

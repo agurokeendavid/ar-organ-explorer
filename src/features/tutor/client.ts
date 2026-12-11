@@ -1,4 +1,4 @@
-import { content, TutorEntry } from '../../data/content';
+import { getTutorEntries, TutorEntry } from '../../data/content';
 import { matchQuestion, NO_MATCH_REPLY } from './matcher';
 
 // The API boundary from docs/06-ai-tutor.md. The screen only talks to a TutorClient, so an
@@ -14,7 +14,7 @@ export interface TutorClient {
 /** Answers from content.json → tutor, verbatim. Always available. */
 export class OfflineTutorClient implements TutorClient {
   constructor(
-    private readonly entries: readonly TutorEntry[] = content.tutor,
+    private readonly entries: readonly TutorEntry[] = getTutorEntries(),
   ) {}
 
   // Saved answers do not depend on the topic; ctx is there for a future remote client.

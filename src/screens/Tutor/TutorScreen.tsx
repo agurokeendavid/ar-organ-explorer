@@ -17,7 +17,7 @@ import { Pop, Rise } from '../../components/Motion';
 import { Robot } from '../../components/Robot';
 import { Screen } from '../../components/Screen';
 import { useKeyboardOverlap } from '../../components/useKeyboardOverlap';
-import { content } from '../../data/content';
+import { getTutorEntries } from '../../data/content';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { appendMessage, getThread } from '../../data/repositories/tutorThread';
 import { createTutorClient } from '../../features/tutor/client';
@@ -130,7 +130,7 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
     </ScrollView>
   );
 
-  const chips = content.tutor.map(entry => {
+  const chips = getTutorEntries().map(entry => {
     const done = asked.has(entry.q);
     return (
       <Pressable

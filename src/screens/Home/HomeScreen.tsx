@@ -13,7 +13,7 @@ import { Robot } from '../../components/Robot';
 import { Screen } from '../../components/Screen';
 import { getActivityForOrgan } from '../../data/content';
 import {
-  getOrganProgress,
+  pickContinueOrgan,
   getOrganProgressList,
   OrganProgress,
 } from '../../features/lessons/organProgress';
@@ -46,7 +46,7 @@ type Group = {
 };
 
 export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
-  const { activeOrganId } = useActiveOrgan();
+  const { activeOrganId, setActiveOrganId } = useActiveOrgan();
   const { current, leave } = useProfiles();
   const { colors, text, layout } = useUi();
   const styles = useStyles();
@@ -56,10 +56,11 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
 
   useFocusEffect(
     useCallback(() => {
-      setContinueOrgan(
-        getOrganProgress(activeOrganId) ?? getOrganProgressList()[0],
-      );
-    }, [activeOrganId]),
+      const next = pickContinueOrgan(getOrganProgressList(), activeOrganId);
+      setContinueOrgan(next);
+      // A finished topic hands over to the next one, so the Quiz tab follows Home.
+      if (next && next.organ.id !== activeOrganId) setActiveOrganId(next.organ.id);
+    }, [activeOrganId, setActiveOrganId]),
   );
 
   const organId = continueOrgan?.organ.id ?? activeOrganId;
