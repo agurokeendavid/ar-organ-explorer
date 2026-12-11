@@ -9,7 +9,7 @@
 | Pilot build | `ar-organ-explorer-1.3-c2-respiratory.apk` — versionName `1.3-c2-respiratory`, versionCode 5, arm64 only; previous: `1.2-m7-ar` (versionCode 4) |
 | Started | 2026-12-12, on the owner's go-ahead to start C2 before the C1 device and reviewer checks (C1 open items stay open) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
-| Owner approval to start C3 | _Pending_ |
+| Owner approval to start C3 | **Given 2026-12-12** (owner: “I approve starting C3 now. C1/C2 device and reviewer checks stay open as recorded.”) — see [03-digestive.md](03-digestive.md) |
 
 ## Competency and objectives (from the source)
 
@@ -581,4 +581,4 @@ Please send feedback per step number, plus your device model and Android version
 | 6 | Optional breathing tap-through activity (brief, section 3) not built | Deferred | Consider with the interactive games task |
 | 7 | Model: gap between nose and windpipe (no throat in BodyParts3D); jagged diaphragm edge | Cosmetic, model | After reviewer feedback; a team-supplied model may replace it |
 | 8 | Source errors in assessment items 7, 17, 19, 20 (not used) | For the content author | Fix in the DOCX if those items are needed later |
-| 9 | Owner approval of C2 before starting C3 (Digestive) | **Waiting** | Owner |
+| 9 | Owner approval of C2 before starting C3 (Digestive) | **Done 2026-12-12** (C3 started; items 1–8 stay open) | Owner |

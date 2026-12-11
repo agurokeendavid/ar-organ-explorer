@@ -250,3 +250,24 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   its answers. The unsourced placeholder "Why do we need lungs?" was replaced by sourced answers.
 - **No C2 lesson activity.** The brief's optional breathing tap-through is left for the interactive
   games task.
+
+## C3 Digestive (2026-12-12)
+
+- **Started on the owner's OK** with the C1 and C2 device and reviewer checks still open. No pilot
+  APK for C3 (owner: build one only on request); emulator checks used a temporary x86_64 build.
+- **Digestive model: trunk from BodyParts3D 3.0, mouth from 4.0.** 4.0's stomach, gullet and
+  gallbladder sit 10–25 mm lower than 3.0's, and 4.0 splits the liver and intestines into many
+  segment, wall and vessel files, so every trunk organ comes from 3.0 (one frame). The mouth is
+  4.0's gums, tongue and submandibular glands; 3.0's teeth would sit about 10 mm off, so the model
+  has no teeth. The missing throat hides the head/trunk offset.
+- **Label anchor at a chosen surface point.** The shared builder gained `anchor: { near: [x,y,z] }`
+  because the large intestine's box centre lies among the small-intestine coils. heart.glb and
+  lungs.glb are unchanged.
+- **Word tables as lists.** The lesson reader has no table block, so Table 1 and Table 2 are shown
+  as bullet lists ("Organ – Main Function"; "… Food Sources: …"). Formatting only; recorded in the
+  delivery doc.
+- **Ordered food route without a new activity.** Section 3 is the source's Steps 1–6 with the route
+  sentence as its keyword card; the supporting organs follow the steps. A tap-through activity is
+  left for the games task, as for C2.
+- **Unsourced tutor answer replaced.** The general "What happens to food after we eat?" answer was
+  not from any source; the same question now has a sourced Digestive answer.

@@ -26,7 +26,7 @@ describe('C2 respiratory content', () => {
   const questions = getQuestions('lungs');
 
   it('publishes Respiratory after Circulatory, with its own question set', () => {
-    expect(getPublishedOrgans().map(o => o.id)).toEqual(['heart', 'lungs']);
+    expect(getPublishedOrgans().map(o => o.id).slice(0, 2)).toEqual(['heart', 'lungs']);
     expect(getQuestionSetVersion('lungs')).toBe('lungs:c2');
   });
 

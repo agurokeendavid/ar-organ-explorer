@@ -36,6 +36,11 @@ describe('matchQuestion', () => {
     expect(matched('why do we breathe faster when running')).toBe(
       'Why do I breathe faster when I run?',
     );
+    expect(matched('what happens to food')).toBe('What happens to food after we eat?');
+    expect(matched('where does digestion start')).toBe('Where does digestion begin?');
+    expect(matched('stomach')).toBe('What does the stomach do?');
+    expect(matched('what does the small intestine do')).toBe('What does the small intestine do?');
+    expect(matched('large intestine')).toBe('What does the large intestine do?');
     expect(matched('Tell me about the brain')).toBe('What does our brain do?');
     expect(matched('why is my heart beating faster when I run?')).toBe(
       'Why does my heart beat faster when I run?',

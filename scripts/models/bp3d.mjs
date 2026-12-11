@@ -71,12 +71,14 @@ export function bounds(positions) {
 const toGltf = (x, y, z) => [x / 1000, z / 1000, -y / 1000];
 
 /**
- * parts: [{ node, color: [r,g,b], elements: [FJ…|FMA…], targetTris?, clipBelowZ?, anchor?: 'centre' | 'front' }]
+ * parts: [{ node, color: [r,g,b], elements: [FJ…|FMA…], targetTris?, clipBelowZ?, anchor?: 'centre' | 'front' | { near: [x,y,z] } }]
  *   targetTris — simplify the part to about this many triangles (default: keep, light cleanup)
  *   clipBelowZ — drop triangles below this BodyParts3D height (mm), e.g. the diaphragm's crura
  *   anchor     — where the node origin (label anchor) goes: the part's bounding-box centre
  *                (default), or the front-most surface point near its centre, for shell-shaped
- *                parts whose box centre lies outside them (e.g. the diaphragm dome).
+ *                parts whose box centre lies outside them (e.g. the diaphragm dome), or the part's
+ *                vertex nearest a BodyParts3D point (mm), for a frame-shaped part whose centre and
+ *                front lie on another organ (e.g. the large intestine around the small intestine).
  */
 export async function buildModel({ name, parts, objDirs, outPath, generator, inspect = false }) {
   const built = [];
@@ -156,6 +158,16 @@ export async function buildModel({ name, parts, objDirs, outPath, generator, ins
         if (!best || out[i + 2] > best[2]) best = [out[i], out[i + 1], out[i + 2]];
       }
       if (best) pivot = best;
+    } else if (p.anchor?.near) {
+      const [tx, ty, tz] = toGltf(...p.anchor.near.map((v, k) => v - centre[k]));
+      let bestD = Infinity;
+      for (let i = 0; i < out.length; i += 3) {
+        const dist = (out[i] - tx) ** 2 + (out[i + 1] - ty) ** 2 + (out[i + 2] - tz) ** 2;
+        if (dist < bestD) {
+          bestD = dist;
+          pivot = [out[i], out[i + 1], out[i + 2]];
+        }
+      }
     }
     for (let i = 0; i < out.length; i += 3) {
       out[i] -= pivot[0];
