@@ -5,6 +5,11 @@
 // A card exists only for a model that is final (README: "AR cards must be rendered from the
 // final models"). Today that is the C1 heart, the C2 lungs, the C3 digestive system, the C4 skeleton and the C5 muscular system. A card whose topic isn't published yet shows
 // "coming soon" instead of a placeholder model.
+//
+// Reproductive (C6) has no card yet: it is hidden until a teacher approves it, and a printed card
+// would show the topic to pupils. Its render waits in assets/ar-cards/renders/reproductive.png;
+// on approval add { target: 'card_reproductive', organId: 'reproductive' } here and in
+// viro/cardImages.ts, and run scripts/build-ar-cards.mjs (docs/decisions.md).
 
 /** Printed width of every card image, metres. ARCore uses it to size and place the anchor. */
 export const CARD_WIDTH_M = 0.08;

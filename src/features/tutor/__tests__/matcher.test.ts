@@ -71,6 +71,24 @@ describe('matchQuestion', () => {
     );
   });
 
+  // Reproductive (C6) answers are saved but hidden from pupils until a teacher approves the
+  // topic (getTutorEntries leaves them out). These cases use every saved answer, so they show
+  // how the matcher will behave once the topic is published.
+  it('matches typed Reproductive questions once the topic is published', () => {
+    expect(matched('what is the reproductive system')).toBe('What is the reproductive system?');
+    expect(matched('testes')).toBe('What do the testes do?');
+    expect(matched('ovaries')).toBe('What do the ovaries do?');
+    expect(matched('fertilization')).toBe('What is fertilization?');
+    expect(matched('what is puberty')).toBe('What is puberty?');
+    expect(matched('period menstruation')).toBe('What is menstruation?');
+    expect(matched('healthy reproductive system')).toBe(
+      'How can I keep my reproductive system healthy?',
+    );
+    // Earlier topics keep their answers.
+    expect(matched('what does the heart do')).toBe('What does the heart do?');
+    expect(matched('healthy muscles')).toBe('How can I keep my muscles healthy?');
+  });
+
   it('returns null below the threshold', () => {
     expect(matched('What is your favourite colour?')).toBeUndefined();
     expect(matched('kidneys')).toBeUndefined();

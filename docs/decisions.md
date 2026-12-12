@@ -320,3 +320,43 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **No unsourced muscle tutor answer existed**, so none was replaced; six sourced Muscular answers
   were added. The general "What does our brain do?" answer stays (it is not tied to a topic).
 - **Shared viewer left as is**, as in C4 (label pills and chip measurement noted in the delivery doc).
+
+## C6 Reproductive (2026-12-12) — built, hidden until a teacher approves
+
+- **Started on the owner's OK** with the C1–C5 device and reviewer checks still open. No pilot
+  APK (owner: build one only on request); emulator checks used a temporary x86_64 build.
+- **Hidden with a separate `pendingApproval` marker.** A topic is shown to pupils only when it has
+  a `contentVersion` entry (`getPublishedOrgans()`, `getTutorEntries()`, the AR "coming soon"
+  logic, badges, Home, Lessons, Progress, the AR scanner list). Reproductive has **no
+  `contentVersion` entry**; its version waits in `content.json → pendingApproval`
+  (`"reproductive": "c6"`), which nothing reads for visibility. `getQuestionSetVersion()` falls
+  back to it, so the content is versioned (`reproductive:c6`) and an attempt saved while
+  previewing keeps the same version after publishing. Chosen over a code flag or a filter list
+  because every existing visibility path already keys off `contentVersion`: no screen code
+  changed, and forgetting the marker can only hide a topic, never show one. Tests in
+  `c6Content.test.ts` assert it stays hidden everywhere.
+- **To publish after the teacher approves (one line):** in `scripts/content/c6_reproductive.py`
+  set `TEACHER_APPROVED = True` and rerun `python -I scripts/content/c6_reproductive.py
+  data/content.json`. That moves `"reproductive": "c6"` from `pendingApproval` to `contentVersion`
+  (editing `data/content.json` by hand the same way is equivalent). Then update the expectations
+  that pin five visible topics (`c5Content.test.ts`, `c6Content.test.ts` "hidden from pupils"),
+  and, if a printed card is wanted, add `card_reproductive` to `AR_CARDS` and `cardImages.ts` and
+  run `scripts/build-ar-cards.mjs` (the render is ready in `assets/ar-cards/renders/`).
+- **No AR card yet.** A printed card would show the topic to pupils even with a "coming soon"
+  message, so no card is in `AR_CARDS`, `cardImages.ts` or the PDF; the five existing cards are
+  unchanged.
+- **Kidneys' catalog slot, listed after Muscular.** New id `reproductive` (`OrganId`;
+  `reproductive-system.glb` in `modelAssets.ts`; picture in `organImages.ts`), placed after
+  `muscular` in `content.json` (module order). Brain and Kidneys keep their ids, entries, GLBs,
+  `demoProgress` keys and saved rows. `demoProgress` gains `reproductive: 0` (dev seed only; the
+  app never reads it).
+- **Male-only model, isolated organs.** BodyParts3D (one adult male) has no female reproductive
+  organs, sperm duct or scrotum. `reproductive-system.glb` (4.0 is_a files) shows the testes,
+  epididymis, urethra, penis, seminal vesicles and prostate gland, with a pale unlabelled urinary
+  bladder; no body, skin, bones, vessels or hair. Only section 1 (male parts) offers the viewer.
+  The brief's second (female) view is **blocked** on a freely licensed female mesh or a
+  teacher-supplied model, plus a view chooser in the shared viewer (not built in C6).
+- **Teacher judgement needed before publishing** (not guessed): grade fit of the whole topic, the
+  wording of the fertilization steps and puberty/menstruation sections, whether the isolated male
+  model (which includes the penis) and a male-only 3D view are acceptable, and the quiz choice.
+- **Shared viewer left as is**, as in C4–C5.

@@ -400,6 +400,66 @@
           "source": "Muscular System.docx › Function, item 3 (Supporting and Protecting Internal Organs), its sentence"
         }
       ]
+    },
+    {
+      "id": "reproductive",
+      "name": "Reproductive system",
+      "system": "Reproductive system",
+      "model": "reproductive-system.glb",
+      "modelCredit": "3D model: BodyParts3D © DBCLS, CC BY-SA 2.1 JP",
+      "lessonTitle": "Reproductive System",
+      "blurb": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
+      "totalLessons": 4,
+      "stats": [
+        {
+          "value": "5",
+          "label": "functions of the reproductive system",
+          "source": "Reproductive System.docx › Functions of the Reproductive System, items 1–5 (counted: Producing Reproductive Cells; Producing Reproductive Hormones; Supporting Fertilization; Supporting the Development of a Baby; Supporting Body Development During Puberty)"
+        },
+        {
+          "value": "≈9",
+          "label": "months of pregnancy",
+          "source": "Reproductive System.docx › C. Development of a Baby, stage 6: “Birth. After approximately nine months of pregnancy, the baby is usually ready to be born.” (“≈9” is the stat tile's short form of “approximately nine”)"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Testes",
+          "description": "The testes produce sperm cells and the hormone testosterone.",
+          "node": "testes",
+          "source": "Reproductive System.docx › Major Parts of the Male Reproductive System › A. Testes (Testicles), Remember line"
+        },
+        {
+          "name": "Epididymis",
+          "description": "The epididymis is a small, coiled tube attached to each testis where sperm cells mature and are stored.",
+          "node": "epididymis",
+          "source": "Reproductive System.docx › Major Parts of the Male Reproductive System › C. Sperm Duct (Vas Deferens), paragraph 2"
+        },
+        {
+          "name": "Urethra",
+          "description": "The urethra is a tube that carries urine from the urinary bladder out of the body. In males, it also serves as a passageway for semen during ejaculation.",
+          "node": "urethra",
+          "source": "Reproductive System.docx › Major Parts of the Male Reproductive System › D. Urethra, paragraph 1"
+        },
+        {
+          "name": "Penis",
+          "description": "The penis is an external male reproductive organ that contains the urethra.",
+          "node": "penis",
+          "source": "Reproductive System.docx › Major Parts of the Male Reproductive System › E. Penis, Remember line"
+        },
+        {
+          "name": "Seminal vesicles",
+          "description": "These are glands that produce fluid containing nutrients that help provide energy for sperm cells.",
+          "node": "seminal_vesicles",
+          "source": "Reproductive System.docx › Other Important Male Reproductive Glands › 1. Seminal Vesicles, its sentence. Label: the heading's term in lower case"
+        },
+        {
+          "name": "Prostate gland",
+          "description": "This gland produces fluid that becomes part of semen and helps support sperm movement and survival.",
+          "node": "prostate_gland",
+          "source": "Reproductive System.docx › Other Important Male Reproductive Glands › 2. Prostate Gland, its sentence. Label: the heading's term in lower case"
+        }
+      ]
     }
   ],
   "sections": {
@@ -580,6 +640,41 @@
         "definition": "",
         "figure": "",
         "source": "Muscular System.docx › Process of Body Movement (intro; How Body Movement Happens? list; walking example); How to Keep the Muscular System Healthy (intro and items 1–7); Summary of the Lesson (four bullets). The source has no Remember line here, so there is no keyword card."
+      }
+    ],
+    "reproductive": [
+      {
+        "title": "Introduction",
+        "body": "Have you ever wondered how human beings reproduce and how a baby begins to develop inside the mother's body?\n\nThese processes are made possible by the reproductive system.\n\nThe reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.\n\nThe male reproductive system produces and delivers sperm cells, while the female reproductive system produces egg cells and provides a place where a baby can develop during pregnancy.\n\nThe reproductive systems of males and females have different structures, but they work together in human reproduction.\n\nThe reproductive system also undergoes changes as a person grows older. During a stage of development called puberty, the body begins to mature and becomes capable of reproduction.\n\n### Functions of the Reproductive System\n\nThe reproductive system performs several important functions in the human body.\n• Producing Reproductive Cells. The male reproductive system produces sperm cells, while the female reproductive system produces egg cells. These cells are needed for human reproduction.\n• Producing Reproductive Hormones. The reproductive organs produce hormones that help control body development and reproductive functions. Examples include testosterone in males and estrogen and progesterone in females.\n• Supporting Fertilization. During human reproduction, a sperm cell may join with an egg cell. This process is called fertilization.\n• Supporting the Development of a Baby. The female reproductive system provides a suitable place for a developing baby. The uterus is the organ where the baby develops during pregnancy.\n• Supporting Body Development During Puberty. The reproductive system produces hormones that help bring about physical changes during puberty, such as changes in body shape and the development of reproductive organs.\n\n### Major Parts of the Male Reproductive System\n\nThe male reproductive system is made up of organs that produce, store, and transport sperm cells. These organs work together to make reproduction possible.\n\n### A. Testes (Testicles)\n\nThe testes, also called testicles, are two small oval-shaped organs found inside a skin pouch called the scrotum.\n\nTheir main functions are:\n• To produce sperm cells, which are the male reproductive cells.\n• To produce testosterone, a hormone that helps control male body development during puberty.\n\nExample: During puberty, the testes begin producing more testosterone, which contributes to changes such as a deeper voice and the growth of facial hair.\n\nRemember: The testes produce sperm cells and the hormone testosterone.\n\n### 2. Scrotum\n\nThe scrotum is a loose pouch of skin located below the penis. It holds and protects the testes.\n\nIt also helps maintain a temperature slightly cooler than the normal body temperature, which is important for proper sperm production.\n\nMain Functions:\n• Holds and protects the testes.\n• Helps regulate the temperature needed for sperm production.\n\nRemember: The scrotum is the pouch of skin that holds the testes.\n\n### C. Sperm Duct (Vas Deferens)\n\nThe sperm duct, also called the vas deferens, is a tube that carries sperm cells from the epididymis toward the urethra.\n\nThe epididymis is a small, coiled tube attached to each testis where sperm cells mature and are stored.\n\nMain Functions:\n• Transports sperm cells from the epididymis.\n• Carries sperm toward the urethra during ejaculation.\n\nRemember: The sperm duct is the passageway that transports sperm cells.\n\n### D. Urethra\n\nThe urethra is a tube that carries urine from the urinary bladder out of the body. In males, it also serves as a passageway for semen during ejaculation.\n\nSemen is a fluid containing sperm cells and other fluids produced by reproductive glands.\n\nMain Functions:\n• Carries urine out of the body.\n• Serves as a passageway for semen during ejaculation.\n\nRemember: The urethra is the tube through which urine leaves the body and through which semen passes during ejaculation.\n\n### E. Penis\n\nThe penis is an external reproductive organ of the male body. It contains the urethra, which serves as a passageway for urine and semen.\n\nMain Functions:\n• Allows urine to leave the body.\n• Delivers semen into the female reproductive tract during reproduction.\n\nRemember: The penis is an external male reproductive organ that contains the urethra.\n\n### Other Important Male Reproductive Glands\n\nAside from the major parts discussed above, other organs help sperm cells function properly.\n\n### 1. Seminal Vesicles\n\nThese are glands that produce fluid containing nutrients that help provide energy for sperm cells.\n\n### 2. Prostate Gland\n\nThis gland produces fluid that becomes part of semen and helps support sperm movement and survival.\n\nRemember: The seminal vesicles and prostate gland produce fluids that combine with sperm cells to form semen.",
+        "keyword": "Remember",
+        "definition": "The reproductive system produces reproductive cells, supports human reproduction, and helps the body develop during puberty.",
+        "figure": "",
+        "showModel": true,
+        "source": "Reproductive System.docx › Introduction (paragraphs 1–6); Functions of the Reproductive System (intro and items 1–5) and its Remember line (keyword card); Major Parts of the Male Reproductive System (intro; A. Testes (Testicles); 2. Scrotum; C. Sperm Duct (Vas Deferens); D. Urethra; E. Penis, each with its main functions and Remember line); Other Important Male Reproductive Glands (intro; 1. Seminal Vesicles; 2. Prostate Gland; Remember line). Figures 1–4 (overview, functions, male parts, other male parts) not shipped: rights unverified. The Competency, Learning Objectives and “Welcome learners!” are not shown (as in C1–C5)."
+      },
+      {
+        "title": "Major Parts of the Female Reproductive System",
+        "body": "The female reproductive system is made up of organs that produce egg cells, support fertilization, and provide a place for a baby to develop during pregnancy.\n\n### A. Ovaries\n\nThe ovaries are two small, oval-shaped organs located on each side of the uterus.\n\nTheir main functions are:\n• To produce and release egg cells, also called ova.\n• To produce female reproductive hormones, such as estrogen and progesterone.\n\nDuring the reproductive years, an ovary usually releases an egg cell during a process called ovulation.\n\nRemember: The ovaries produce egg cells and female reproductive hormones.\n\n### B. Fallopian Tubes (Oviducts)\n\nThe fallopian tubes, also called oviducts, are two narrow tubes that connect the areas near the ovaries to the uterus.\n\nTheir main functions are:\n• To receive and transport an egg cell from the ovary toward the uterus.\n• To serve as the usual location where fertilization takes place.\n\nWhen an egg cell is released from an ovary, it enters the fallopian tube. If sperm cells are present, one sperm cell may join with the egg cell in the tube.\n\nRemember: The fallopian tubes transport egg cells toward the uterus and are the usual site of fertilization.\n\n### C. Uterus\n\nThe uterus, also called the womb, is a hollow, muscular organ located in the lower part of the abdomen.\n\nIts main functions are:\n• To provide a place for a fertilized egg to attach to its lining.\n• To support the growth and development of a baby during pregnancy.\n• To contract during childbirth to help deliver the baby.\n\nThe inner lining of the uterus becomes thicker during the menstrual cycle to prepare for a possible pregnancy.\n\nRemember: The uterus is where a baby develops during pregnancy.\n\n### D. Cervix\n\nThe cervix is the narrow, lower part of the uterus that connects the uterus to the vagina.\n\nIts main functions are:\n• To connect the uterus and vagina.\n• To allow menstrual blood to pass from the uterus into the vagina.\n• To widen or open during childbirth to allow the baby to pass through.\n\nRemember: The cervix is the lower opening of the uterus that connects it to the vagina.\n\n### E. Vagina\n\nThe vagina is an elastic muscular canal that connects the cervix to the outside of the body.\n\nIts main functions are:\n• To receive sperm during sexual reproduction.\n• To serve as the passageway for menstrual blood to leave the body.\n• To serve as the birth canal during childbirth.\n\nRemember: The vagina connects the cervix to the outside of the body and serves as the birth canal.",
+        "keyword": "",
+        "definition": "",
+        "figure": "",
+        "source": "Reproductive System.docx › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified. No 3D model of the female organs (BodyParts3D has none; open item)."
+      },
+      {
+        "title": "How the Male and Female Reproductive Systems Work Together?",
+        "body": "The male and female reproductive systems have different functions, but they work together in human reproduction.\n\nThe male reproductive system produces sperm cells, while the female reproductive system produces egg cells and provides a place for a baby to develop.\n\nWhen a sperm cell joins with an egg cell, fertilization may occur. This is the beginning of the development of a new human being.\n\n### A. Sperm Cell and Egg Cell\n\n• Sperm Cell – The male reproductive cell produced in the testes. It has a tail that helps it move.\n• Egg Cell (Ovum) – The female reproductive cell produced by the ovaries. It is larger than a sperm cell.\n\nBoth sperm and egg cells contain genetic information. When they join during fertilization, they form the first cell of a new human organism.\n\n### B. Fertilization\n\nFertilization is the process in which a sperm cell joins with an egg cell.\n\nHere is how fertilization happens:\n• The testes produce sperm cells.\n• The ovaries release an egg cell during ovulation.\n• During sexual reproduction, sperm cells enter the female reproductive tract through the vagina.\n• Sperm cells travel through the cervix and uterus toward a fallopian tube.\n• If an egg cell is present, one sperm cell may join with it.\n• This joining is called fertilization.\n• The fertilized egg begins dividing into more cells as it travels toward the uterus.\n• It may attach to the lining of the uterus, where it continues to develop.\n\n### C. Development of a Baby\n\nAfter fertilization, the fertilized egg begins to divide into more cells. It travels toward the uterus and may attach to the uterine lining. This attachment is called implantation.\n\nThe following are the basic stages of development:\n• Fertilization. A sperm cell joins with an egg cell, forming a fertilized egg.\n• Cell Division. The fertilized egg divides into more cells as it travels toward the uterus.\n• Implantation. The developing group of cells attaches to the lining of the uterus.\n• Embryo Development. The developing human is called an embryo during the early stages. Important body structures and organs begin to form.\n• Fetal Development. As development continues, the developing human is called a fetus. The organs and body parts continue to grow and mature.\n• Birth. After approximately nine months of pregnancy, the baby is usually ready to be born.\n\nRemember: The uterus provides a safe and suitable environment for the developing baby during pregnancy.\n\n### Flow of Human Reproduction\n\nThe reproductive systems work together through a series of processes. Each organ performs a specific function that helps make human reproduction possible.\n\n• Sperm Production. The testes produce sperm cells.\n• Egg Release. An ovary releases an egg cell during ovulation.\n• Fertilization. A sperm cell joins with an egg cell, usually in the fallopian tube.\n• Cell Division. The fertilized egg divides into more cells.\n• Implantation. The developing cells attach to the lining of the uterus.\n• Baby Development. The embryo develops into a fetus and continues to grow inside the uterus.\n\nImportant: Fertilization and pregnancy do not happen every time an egg is released. Fertilization must occur, and the developing cells must successfully implant in the uterus.",
+        "keyword": "Remember",
+        "definition": "Fertilization usually takes place in the fallopian tube, while the developing baby grows in the uterus.",
+        "figure": "",
+        "source": "Reproductive System.docx › How the Male and Female Reproductive Systems Work Together? (paragraphs 1–3; A. Sperm Cell and Egg Cell, a Word table shown as a list, and the paragraph after it; B. Fertilization, steps 1–8, and its Remember line (keyword card); C. Development of a Baby, stages 1–6, and its Remember line); Flow of Human Reproduction (intro; Figure 9, a picture in the DOCX, word/media/image20.jpeg, transcribed as a list); the “Important:” box (placed here; in the XML it sits with the puberty heading drawing). Figures 6–9 not shipped: rights unverified."
+      },
+      {
+        "title": "Changes in the Reproductive System During Puberty",
+        "body": "Puberty is the stage when a child's body begins to change and develop into an adult body. These changes happen because of hormones produced by the body.\n\nPuberty does not happen at exactly the same age for everyone. Some children experience changes earlier or later than others.\n\n### A. Changes in Boys\n\nDuring puberty, boys may experience the following changes:\n• The testes and penis grow and mature.\n• The testes begin producing sperm cells.\n• The voice becomes deeper.\n• Hair grows on the face, underarms, and around the reproductive organs.\n• The shoulders may become broader.\n• The body may become taller and develop more muscles.\n\n### B. Changes in Girls\n\nDuring puberty, girls may experience the following changes:\n• The breasts begin to develop.\n• The hips may become wider.\n• Hair grows under the arms and around the reproductive organs.\n• The ovaries begin releasing egg cells.\n• Menstruation begins.\n• The body may become taller and change in shape.\n\n### C. Menstruation\n\nMenstruation, commonly called a period, is a natural process that happens as part of the female reproductive cycle.\n\nDuring the menstrual cycle:\n• The lining of the uterus becomes thicker in preparation for a possible pregnancy.\n• An ovary usually releases an egg cell during ovulation.\n• If fertilization and implantation do not occur, the thickened uterine lining is shed.\n• Blood and tissue leave the body through the vagina. This is called menstruation.\n\nMenstruation is a normal part of growing up. It is not an illness or something to be ashamed of.\n\n### How to Keep the Reproductive System Healthy?\n\nTaking care of the reproductive system is important for maintaining good health and preventing infections. Both boys and girls should practice proper personal hygiene and respect their bodies.\n\nHere are some simple ways to care for the reproductive system:\n• Practice Proper Personal Hygiene. Bathe regularly and keep the external reproductive organs clean.\n• Wear Clean Underwear. Change underwear daily and wear clean, comfortable, and properly fitting clothes.\n• Practice Proper Menstrual Hygiene. Girls who experience menstruation should change sanitary pads regularly and wash their hands before and after changing them.\n• Drink Enough Water. Drinking sufficient water helps maintain the body's normal functions.\n• Eat Nutritious Foods. Eat fruits, vegetables, fish, eggs, and other healthy foods to support growth and development.\n• Exercise Regularly. Walking, running, dancing, and playing sports help maintain overall health.\n• Get Enough Sleep and Rest. Proper sleep supports healthy growth and body development.\n• Avoid Sharing Personal Items. Do not share underwear, towels, or other personal hygiene items.\n• Respect Your Body and Personal Boundaries. Understand that private parts should be respected. No one should touch your private parts in an inappropriate way. If someone makes you uncomfortable, tell a trusted adult.\n• Ask for Help When Needed. Talk to a parent, guardian, teacher, or health professional if you have questions or notice unusual pain, itching, or other health concerns.\n\nRemember: Proper hygiene, healthy eating, exercise, rest, and respect for personal boundaries help support reproductive health.\n\n### Summary of the Lesson\n\n• The reproductive system is a group of organs responsible for human reproduction. The male reproductive system produces sperm cells, while the female reproductive system produces egg cells and provides a place for a baby to develop during pregnancy.\n\nThe major parts of the male reproductive system include:\n• Testes – produce sperm cells and testosterone.\n• Scrotum – holds and protects the testes and helps regulate their temperature.\n• Sperm Duct (Vas Deferens) – transports sperm cells.\n• Urethra – carries urine out of the body and serves as a passageway for semen.\n• Penis – an external reproductive organ that delivers semen during reproduction.\n\nThe major parts of the female reproductive system include:\n• Ovaries – produce egg cells and female reproductive hormones.\n• Fallopian Tubes – transport egg cells and are the usual location of fertilization.\n• Uterus – provides a place for a developing baby during pregnancy.\n• Cervix – connects the uterus to the vagina.\n• Vagina – connects the cervix to the outside of the body and serves as the birth canal.\n\n• The male and female reproductive systems work together in human reproduction. The testes produce sperm cells, while the ovaries release egg cells. When a sperm cell joins with an egg cell, fertilization occurs. The fertilized egg may attach to the lining of the uterus and continue developing into a baby.\n• During puberty, the reproductive system matures and the body experiences physical changes. These changes are natural and happen at different times for different individuals.\n• By practicing proper personal hygiene, eating nutritious foods, exercising regularly, getting enough sleep, and respecting personal boundaries, we can help maintain a healthy reproductive system.",
+        "keyword": "Remember",
+        "definition": "Puberty brings physical and reproductive changes. These changes are natural and happen at different times for different people.",
+        "figure": "",
+        "source": "Reproductive System.docx › Changes in the Reproductive System During Puberty (paragraphs 1–2; A. Changes in Boys; B. Changes in Girls; C. Menstruation, steps 1–4 and the paragraph after them) and its Remember line (keyword card); How to Keep the Reproductive System Healthy? (intro; items 1–10; Remember line); Summary of the Lesson (four bullets, with the two part lists Word nests under the first shown as their own paragraphs). Figures 10–12 (changes in boys and girls, the menstrual cycle) not shipped: rights unverified and teacher review of visuals required."
       }
     ]
   },
@@ -1068,6 +1163,103 @@
         "section": 3,
         "source": "Muscular System.docx › Assessment item 17"
       }
+    ],
+    "reproductive": [
+      {
+        "q": "A learner asks why the testes are important during puberty. Which answer BEST explains their function?",
+        "options": [
+          "They produce sperm cells and testosterone.",
+          "They produce egg cells and estrogen.",
+          "They store urine before it leaves the body.",
+          "They provide a place for a baby to grow."
+        ],
+        "answer": 0,
+        "why": "The testes produce sperm cells and testosterone, which contributes to male development during puberty.",
+        "feedback": [
+          "The testes produce sperm cells and testosterone, which contributes to male development during puberty.",
+          "Egg cells and female reproductive hormones are produced by the ovaries.",
+          "Urine is stored in the urinary bladder.",
+          "The uterus provides a place for a baby to develop."
+        ],
+        "section": 0,
+        "source": "Reproductive System.docx › Assessment item 6"
+      },
+      {
+        "q": "During a lesson, the teacher explains that a developing baby needs a safe place to grow during pregnancy. Which organ provides this place?",
+        "options": [
+          "Ovary",
+          "Fallopian tube",
+          "Uterus",
+          "Cervix"
+        ],
+        "answer": 2,
+        "why": "The uterus provides a place for a developing baby during pregnancy.",
+        "feedback": [
+          "The ovaries produce egg cells and hormones.",
+          "The fallopian tubes transport egg cells and are the usual site of fertilization.",
+          "The uterus provides a place for a developing baby during pregnancy.",
+          "The cervix connects the uterus to the vagina."
+        ],
+        "section": 1,
+        "source": "Reproductive System.docx › Assessment item 10"
+      },
+      {
+        "q": "A sperm cell joins with an egg cell during human reproduction. What is this process called?",
+        "options": [
+          "Menstruation",
+          "Ovulation",
+          "Fertilization",
+          "Digestion"
+        ],
+        "answer": 2,
+        "why": "Fertilization happens when a sperm cell joins with an egg cell.",
+        "feedback": [
+          "Menstruation is the shedding of the uterine lining.",
+          "Ovulation is the release of an egg cell from an ovary.",
+          "Fertilization happens when a sperm cell joins with an egg cell.",
+          "Digestion is the process of breaking down food."
+        ],
+        "section": 2,
+        "source": "Reproductive System.docx › Assessment item 14"
+      },
+      {
+        "q": "After fertilization, the fertilized egg begins to divide into more cells. Where does it usually travel before attaching to the uterine lining?",
+        "options": [
+          "Toward the uterus",
+          "Toward the ovaries",
+          "Toward the urinary bladder",
+          "Toward the testes"
+        ],
+        "answer": 0,
+        "why": "After fertilization, the developing cells travel toward the uterus, where implantation may occur.",
+        "feedback": [
+          "After fertilization, the developing cells travel toward the uterus, where implantation may occur.",
+          "The fertilized egg does not travel back toward the ovaries.",
+          "The urinary bladder stores urine and is not part of the reproductive pathway.",
+          "The testes produce sperm cells and are part of the male reproductive system."
+        ],
+        "section": 2,
+        "source": "Reproductive System.docx › Assessment item 15"
+      },
+      {
+        "q": "Which of the following practices BEST helps maintain reproductive health?",
+        "options": [
+          "Sharing personal underwear with friends.",
+          "Ignoring unusual pain or discomfort.",
+          "Practicing proper hygiene and wearing clean underwear.",
+          "Avoiding nutritious foods and physical activities."
+        ],
+        "answer": 2,
+        "why": "Proper hygiene and clean underwear help maintain reproductive health.",
+        "feedback": [
+          "Sharing personal underwear may spread germs and infections.",
+          "Unusual pain or discomfort should be discussed with a trusted adult or health professional.",
+          "Proper hygiene and clean underwear help maintain reproductive health.",
+          "Nutritious food and physical activity support overall health."
+        ],
+        "section": 3,
+        "source": "Reproductive System.docx › Assessment item 18"
+      }
     ]
   },
   "tutor": [
@@ -1252,6 +1444,48 @@
       "a": "By exercising regularly, eating nutritious foods, drinking enough water, maintaining proper posture, and getting sufficient rest, we can keep our muscles strong and healthy.",
       "organId": "muscular",
       "source": "Muscular System.docx › Summary of the Lesson, bullet 4 (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What is the reproductive system?",
+      "a": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › Introduction, paragraph 3 (lesson section 1). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "What do the testes do?",
+      "a": "The testes produce sperm cells and the hormone testosterone.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › A. Testes (Testicles), Remember line (lesson section 1). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "What do the ovaries do?",
+      "a": "The ovaries produce egg cells and female reproductive hormones.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › A. Ovaries, Remember line (lesson section 2). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "What is fertilization?",
+      "a": "Fertilization is the process in which a sperm cell joins with an egg cell.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › B. Fertilization, paragraph 1 (lesson section 3). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "What is puberty?",
+      "a": "Puberty is the stage when a child's body begins to change and develop into an adult body. These changes happen because of hormones produced by the body.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › Changes in the Reproductive System During Puberty, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "What is menstruation?",
+      "a": "Menstruation, commonly called a period, is a natural process that happens as part of the female reproductive cycle.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › C. Menstruation, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+    },
+    {
+      "q": "How can I keep my reproductive system healthy?",
+      "a": "By practicing proper personal hygiene, eating nutritious foods, exercising regularly, getting enough sleep, and respecting personal boundaries, we can help maintain a healthy reproductive system.",
+      "organId": "reproductive",
+      "source": "Reproductive System.docx › Summary of the Lesson, bullet 4 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
     }
   ],
   "badges": {
@@ -1367,7 +1601,8 @@
     "brain": 0,
     "kidneys": 0,
     "skeleton": 0,
-    "muscular": 0
+    "muscular": 0,
+    "reproductive": 0
   },
   "activities": {
     "heart": {
@@ -1444,5 +1679,9 @@
     "digestive": "c3",
     "skeleton": "c4",
     "muscular": "c5"
+  },
+  "pendingApproval": {
+    "$note": "Topics built but hidden from pupils until a teacher approves them. To publish, move the entry into contentVersion (docs/decisions.md).",
+    "reproductive": "c6"
   }
 }

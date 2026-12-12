@@ -9,7 +9,7 @@
 | Pilot build | **None built for C5** (the owner asked for no installable APK unless requested). Testing used a temporary x86_64 release build on emulators only. Latest pilot remains `1.3-c2-respiratory` (versionCode 5) |
 | Started | 2026-12-12, on the owner's go-ahead to start C5 (C1–C4 device and reviewer checks stay open) |
 | Science / clinical reviewer | _Not yet assigned; approval and date pending_ |
-| Owner approval to start C6 | _Pending_ |
+| Owner approval to start C6 | **Given 2026-12-12** (C1–C5 device and reviewer checks stay open). C6 Reproductive is built but hidden: [06-reproductive.md](06-reproductive.md) |
 
 ## Competency (from the source)
 
@@ -571,4 +571,4 @@ Please send feedback per step number, plus your device model and Android version
 | 9 | No pilot APK for C5 | By owner request | Build on request |
 | 10 | Shared UI, affects Muscular: tablet chip "Abdominal muscles" drawn as "Abdominal" (C4 item 9); phone 1.3× pills "Intercostal mus…" and "Abdominal mus…" truncated, the first covering its anchor (C3 item 11). Not changed in C5 (shared viewer and overlay) | UI, shared | Fix in the shared chip and pill layout, then recheck all topics |
 | 11 | Lesson picture accessibility label uses the organ id ("3D model of the muscular"; Digestive: "the digestive"). Pre-existing in the shared lesson screen; not changed in C5 | UI, shared (TalkBack) | Use the organ name in `LessonScreen.tsx`, then recheck |
-| 12 | Owner approval of C5 before starting C6 (Reproductive, to be built but hidden until a teacher approves it) | **Waiting** | Owner |
+| 12 | Owner approval of C5 before starting C6 (Reproductive, to be built but hidden until a teacher approves it) | **Done 2026-12-12**: the owner approved starting C6 | — |

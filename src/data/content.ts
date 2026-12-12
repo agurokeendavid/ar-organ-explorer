@@ -7,7 +7,8 @@ export type OrganId =
   | 'brain'
   | 'kidneys'
   | 'skeleton'
-  | 'muscular';
+  | 'muscular'
+  | 'reproductive';
 
 export type Organ = {
   id: OrganId;
@@ -112,6 +113,12 @@ export type Content = {
   activities?: Record<string, RouteActivity>;
   /** Organs whose reviewed content is published, keyed by organ id → content version. */
   contentVersion?: Record<string, string>;
+  /**
+   * Organs that are built but hidden from pupils until a teacher approves them, keyed by organ
+   * id → the content version they will publish as. Never read for visibility: to publish, move
+   * the entry into `contentVersion` (docs/decisions.md).
+   */
+  pendingApproval?: Record<string, string>;
   demoProgress?: Record<string, number>;
 };
 
@@ -140,7 +147,11 @@ export function getActivity(organId: string, activityId: string): RouteActivity 
 
 /** Question-set version stored with each quiz attempt, so old positional answers stay interpretable. */
 export function getQuestionSetVersion(organId: string): string {
-  return `${organId}:${content.contentVersion?.[organId] ?? 'legacy'}`;
+  // A topic waiting for approval already has its version, so attempts saved while previewing it
+  // keep the same version after it is published.
+  const version =
+    content.contentVersion?.[organId] ?? content.pendingApproval?.[organId] ?? 'legacy';
+  return `${organId}:${version}`;
 }
 
 /**
@@ -152,7 +163,10 @@ export function getTutorEntries(): TutorEntry[] {
   return content.tutor.filter(entry => !entry.organId || entry.organId in published);
 }
 
-/** Topics shown to pupils: only those with published (reviewed-source) content. */
+/**
+ * Topics shown to pupils: only those with published (reviewed-source) content. A topic in
+ * `pendingApproval` (e.g. Reproductive, waiting for a teacher) is not shown.
+ */
 export function getPublishedOrgans(): Organ[] {
   const published = content.contentVersion ?? {};
   return content.organs.filter(organ => organ.id in published);
