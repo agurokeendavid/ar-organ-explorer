@@ -295,3 +295,28 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Shared viewer left as is.** On tablets the "Arms and hands" chip draws as "Arms and" (Android
   text measurement); on phones at 1.3× the Skeletal label pills do not truncate. Both are recorded
   as open items in the C4 delivery doc rather than changed in a content milestone.
+
+## C5 Muscular (2026-12-12)
+
+- **Started on the owner's OK** with the C1–C4 device and reviewer checks still open. No pilot
+  APK for C5 (owner: build one only on request); emulator checks used a temporary x86_64 build.
+- **New topic id `muscular` in Brain's visible slot.** Muscular is a new organ entry (`OrganId`
+  gains `muscular`; `muscular-system.glb` registered in `modelAssets.ts`). It takes the catalog slot
+  that Brain held in the original six-topic catalog, but is listed after Skeletal so the published
+  order follows the module order C1–C6. Brain and Kidneys keep their ids, organ entries, placeholder
+  GLBs and `demoProgress` keys and stay hidden (no `contentVersion`), so any saved rows stay under
+  `brain` / `kidneys`. Routes, active-system selection, badges (`{topic} Expert`), Home, Lessons
+  and Progress already follow `getPublishedOrgans()`, so no screen code changed.
+- **Muscle model from BodyParts3D 4.0 "is_a" files.** The 4.0 part_of set has no arm muscles, so
+  the muscles come from `isa_BP3D_4.0_obj_99.zip` (same release; the 1,258 files both sets share
+  have identical geometry, so it is one frame and the shared builder is unchanged). Upper-body
+  study: biceps, triceps, diaphragm, intercostal muscles and abdominal muscles (the muscles the
+  lesson names) on a pale, unlabelled `bones` node, 37.5k triangles. 4.0 has intercostals for the
+  left side only and no rectus abdominis, so "Abdominal muscles" is the external obliques and linea
+  alba. No head or legs, to spend the triangle budget on the labelled muscles.
+- **Comparison picture as a list.** The source's muscle comparison is a picture, not a Word table;
+  its cell text is transcribed into a list (as for the C3/C4 tables) and flagged for the reviewer
+  because it cannot be checked against the DOCX text.
+- **No unsourced muscle tutor answer existed**, so none was replaced; six sourced Muscular answers
+  were added. The general "What does our brain do?" answer stays (it is not tied to a topic).
+- **Shared viewer left as is**, as in C4 (label pills and chip measurement noted in the delivery doc).

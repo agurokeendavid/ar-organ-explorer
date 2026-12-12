@@ -50,6 +50,13 @@ describe('matchQuestion', () => {
     expect(matched('how do muscles move bones')).toBe('How do bones and muscles make us move?');
     expect(matched('healthy bones')).toBe('How can I keep my bones healthy?');
     expect(matched('Tell me about the brain')).toBe('What does our brain do?');
+    expect(matched('what do muscles do')).toBe('What do muscles do?');
+    expect(matched('types of muscles')).toBe('What are the three types of muscles?');
+    expect(matched('what is contraction')).toBe('What are contraction and relaxation?');
+    expect(matched('biceps')).toBe('What do the biceps and triceps do?');
+    expect(matched('triceps')).toBe('What do the biceps and triceps do?');
+    expect(matched('what is a tendon')).toBe('What are tendons?');
+    expect(matched('healthy muscles')).toBe('How can I keep my muscles healthy?');
     expect(matched('why is my heart beating faster when I run?')).toBe(
       'Why does my heart beat faster when I run?',
     );

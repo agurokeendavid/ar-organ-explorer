@@ -8,14 +8,14 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 ---
 
-## Current status (C1 Circulatory pilot, C2 Respiratory, C3 Digestive, C4 Skeletal)
+## Current status (C1 Circulatory pilot, C2 Respiratory, C3 Digestive, C4 Skeletal, C5 Muscular)
 
 | Area | State |
 |---|---|
 | Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Videos and games are not built yet |
-| Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. **C2 Respiratory** is published from `Respiratory System.docx`: 4 sections and a 5-question quiz ([delivery doc](docs/content-delivery/02-respiratory.md)). **C3 Digestive** is published from `Digestive System.docx`: 4 sections (with the food's journey as six ordered steps) and a 5-question quiz ([delivery doc](docs/content-delivery/03-digestive.md)). **C4 Skeletal** is published from `Skeletal System.docx`: 4 sections (with the four joint types and their comparison list) and a 5-question quiz ([delivery doc](docs/content-delivery/04-skeletal.md)). The owner let C2–C4 start with earlier device and reviewer checks still open (2026-12-12); C5 Muscular waits for owner approval of C4, then Reproductive |
+| Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. **C2 Respiratory** is published from `Respiratory System.docx`: 4 sections and a 5-question quiz ([delivery doc](docs/content-delivery/02-respiratory.md)). **C3 Digestive** is published from `Digestive System.docx`: 4 sections (with the food's journey as six ordered steps) and a 5-question quiz ([delivery doc](docs/content-delivery/03-digestive.md)). **C4 Skeletal** is published from `Skeletal System.docx`: 4 sections (with the four joint types and their comparison list) and a 5-question quiz ([delivery doc](docs/content-delivery/04-skeletal.md)). **C5 Muscular** is published from `Muscular System.docx`: 4 sections (with the three muscle types and the biceps and triceps steps) and a 5-question quiz ([delivery doc](docs/content-delivery/05-muscular.md)); it takes the visible catalog slot Brain held (Brain and Kidneys stay hidden with their ids and saved records). The owner let C2–C5 start with earlier device and reviewer checks still open (2026-12-12); C6 Reproductive waits for owner approval of C5 and will stay hidden until a teacher approves it |
 | 3D model | `assets/models/heart.glb`, `lungs.glb`, `digestive-system.glb` and `skeleton.glb` are real models from BodyParts3D (CC BY-SA 2.1 JP), with the credit shown in the viewer. The other two GLBs (brain, kidneys) are still placeholders and are hidden from pupils |
-| Pilot build | `1.3-c2-respiratory` (Circulatory and Respiratory; no pilot APK was built for C3 or C4, by owner request). The current code lists Circulatory, Respiratory, Digestive and Skeletal. The AI Tutor answers from saved answers with no internet. AR scans the printed cards (Circulatory and Respiratory in the pilot, plus Digestive and Skeletal in the current code) (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the model on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
+| Pilot build | `1.3-c2-respiratory` (Circulatory and Respiratory; no pilot APK was built for C3–C5, by owner request). The current code lists Circulatory, Respiratory, Digestive, Skeletal and Muscular. The AI Tutor answers from saved answers with no internet. AR scans the printed cards (Circulatory and Respiratory in the pilot, plus Digestive, Skeletal and Muscular in the current code) (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the model on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
 | Verified | Typecheck, lint and 246 tests pass. The pupil flow was run on tablet (landscape and portrait) and phone emulators in airplane mode, including profiles, dark mode, upgrade and 1.3× text |
 | Not yet verified | A physical Android phone, AR on an ARCore device (card scanning, table placement, labels, placement writes; emulators can't), a TalkBack listen-through, a physical tablet, and science/teacher review |
 
@@ -54,8 +54,8 @@ at any time.
 
 | # | Group | Feature | What the pupil does | State in the app |
 |---|---|---|---|---|
-| 1.1 | Lessons | Organized Lessons | Chooses one of the six body systems | Built; Circulatory, Respiratory, Digestive and Skeletal are listed |
-| 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, Respiratory, Digestive and Skeletal, with pictures from the 3D models (the activity is Circulatory's) |
+| 1.1 | Lessons | Organized Lessons | Chooses one of the six body systems | Built; Circulatory, Respiratory, Digestive, Skeletal and Muscular are listed |
+| 1.2 | Lessons | Lesson Discussions and Activities | Reads simple explanations, sees illustrations, does an activity | Built for Circulatory, Respiratory, Digestive, Skeletal and Muscular, with pictures from the 3D models (the activity is Circulatory's) |
 | 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | Built (M7): scans the printed AR card; "Place on a table" as a fallback. Needs an ARCore device |
 | 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Built (M7): labels, info sheet, Rotate / Scale / Move, Reset |
 | 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built, with Organ detail merged in |
@@ -81,7 +81,7 @@ is in the header of every screen.
 | Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic |
 | Games | Planned later and built as the **final task** |
 | AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
-| Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. Built one at a time, each committed and then paused for the owner's OK (owner, 2026-12-12). Respiratory, Digestive and Skeletal are published; Reproductive will be built but stay hidden until a teacher approves it |
+| Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. Built one at a time, each committed and then paused for the owner's OK (owner, 2026-12-12). Respiratory, Digestive, Skeletal and Muscular are published; Reproductive will be built but stay hidden until a teacher approves it |
 | Illustrations | The Word module images are **not used** (some are blurred) |
 | Achievements | Earned for finishing each topic and each game, plus the suggestions below |
 | Name | Pupils enter a name at the start and can change it from Home |
@@ -194,8 +194,8 @@ Follow-up questions for the Body Explorer AR app
     What name should the robot guide have?
 ```
 
-For the developer: only `heart.glb`, `lungs.glb`, `digestive-system.glb` and `skeleton.glb` are real models. The other catalog models are placeholders,
-and Muscular and Reproductive have no file. Development models stay hidden from pupils until their
+For the developer: only `heart.glb`, `lungs.glb`, `digestive-system.glb`, `skeleton.glb` and `muscular-system.glb` are real models. The other catalog models (brain, kidneys) are placeholders for hidden topics,
+and Reproductive has no file yet. Development models stay hidden from pupils until their
 licence is recorded and a reviewer approves them. AR cards must be rendered from the final models,
 so a card is remade if its model changes.
 
@@ -258,7 +258,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 | `docs/06-ai-tutor.md` | Offline tutor behavior and the pluggable API boundary |
 | `docs/07-build-plan.md` | Milestones as agent-sized tasks, in dependency order |
 | `docs/08-content-update.md` | The six-module content update plan (C1–C6) and pilot checklist |
-| `docs/content-delivery/` | One review document per published topic (C1: Circulatory, C2: Respiratory, C3: Digestive, C4: Skeletal) |
+| `docs/content-delivery/` | One review document per published topic (C1: Circulatory, C2: Respiratory, C3: Digestive, C4: Skeletal, C5: Muscular) |
 | `docs/decisions.md` | Recorded choices and deviations (renderer, models, pilot catalog, …) |
 | `data/content.json` | Seed content: organs, parts, lesson sections, quiz, tutor answers, badges |
 
@@ -278,10 +278,10 @@ Camera access replace Onboarding/Permissions, and Organ detail moves into the 3D
 - **Icons:** Material Symbols Rounded. In React Native use
   `react-native-vector-icons/MaterialIcons` or a bundled Material Symbols font. Icon names used
   per screen are listed in `docs/02-screens.md`.
-- **3D models:** `assets/models/{heart,lungs,digestive-system,brain,kidneys,skeleton}.glb`.
+- **3D models:** `assets/models/{heart,lungs,digestive-system,brain,kidneys,skeleton,muscular-system}.glb`.
   `heart.glb` (C1, `scripts/build-heart-model.mjs`), `lungs.glb` (C2,
-  `scripts/build-bp3d-model.mjs lungs`), `digestive-system.glb` (C3, `… digestive`) and `skeleton.glb`
-  (C4, `… skeleton`) are real models from BodyParts3D (CC BY-SA 2.1 JP). The other two are placeholders, still to be supplied. See
+  `scripts/build-bp3d-model.mjs lungs`), `digestive-system.glb` (C3, `… digestive`), `skeleton.glb`
+  (C4, `… skeleton`) and `muscular-system.glb` (C5, `… muscular`) are real models from BodyParts3D (CC BY-SA 2.1 JP). The other two (brain, kidneys) are placeholders for hidden topics. See
   `docs/04-ar-and-3d.md` and `docs/decisions.md`.
 - **Photography/illustration:** none in the prototype; lesson figures are placeholders.
 

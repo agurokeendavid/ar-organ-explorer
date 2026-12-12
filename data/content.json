@@ -346,6 +346,60 @@
           "source": "Skeletal System.docx › Two Main Divisions of the Human Skeleton › 2. Appendicular Skeleton, list item 4 (Figure 4 caption run into it in Word dropped)"
         }
       ]
+    },
+    {
+      "id": "muscular",
+      "name": "Muscular system",
+      "system": "Muscular system",
+      "model": "muscular-system.glb",
+      "modelCredit": "3D model: BodyParts3D © DBCLS, CC BY-SA 2.1 JP",
+      "lessonTitle": "Muscular System",
+      "blurb": "The muscular system is one of the major systems of the human body. It is made up of more than 600 muscles that work together with the skeletal system and other body systems.",
+      "totalLessons": 4,
+      "stats": [
+        {
+          "value": "600+",
+          "label": "muscles",
+          "source": "Muscular System.docx › Introduction, paragraph 1: “It is made up of more than 600 muscles that work together with the skeletal system and other body systems.” (“600+” is the stat tile's short form of “more than 600”)"
+        },
+        {
+          "value": "3",
+          "label": "major types of muscles",
+          "source": "Muscular System.docx › Types of Muscles: “There are three major types of muscles in the human body: skeletal muscles, smooth muscles, and cardiac muscles.”"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Biceps",
+          "description": "The biceps pull the forearm through the elbow joint.",
+          "node": "biceps",
+          "source": "Muscular System.docx › How Muscles Work: Contraction and Relaxation › A. Bending the Arm (Flexion), step 4"
+        },
+        {
+          "name": "Triceps",
+          "description": "When you straighten your arm, the triceps contracts while the biceps relax.",
+          "node": "triceps",
+          "source": "Muscular System.docx › How Muscles Work: Contraction and Relaxation, paragraph after the Figure 5 list (second sentence; the Figure 5 caption Word runs into it dropped)"
+        },
+        {
+          "name": "Diaphragm",
+          "description": "The diaphragm and muscles between the ribs help the lungs expand and contract, allowing air to enter and leave the body.",
+          "node": "diaphragm",
+          "source": "Muscular System.docx › Function, item 5 (Helping in Breathing), its sentence"
+        },
+        {
+          "name": "Intercostal muscles",
+          "description": "The diaphragm and intercostal muscles help the lungs expand and contract so that air can enter and leave the body.",
+          "node": "intercostal_muscles",
+          "source": "Muscular System.docx › Summary of the Lesson, bullet 3 (second sentence). The label is the summary's term; Function item 5 calls them “muscles between the ribs”"
+        },
+        {
+          "name": "Abdominal muscles",
+          "description": "Some muscles, especially the abdominal muscles, help support and protect internal organs such as the stomach and intestines.",
+          "node": "abdominal_muscles",
+          "source": "Muscular System.docx › Function, item 3 (Supporting and Protecting Internal Organs), its sentence"
+        }
+      ]
     }
   ],
   "sections": {
@@ -490,6 +544,42 @@
         "definition": "Bones cannot move by themselves. Muscles pull on bones, while joints allow bones to move. Together, these structures make body movement possible.",
         "figure": "",
         "source": "Skeletal System.docx › How Bones and Joints Work Together to Produce Movement? (intro; Example: Bending and Straightening the Arm, A and B) and its Remember line (keyword card); Process of Body Movement (heading “How Does Body Movement Happen?” left out: it only introduces Figure 11) with its Remember line; How to Keep the Skeletal System Healthy?; Summary of the Lesson. Figures 10–11 not shipped: rights unverified."
+      }
+    ],
+    "muscular": [
+      {
+        "title": "Introduction",
+        "body": "The muscular system is one of the major systems of the human body. It is made up of more than 600 muscles that work together with the skeletal system and other body systems. Muscles allow the body to move, maintain posture, support body parts, and perform important activities such as walking, running, jumping, lifting, and breathing. They also help protect some internal organs and produce heat that keeps the body warm. Without muscles, the body would not be able to perform its daily movements and activities.\n\nMuscles are made up of special tissues that can contract and relax. Contraction happens when a muscle becomes shorter and produces force, while relaxation happens when it returns to a resting state. These actions allow different body parts to move in a controlled manner. Muscles are connected to bones through strong bands of connective tissue called tendons. When muscles contract, they pull on the bones and help produce movement.\n\n### Function\n\nThe muscular system performs several important functions that help the body work properly.\n• Body Movement. Muscles help us perform different movements, such as walking, running, jumping, swimming, writing, and playing. They work with bones and joints to make these movements possible.\n• Maintaining Body Posture. Muscles help keep our bodies upright when standing, sitting, and walking. They also help us maintain balance.\n• Supporting and Protecting Internal Organs. Some muscles, especially the abdominal muscles, help support and protect internal organs such as the stomach and intestines.\n• Producing Body Heat. When muscles contract during movement or exercise, they produce heat. This helps maintain the normal temperature of the body.\n• Helping in Breathing. The diaphragm and muscles between the ribs help the lungs expand and contract, allowing air to enter and leave the body.\n• Helping in Digestion. Smooth muscles in the stomach and intestines contract and relax to move food through the digestive system.\n• Pumping Blood. The cardiac muscle found in the heart contracts and relaxes continuously to pump blood throughout the body.",
+        "keyword": "",
+        "definition": "",
+        "figure": "",
+        "showModel": true,
+        "source": "Muscular System.docx › Introduction (paragraphs 1–2); Function (intro and items 1–7). The source has no Remember line here, so there is no keyword card. The Competency is not shown (as in C1–C4)."
+      },
+      {
+        "title": "Types of Muscles",
+        "body": "There are three major types of muscles in the human body: skeletal muscles, smooth muscles, and cardiac muscles. Each type has a different structure, location, and function.\n\nSkeletal muscles are attached to bones and are mainly responsible for voluntary movements. Voluntary movements are actions that a person can consciously control, such as raising an arm, bending a knee, walking, and writing. Skeletal muscles often work in pairs because they can pull but cannot push bones. For example, the biceps and triceps work together to bend and straighten the elbow.\n\nNote: Voluntary and striated\n\nSmooth muscles are found in the walls of internal organs, such as the stomach, intestines, and blood vessels. These muscles work automatically and involuntarily. They help move food through the digestive tract and regulate the movement of substances within different organs. For example, smooth muscles in the intestines contract and relax to move digested food along the digestive system.\n\nNote: Involuntary and Nonstriated\n\nCardiac muscle is found only in the heart. It contracts and relaxes continuously to pump blood throughout the body. Unlike skeletal muscles, cardiac muscles work involuntarily, meaning they function without conscious control. Their continuous activity helps deliver oxygen and nutrients to different parts of the body.\n\nNote: Involuntary and striated\n\n### Comparison of the Three Types of Muscles\n\nType of Muscle – Location – Main Function – Control\n• Skeletal Muscle – Attached to bones – Helps the body move, walk, run, and jump. – Voluntary\n• Smooth Muscle – Walls of internal organs, such as the stomach and intestines – Moves food and other substances inside the organs. – Involuntary\n• Cardiac Muscle – Heart – Pumps blood throughout the body. – Involuntary",
+        "keyword": "Remember",
+        "definition": "Skeletal muscles help us move, smooth muscles help internal organs work, and cardiac muscles keep the blood flowing.",
+        "figure": "",
+        "source": "Muscular System.docx › Types of Muscles (intro; items 1–3 with their Notes; Figures 1–3, Sample Photos of Skeletal, Smooth and Cardiac Muscle, not shipped: rights unverified); Comparison of the Three Types of Muscles (a picture in the DOCX, word/media/image9.jpeg, transcribed as a list) and its Remember line (keyword card)."
+      },
+      {
+        "title": "How Muscles Work: Contraction and Relaxation",
+        "body": "Muscles work through two important actions: contraction and relaxation.\n• Contraction happens when a muscle tightens and produces force.\n• Relaxation happens when a muscle releases tension and returns toward its resting position.\n\nMuscles work with bones, joints, and tendons to produce movement. Most skeletal muscles work in pairs because muscles can pull bones but cannot push them.\n\n### Example: How the Biceps and Triceps Work\n\nThe biceps and triceps are two muscles found in the upper arm. They work together to bend and straighten the elbow.\n\n### A. Bending the Arm (Flexion)\n\nWhen you bend your arm to bring your hand closer to your shoulder:\n• The brain sends a message through the nerves to the arm muscles.\n• The biceps contracts or tightens.\n• The triceps relaxes.\n• The biceps pull the forearm through the elbow joint.\n• The arm bends.\n\n### B. Straightening the Arm (Extension)\n\nWhen you straighten your bent arm:\n• The brain sends another message through the nerves.\n• The triceps contracts.\n• The biceps relax.\n• The triceps pulls the forearm in the opposite direction.\n• The arm straightens.\n\nEvery time we move our arms, legs, or other body parts, the brain sends messages through the nerves to tell the muscles what to do.\n• The process begins when the brain sends a message to the muscles through the nerves.\n• Once the muscles receive the message, one muscle contracts or tightens while the other relaxes.\n• The contracting muscle pulls the bones through the tendons, allowing the bones to move at the joints. As a result, body movement occurs.\n\nFor example, when you bend your arm, the biceps contracts while the triceps relaxes. When you straighten your arm, the triceps contracts while the biceps relax.",
+        "keyword": "Remember",
+        "definition": "The brain sends the message, the nerves carry it, and the muscles work together to move the bones. This process allows us to perform everyday activities such as walking, running, writing, and lifting objects.",
+        "figure": "",
+        "showModel": true,
+        "source": "Muscular System.docx › How Muscles Work: Contraction and Relaxation (intro and two bullets; Example: How the Biceps and Triceps Work; A. Bending the Arm (Flexion) steps 1–5; B. Straightening the Arm (Extension) steps 1–5; the Figure 5 paragraph without its first sentence, “The figure shows how the brain and muscles work together to produce body movement.”, and its three bullets; the paragraph after them, without the Figure 5 caption Word runs into it) and its Remember line (keyword card). Figures 4–5 (arm movement; flow of muscle movement) not shipped: rights unverified; the 3D model shows the biceps and triceps."
+      },
+      {
+        "title": "Process of Body Movement",
+        "body": "When we perform activities such as walking, running, or jumping, the muscular system works with the skeletal and nervous systems.\n\n### How Body Movement Happens?\n\n• The brain decides what movement to perform.\n• The brain sends messages through the nerves.\n• The muscles receive the messages.\n• Some muscles contract while others relax.\n• Contracting muscles pull on the bones through tendons.\n• The bones move at the joints.\n• The body performs the desired movement.\n\nFor example, when you walk, the muscles in your legs contract and relax in an organized manner. This allows your legs and feet to move forward and backward.\n\n### How to Keep the Muscular System Healthy\n\nOur muscles need proper care to remain strong and healthy. Here are some simple ways to take care of them:\n• Exercise Regularly. Walking, running, cycling, swimming, dancing, and playing sports help strengthen muscles.\n• Eat Healthy Foods. Eat nutritious foods such as fish, eggs, chicken, beans, milk, fruits, and vegetables. Protein-rich foods help build and repair muscles.\n• Drink Enough Water. Water helps muscles function properly and prevents dehydration, especially during physical activities.\n• Get Enough Sleep and Rest. Rest allows the muscles to recover after exercise and other activities.\n• Practice Proper Posture. Sit, stand, and walk properly to avoid unnecessary strain on your muscles.\n• Warm Up and Stretch. Perform simple warm-up activities before exercising to prepare your muscles for movement.\n• Avoid Carrying Heavy Objects Improperly. Use correct body movements when lifting or carrying objects to prevent muscle injuries.\n\n### Summary of the Lesson\n\n• The muscular system is made up of more than 600 muscles that help the body move, maintain posture, protect internal organs, and perform important body processes. The three major types of muscles are skeletal, smooth, and cardiac muscles.\n• Muscles work through contraction and relaxation. Skeletal muscles work with bones, joints, tendons, and the nervous system to produce body movements. Smooth muscles help move food through the digestive system, while cardiac muscles continuously pump blood throughout the body.\n• The muscular system also plays an important role in breathing. The diaphragm and intercostal muscles help the lungs expand and contract so that air can enter and leave the body.\n• By exercising regularly, eating nutritious foods, drinking enough water, maintaining proper posture, and getting sufficient rest, we can keep our muscles strong and healthy.",
+        "keyword": "",
+        "definition": "",
+        "figure": "",
+        "source": "Muscular System.docx › Process of Body Movement (intro; How Body Movement Happens? list; walking example); How to Keep the Muscular System Healthy (intro and items 1–7); Summary of the Lesson (four bullets). The source has no Remember line here, so there is no keyword card."
       }
     ]
   },
@@ -881,6 +971,103 @@
         "section": 3,
         "source": "Skeletal System.docx › Assessment item 18"
       }
+    ],
+    "muscular": [
+      {
+        "q": "Ana is sitting quietly while reading a book. Although she is not moving much, her muscles help keep her body upright. What function of the muscular system is being demonstrated?",
+        "options": [
+          "Producing body heat",
+          "Pumping blood",
+          "Maintaining body posture",
+          "Moving food through the stomach"
+        ],
+        "answer": 2,
+        "why": "Muscles help keep the body upright and balanced when sitting or standing.",
+        "feedback": [
+          "This happens when muscles contract, especially during physical activities.",
+          "This is the function of cardiac muscle.",
+          "Muscles help keep the body upright and balanced when sitting or standing.",
+          "This is performed by smooth muscles."
+        ],
+        "section": 0,
+        "source": "Muscular System.docx › Assessment item 2"
+      },
+      {
+        "q": "Two learners are discussing the three types of muscles. One says that all muscles are controlled consciously. The other disagrees. Which statement correctly explains why the second learner is right?",
+        "options": [
+          "All muscles stop working when a person sleeps.",
+          "Skeletal muscles are voluntary, while smooth and cardiac muscles work involuntarily.",
+          "Smooth muscles are attached to bones, while cardiac muscles are found in the arms.",
+          "Cardiac muscles can be controlled by simply deciding to stop the heartbeat."
+        ],
+        "answer": 1,
+        "why": "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
+        "feedback": [
+          "Muscles do not all stop working during sleep. The heart and smooth muscles continue performing their functions.",
+          "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
+          "Smooth muscles are found in internal organs, and cardiac muscles are found only in the heart.",
+          "Cardiac muscles work involuntarily and cannot be stopped simply by deciding to stop the heartbeat."
+        ],
+        "section": 1,
+        "source": "Muscular System.docx › Assessment item 20"
+      },
+      {
+        "q": "During a classroom demonstration, the teacher explains that a muscle becomes shorter and tighter to produce force. What is this process called?",
+        "options": [
+          "Contraction",
+          "Relaxation",
+          "Digestion",
+          "Circulation"
+        ],
+        "answer": 0,
+        "why": "It occurs when a muscle tightens, becomes shorter, and produces force.",
+        "feedback": [
+          "It occurs when a muscle tightens, becomes shorter, and produces force.",
+          "This happens when a muscle releases tension.",
+          "It is the process of breaking down food.",
+          "It refers to the movement of blood throughout the body."
+        ],
+        "section": 2,
+        "source": "Muscular System.docx › Assessment item 9"
+      },
+      {
+        "q": "During a physical activity, a learner bends his arm to bring his hand closer to his shoulder. What happens to the biceps and triceps?",
+        "options": [
+          "Both muscles relax.",
+          "The biceps contracts while the triceps relaxes.",
+          "The triceps contracts while the biceps relaxes.",
+          "Both muscles contract equally."
+        ],
+        "answer": 1,
+        "why": "The biceps tighten and pull the forearm toward the upper arm.",
+        "feedback": [
+          "The arm would not produce the required bending movement through this action.",
+          "The biceps tighten and pull the forearm toward the upper arm.",
+          "This action helps straighten the arm.",
+          "The two muscles work in opposite ways during this movement."
+        ],
+        "section": 2,
+        "source": "Muscular System.docx › Assessment item 7"
+      },
+      {
+        "q": "A learner wants to develop stronger muscles. Which activity is the BEST choice?",
+        "options": [
+          "Sitting for several hours without moving",
+          "Avoiding all physical activities",
+          "Walking, swimming, and playing sports regularly",
+          "Sleeping throughout the day without exercise"
+        ],
+        "answer": 2,
+        "why": "Regular physical activities help strengthen muscles and improve their ability to work.",
+        "feedback": [
+          "Sitting for long periods without movement does not provide enough physical activity to strengthen muscles.",
+          "Avoiding physical activity does not help develop strong muscles.",
+          "Regular physical activities help strengthen muscles and improve their ability to work.",
+          "Rest is important, but it should be balanced with regular exercise."
+        ],
+        "section": 3,
+        "source": "Muscular System.docx › Assessment item 17"
+      }
     ]
   },
   "tutor": [
@@ -1029,6 +1216,42 @@
       "a": "By eating nutritious foods, exercising regularly, maintaining proper posture, and protecting our bodies from injuries, we can keep our skeletal system strong and healthy.",
       "organId": "skeleton",
       "source": "Skeletal System.docx › Summary of the Lesson, last paragraph (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What do muscles do?",
+      "a": "The muscular system is made up of more than 600 muscles that help the body move, maintain posture, protect internal organs, and perform important body processes. The three major types of muscles are skeletal, smooth, and cardiac muscles.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › Summary of the Lesson, bullet 1 (lesson section 4). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are the three types of muscles?",
+      "a": "There are three major types of muscles in the human body: skeletal muscles, smooth muscles, and cardiac muscles. Each type has a different structure, location, and function.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › Types of Muscles, intro paragraph (lesson section 2). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are contraction and relaxation?",
+      "a": "Muscles are made up of special tissues that can contract and relax. Contraction happens when a muscle becomes shorter and produces force, while relaxation happens when it returns to a resting state.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › Introduction, paragraph 2, first two sentences (lesson section 1). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What do the biceps and triceps do?",
+      "a": "The biceps and triceps are two muscles found in the upper arm. They work together to bend and straighten the elbow.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › How Muscles Work › Example: How the Biceps and Triceps Work (lesson section 3). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "What are tendons?",
+      "a": "Muscles are connected to bones through strong bands of connective tissue called tendons. When muscles contract, they pull on the bones and help produce movement.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › Introduction, paragraph 2, last two sentences (lesson section 1). Question wording is app copy pending teacher review."
+    },
+    {
+      "q": "How can I keep my muscles healthy?",
+      "a": "By exercising regularly, eating nutritious foods, drinking enough water, maintaining proper posture, and getting sufficient rest, we can keep our muscles strong and healthy.",
+      "organId": "muscular",
+      "source": "Muscular System.docx › Summary of the Lesson, bullet 4 (lesson section 4). Question wording is app copy pending teacher review."
     }
   ],
   "badges": {
@@ -1143,7 +1366,8 @@
     "digestive": 0,
     "brain": 0,
     "kidneys": 0,
-    "skeleton": 0
+    "skeleton": 0,
+    "muscular": 0
   },
   "activities": {
     "heart": {
@@ -1218,6 +1442,7 @@
     "heart": "c1",
     "lungs": "c2",
     "digestive": "c3",
-    "skeleton": "c4"
+    "skeleton": "c4",
+    "muscular": "c5"
   }
 }

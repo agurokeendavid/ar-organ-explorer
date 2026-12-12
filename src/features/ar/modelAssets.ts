@@ -1,6 +1,6 @@
 // Bundled organ models, keyed by the `model` filename in data/content.json.
 // Metro needs static requires, so every file is listed here. heart.glb (C1,
-// scripts/build-heart-model.mjs), lungs.glb (C2), digestive-system.glb (C3) and skeleton.glb (C4, all
+// scripts/build-heart-model.mjs), lungs.glb (C2), digestive-system.glb (C3), skeleton.glb (C4) and muscular-system.glb (C5, all
 // scripts/build-bp3d-model.mjs) are real models from BodyParts3D (CC BY-SA 2.1 JP); the others are still generated placeholders (scripts/make-placeholder-models.mjs) for unpublished topics.
 // Replace a file in assets/models with a real GLB of the same name and node names.
 
@@ -11,6 +11,7 @@ const modelSources: Record<string, number> = {
   'brain.glb': require('../../../assets/models/brain.glb'),
   'kidneys.glb': require('../../../assets/models/kidneys.glb'),
   'skeleton.glb': require('../../../assets/models/skeleton.glb'),
+  'muscular-system.glb': require('../../../assets/models/muscular-system.glb'),
 };
 
 export function getModelSource(modelFile: string): number | undefined {

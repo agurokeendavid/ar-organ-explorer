@@ -1,6 +1,13 @@
 import raw from '../../data/content.json';
 
-export type OrganId = 'heart' | 'lungs' | 'digestive' | 'brain' | 'kidneys' | 'skeleton';
+export type OrganId =
+  | 'heart'
+  | 'lungs'
+  | 'digestive'
+  | 'brain'
+  | 'kidneys'
+  | 'skeleton'
+  | 'muscular';
 
 export type Organ = {
   id: OrganId;

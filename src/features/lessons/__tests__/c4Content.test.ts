@@ -31,7 +31,12 @@ describe('C4 skeletal content', () => {
     .nodes;
 
   it('publishes Skeletal after Circulatory, Respiratory and Digestive, with its own question set', () => {
-    expect(getPublishedOrgans().map(o => o.id)).toEqual(['heart', 'lungs', 'digestive', 'skeleton']);
+    expect(getPublishedOrgans().map(o => o.id).slice(0, 4)).toEqual([
+      'heart',
+      'lungs',
+      'digestive',
+      'skeleton',
+    ]);
     expect(getQuestionSetVersion('skeleton')).toBe('skeleton:c4');
   });
 

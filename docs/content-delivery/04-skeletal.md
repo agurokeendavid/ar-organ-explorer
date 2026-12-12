@@ -9,7 +9,7 @@
 | Pilot build | **None built for C4** (the owner asked for no installable APK unless requested). Testing used a temporary x86_64 release build on emulators only. Latest pilot remains `1.3-c2-respiratory` (versionCode 5) |
 | Started | 2026-12-12, on the owner's go-ahead to start C4 (C1–C3 device and reviewer checks stay open) |
 | Science / clinical reviewer | _Not yet assigned; approval and date pending_ |
-| Owner approval to start C5 | _Pending_ |
+| Owner approval to start C5 | Given 2026-12-12 (the owner approved starting C5 with the C1–C4 device and reviewer checks still open) |
 
 ## Competency and objectives (from the source)
 
@@ -613,4 +613,4 @@ Please send feedback per step number, plus your device model and Android version
 | 8 | No pilot APK for C4 | By owner request | Build on request |
 | 9 | Tablet: the 3D-viewer chip "Arms and hands" is drawn as "Arms and" (Android text measurement in the shared chip grid; accessibility text and info card are complete). Not changed in C4 (shared viewer) | UI, shared | Fix in the shared viewer chip (for example, measure the label without wrapping), then recheck all topics |
 | 10 | Phone at 1.3× font: Skeletal label pills are not truncated, but they partly cover the slim model next to their anchors. C3 open item 11 (one-line pills truncating "Gullet (esophagus)") is unchanged | UI, shared | Decide with C3 item 11 |
-| 11 | Owner approval of C4 before starting C5 (Muscular) | **Waiting** | Owner |
+| 11 | Owner approval of C4 before starting C5 (Muscular) | Done: approved 2026-12-12; C5 started (see [05-muscular.md](05-muscular.md)) | Owner |

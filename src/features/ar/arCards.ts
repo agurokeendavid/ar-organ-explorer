@@ -3,7 +3,7 @@
 // organ on it. The card PNGs and the printable PDF come from scripts/build-ar-cards.mjs.
 //
 // A card exists only for a model that is final (README: "AR cards must be rendered from the
-// final models"). Today that is the C1 heart, the C2 lungs, the C3 digestive system and the C4 skeleton. A card whose topic isn't published yet shows
+// final models"). Today that is the C1 heart, the C2 lungs, the C3 digestive system, the C4 skeleton and the C5 muscular system. A card whose topic isn't published yet shows
 // "coming soon" instead of a placeholder model.
 
 /** Printed width of every card image, metres. ARCore uses it to size and place the anchor. */
@@ -20,6 +20,7 @@ export const AR_CARDS: readonly ArCard[] = [
   { target: 'card_lungs', organId: 'lungs' },
   { target: 'card_digestive', organId: 'digestive' },
   { target: 'card_skeleton', organId: 'skeleton' },
+  { target: 'card_muscular', organId: 'muscular' },
 ];
 
 export type CardMatch =
