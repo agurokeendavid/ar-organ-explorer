@@ -64,6 +64,9 @@ organ picture, its credit and **Open 3D viewer**, which stays in place; right pa
 (number, title, body, keyword note with the robot), which scrolls on its own. Otherwise one column. **Activity:
 Follow the blood** opens the activity; **Next section** stays disabled with the content's hint until
 it is done. Last section: **Take the quiz** and **Back to lessons**. Each section opens at its top.
+A topic whose model shows only some of its structures sets `lessonModel: "flagged"` in
+`content.json` (Reproductive): its picture, credit and **Open 3D viewer** appear only on sections
+with `showModel`; its other sections are one centred reading column with the step bars above it.
 
 ## 5. Activity: Follow the blood (1.2, 4.3)
 

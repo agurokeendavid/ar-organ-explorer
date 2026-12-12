@@ -360,3 +360,10 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   wording of the fertilization steps and puberty/menstruation sections, whether the isolated male
   model (which includes the penis) and a male-only 3D view are acceptable, and the quiz choice.
 - **Shared viewer left as is**, as in C4–C5.
+- **Lesson picture per section, opt-in per topic (follow-up, owner request).** The redesign shows
+  the organ picture, credit and Open 3D viewer beside every section (it stopped reading
+  `showModel`). For Reproductive that put the male model beside the female section. New organ field
+  `lessonModel: 'flagged'` (default `'all'`): only sections with `showModel` show the picture pane;
+  the others render as one centred reading column with the step bars on top (no empty side
+  column). Only Reproductive sets it, so C1–C5 look exactly as before (tested). Applies on tablets
+  and phones (the phone stacked the same picture above every section).

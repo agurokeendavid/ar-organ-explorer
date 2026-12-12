@@ -21,6 +21,12 @@ export type Organ = {
   lessonTitle: string;
   totalLessons: number;
   stats: { value: string; label: string; source?: string }[];
+  /**
+   * Where the lesson shows the organ picture, credit and Open 3D viewer: beside every section
+   * ('all', the default) or only beside sections with `showModel` ('flagged'), e.g. when the
+   * model shows only some of the structures the topic teaches.
+   */
+  lessonModel?: 'all' | 'flagged';
   parts: { name: string; description: string; node?: string; source?: string }[];
 };
 
@@ -37,7 +43,10 @@ export type Section = {
   figure: string;
   /** Id of an activity in `content.activities[organId]` shown at the end of the section. */
   activity?: string;
-  /** Offer the organ's 3D viewer from this section. */
+  /**
+   * Offer the organ's 3D viewer from this section. Only read for organs with
+   * `lessonModel: 'flagged'`; otherwise every section offers it.
+   */
   showModel?: boolean;
   /** Source document › heading / figure, for reviewers. Never rendered. */
   source?: string;

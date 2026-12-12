@@ -21,6 +21,7 @@ import { isActivityComplete } from '../../data/repositories/activityProgress';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { markSectionComplete } from '../../data/repositories/lessonProgress';
 import { LessonBody } from '../../features/lessons/LessonBody';
+import { sectionShowsModel } from '../../features/lessons/lessonModel';
 import { getOrganImage } from '../../features/organs/organImages';
 import { edge, maxWidth, radius, spacing, raised } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
@@ -106,14 +107,19 @@ export function LessonScreen({
   };
 
   const position = `Section ${sectionIndex + 1} of ${sections.length}`;
+  const showModelPane = sectionShowsModel(organ, section);
+
+  const stepBars = (
+    <StepBars
+      count={sections.length}
+      filled={sectionIndex + 1}
+      label={position}
+    />
+  );
 
   const sidePane = (
     <>
-      <StepBars
-        count={sections.length}
-        filled={sectionIndex + 1}
-        label={position}
-      />
+      {stepBars}
       {getOrganImage(organ.id) ? (
         <View style={styles.stage}>
           <OrganImage
@@ -208,6 +214,25 @@ export function LessonScreen({
     </Rise>
   );
 
+  // A section without the model (organ with `lessonModel: 'flagged'`) gets one reading column with
+  // the step bars above it, so no picture of other structures sits beside the text.
+  if (!showModelPane) {
+    return (
+      <Screen
+        title={organ.lessonTitle}
+        subtitle={position}
+        group="lessons"
+        onBack={navigation.goBack}
+        scrollRef={scrollRef}
+      >
+        <View style={styles.single}>
+          {stepBars}
+          {sheet}
+        </View>
+      </Screen>
+    );
+  }
+
   // Landscape windows: the picture column stays in place and only the reading sheet scrolls, so a
   // long section never leaves an empty column beside the text.
   if (layout.sideBySide) {
@@ -265,6 +290,12 @@ const useStyles = themed(({ colors, layout }) =>
     stretch: { alignItems: 'stretch' },
     side: { width: layout.sideBySide ? '38%' : '100%', flexGrow: 0 },
     sideContent: { gap: spacing[12] },
+    single: {
+      width: '100%',
+      maxWidth: layout.sideBySide ? maxWidth.reading : undefined,
+      alignSelf: 'center',
+      gap: spacing[20],
+    },
     sheetScroll: { paddingBottom: spacing[16] },
     stage: {
       alignItems: 'center',

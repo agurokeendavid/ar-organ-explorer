@@ -45,8 +45,8 @@ The decision is recorded in [decisions.md](../decisions.md).
 `TEACHER_APPROVED = True` and run `python -I scripts/content/c6_reproductive.py data/content.json`.
 That moves `"reproductive": "c6"` from `pendingApproval` to `contentVersion` (moving that line in
 `data/content.json` by hand does the same). Then update the tests that pin five visible topics
-(`c5Content.test.ts`; the "hidden from pupils" block of `c6Content.test.ts`), fix open items 6
-and 7 first, and if a printed card is wanted, add `card_reproductive` to `AR_CARDS` and
+(`c5Content.test.ts`; the "hidden from pupils" block of `c6Content.test.ts`), settle open items
+5 and 7 first, and if a printed card is wanted, add `card_reproductive` to `AR_CARDS` and
 `viro/cardImages.ts` and run `node scripts/build-ar-cards.mjs` (the render is ready).
 
 **Checked that nothing leaks** (unit tests in `c6Content.test.ts`, and on emulators, below):
@@ -79,6 +79,7 @@ Reproductive is a **new** topic: there was no `reproductive` organ, sections, qu
 | `organImages.ts` | 5 topics | + reproductive |
 | `AR_CARDS`, `cardImages.ts`, card PDF | 5 cards | **unchanged** (no Reproductive card while hidden) |
 | `getQuestionSetVersion()` | `contentVersion` or `legacy` | `contentVersion`, else `pendingApproval`, else `legacy` |
+| `Organ.lessonModel` (follow-up) | — | new, default `'all'`; Reproductive `'flagged'`: picture pane only beside `showModel` sections (`LessonScreen.tsx`, `features/lessons/lessonModel.ts`) |
 
 Reproductive takes the visible slot Kidneys held in the original six-topic catalog
 (docs/08-content-update.md), listed sixth after Muscular once published.
@@ -93,9 +94,10 @@ Reproductive uses the same screens as the earlier topics. Once published:
 
 1. **Lessons** lists Reproductive system sixth, with its picture (side view of the model), blurb
    and learning path (4 sections, then Quiz).
-2. **Lesson (4 sections).** Section 1 sets **Open 3D viewer** (`showModel`); the model shows the
-   male structures only. **On tablets the shared lesson screen shows the picture and the viewer
-   button beside every section**, including the female section (open item 6).
+2. **Lesson (4 sections).** Only section 1 shows the picture, credit and **Open 3D viewer**: the
+   topic sets `lessonModel: "flagged"` and only section 1 has `showModel`, because the model shows
+   the male structures only. Sections 2–4 are one centred reading column with the step bars above
+   it (tablet landscape and portrait, phone).
 3. **Female parts without a model.** Section 2 describes the ovaries, fallopian tubes, uterus,
    cervix and vagina in text only.
 4. **Fertilization and development.** Section 3 has the sperm and egg cell list (a Word table),
@@ -735,7 +737,7 @@ Run on 2026-12-12 from the working tree that becomes the C6 commit.
 | --- | --- |
 | `npx tsc --noEmit` | ✅ 0 errors |
 | `npm run lint` | ✅ 0 problems |
-| `npm test -- --runInBand` | ✅ 23 suites, 281 tests. New: C6 content integrity (hidden from Lessons, Continue, Progress, AR cards, badges and the tutor; Kidneys slot and saved records; version; sections, table and flow lists; isolated-organ GLB nodes, metadata, budget, orientation; picture; quiz answer mapping and lesson coverage); tutor matcher cases for Reproductive. Existing "five published topics" expectations unchanged |
+| `npm test -- --runInBand` | ✅ 23 suites, 283 tests (281 at the C6 commit; +2 in the lesson-pane follow-up). New: C6 content integrity (hidden from Lessons, Continue, Progress, AR cards, badges and the tutor; Kidneys slot and saved records; version; sections, table and flow lists; isolated-organ GLB nodes, metadata, budget, orientation; picture; quiz answer mapping and lesson coverage); tutor matcher cases for Reproductive. Existing "five published topics" expectations unchanged |
 | Verbatim check vs DOCX | ✅ 245/253 exact; 2 table rows verbatim per cell; 6 flow lines transcribed from a picture (reviewer to check) |
 
 ### Device: Android emulators (not a physical device)
@@ -761,7 +763,7 @@ its pupils.
 | --- | --- | --- |
 | 10 | Tablet: Lessons lists Reproductive system sixth with its picture, blurb, 0/4 sections and the four section titles | ✅ |
 | 11 | Sections 1 → 4 readable via **Next section**; section 4 ends with the Remember keyword box, **Take the quiz** and **Back to lessons**; Lessons showed 3/4 before section 4 | ✅ |
-| 12 | **Tablet: the side pane shows the (male) model picture and Open 3D viewer beside every section, including section 2 (female parts)**. Shared lesson screen behaviour; not changed in C6 | ⚠️ open item 6 |
+| 12 | First run: the tablet side pane showed the (male) model picture and Open 3D viewer beside every section, including section 2 (female parts). **Fixed in the follow-up** (`lessonModel: "flagged"`); rechecked in a new preview build: tablet landscape section 1 keeps the picture pane, sections 2 and 3 are one centred column with the step bars and no picture, **Next section** works from it; tablet portrait section 3 the same; phone section 1 keeps the picture, section 2 has none; Muscular section 2 (no `showModel`) still shows its picture, credit and viewer button | ✅ |
 | 13 | 3D viewer: model loads; six chips (Testes, Epididymis, Urethra, Penis, Seminal vesicles, Prostate gland), all complete on the tablet; info card; three label pills; both stats (5 functions of the reproductive system; ≈9 months of pregnancy); credit | ✅ |
 | 14 | Quiz: "Reproductive system quiz", 5 items; Q1 wrong on purpose → NOT QUITE; Q2–Q5 CORRECT with their feedback; Results 4/5, "Strong work on the reproductive system." | ✅ |
 | 15 | Phone at 1.3×: viewer chips all complete (two per row); the "Prostate gland" label pill fits on one line (no truncation, unlike C5's "Intercostal mus…"); stats reflow | ✅ |
@@ -786,7 +788,7 @@ the teacher's decision on open items 3, 5 and 6, and their approval or changes.
 | 3 | **Flow of Human Reproduction transcribed from a picture**: check the 6 lines against `word/media/image20.jpeg`; confirm the "Important:" box placement | Pending | Reviewer / content author |
 | 4 | **Female 3D view missing.** BodyParts3D has no female reproductive organs (and no sperm duct or scrotum). The brief asks for two clinical views. Needs a freely licensed isolated female mesh (ovaries, fallopian tubes, uterus, cervix, vagina) or a teacher-supplied model, plus a view chooser in the shared viewer. A lead to check: a CC BY "Female reproductive organs" model on AnatomyTOOL.org (its page returned 404 on 2026-12-12); also check Z-Anatomy (CC BY-SA 4.0) | **Blocked: asset** | Owner / teacher to supply or approve a source |
 | 5 | **Model suitability (teacher judgement):** isolated male organs including the penis; a male-only model for a topic about both sexes; skin-like colours; default front view puts the penis in front (a side default view would read more like a clinical diagram, but needs a shared viewer option) | Teacher decision | Teacher; then adjust colours, pose or scope |
-| 6 | **Tablet lesson side pane** shows the male model picture and viewer button beside every section, including the female section. Fix in the shared lesson screen (e.g. only beside `showModel` sections for this topic) before publishing | UI, shared | Fix before approval, then recheck all topics |
+| 6 | ~~Tablet lesson side pane showed the male model beside every section~~ **Done** (follow-up): Reproductive shows the picture pane only beside section 1; other topics unchanged | Done | — |
 | 7 | DOCX figures not shipped: rights unknown, and several show cartoon children; the brief asks for teacher-reviewed clinical diagrams for both sets of structures | Pending rights / teacher decision | Client to supply cleared clinical diagrams |
 | 8 | Source issues: "2. Scrotum" lettering; "glands" vs "organs"; items 2, 8, 19, 20 feedback problems (see above) | For the content author | Fix in the DOCX |
 | 9 | Shared UI (C5 items 10–11): lesson picture accessibility label uses the organ id ("3D model of the reproductive"); chip and pill measurement items. The new labels fit in the checks above | UI, shared | As in C5 |

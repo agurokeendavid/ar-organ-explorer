@@ -410,6 +410,7 @@
       "lessonTitle": "Reproductive System",
       "blurb": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
       "totalLessons": 4,
+      "lessonModel": "flagged",
       "stats": [
         {
           "value": "5",

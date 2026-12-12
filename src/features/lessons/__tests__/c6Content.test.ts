@@ -22,6 +22,7 @@ import { matchQuestion } from '../../tutor/matcher';
 import { getOrganImage } from '../../organs/organImages';
 import { getOrganProgressList, pickContinueOrgan } from '../organProgress';
 import { parseLessonBody } from '../parseLessonBody';
+import { sectionShowsModel } from '../lessonModel';
 
 jest.mock('../../../data/repositories/lessonProgress', () => ({
   getAllProgress: () => [
@@ -216,6 +217,20 @@ describe('C6 reproductive content (built, hidden until a teacher approves)', () 
       });
       // Only the male section offers the model (it shows male structures only).
       expect(sections.map(s => !!s.showModel)).toEqual([true, false, false, false]);
+    });
+
+    it('shows the (male) model picture and viewer button beside section 1 only', () => {
+      expect(organ.lessonModel).toBe('flagged');
+      expect(sections.map(s => sectionShowsModel(organ, s))).toEqual([true, false, false, false]);
+    });
+
+    it('leaves every other topic showing the model beside every section', () => {
+      content.organs
+        .filter(o => o.id !== 'reproductive')
+        .forEach(o => {
+          expect(o.lessonModel).toBeUndefined();
+          getSections(o.id).forEach(s => expect(sectionShowsModel(o, s)).toBe(true));
+        });
     });
   });
 

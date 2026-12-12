@@ -58,6 +58,9 @@ reproductive = {
     "lessonTitle": "Reproductive System",
     "blurb": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
     "totalLessons": 4,
+    # The model shows the male structures only, so the lesson shows its picture and viewer button
+    # only beside sections with showModel (section 1), not beside the female section.
+    "lessonModel": "flagged",
     "stats": [
         {"value": "5", "label": "functions of the reproductive system",
          "source": SRC + " › Functions of the Reproductive System, items 1–5 (counted: Producing Reproductive Cells; Producing Reproductive Hormones; Supporting Fertilization; Supporting the Development of a Baby; Supporting Body Development During Puberty)"},
