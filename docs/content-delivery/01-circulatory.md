@@ -615,7 +615,7 @@ screenshots (power + volume down). A screen recording of the AR part helps most.
 
 ### Checklist for a real ARCore phone or tablet
 
-Install `dist/ar-organ-explorer-1.2-m7-ar.apk` as described above, with the card printed and
+Install `dist/ar-organ-explorer-1.4-five-topics.apk` as described above, with the card printed and
 airplane mode on.
 
 1. AR & 3D → Camera access → Allow camera. The camera opens full screen, the nav bar hides.
