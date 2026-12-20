@@ -82,8 +82,8 @@ android {
         applicationId "com.arorganexplorer"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 6
-        versionName "1.4-five-topics"
+        versionCode 7
+        versionName "1.5-app-icon"
     }
     signingConfigs {
         debug {

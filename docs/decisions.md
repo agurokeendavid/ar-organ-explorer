@@ -367,3 +367,9 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   the others render as one centred reading column with the step bars on top (no empty side
   column). Only Reproductive sets it, so C1–C5 look exactly as before (tested). Applies on tablets
   and phones (the phone stacked the same picture above every section).
+
+## App icon (2026-12-20)
+
+- The launcher icon is the approved robot guide on the Lessons yellow (`#ffc83d`): an adaptive icon for Android 8+,
+  a one-colour version for Android 13+ themed icons, and plain PNGs for Android 7. Regenerate with
+  `node scripts/build-app-icon.mjs`.

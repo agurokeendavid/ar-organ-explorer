@@ -1,0 +1,4 @@
+<resources>
+    <!-- Written by scripts/build-app-icon.mjs -->
+    <color name="ic_launcher_background">#FFC83D</color>
+</resources>
