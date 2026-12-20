@@ -611,6 +611,6 @@ Please send feedback per step number, plus your device model and Android version
 | 6 | Model: no coccyx; joints, ligaments and most cartilage not modelled; paired-part labels point at one side | Model | After reviewer feedback; a team-supplied model may replace it |
 | 7 | Source issues: "One rounded bone fit into…", the Functions Remember line's closing sentence, missing final periods; items 10 and 15 rely on facts not in the lesson | For the content author | Fix in the DOCX |
 | 8 | No pilot APK for C4 | By owner request | Build on request |
-| 9 | Tablet: the 3D-viewer chip "Arms and hands" is drawn as "Arms and" (Android text measurement in the shared chip grid; accessibility text and info card are complete). Not changed in C4 (shared viewer) | UI, shared | Fix in the shared viewer chip (for example, measure the label without wrapping), then recheck all topics |
-| 10 | Phone at 1.3× font: Skeletal label pills are not truncated, but they partly cover the slim model next to their anchors. C3 open item 11 (one-line pills truncating "Gullet (esophagus)") is unchanged | UI, shared | Decide with C3 item 11 |
+| 9 | ~~Tablet: the 3D-viewer chip "Arms and hands" is drawn as "Arms and"~~ **Fixed 2026-12-20**: chip text uses the full chip width. Checked on the tablet emulator, landscape and portrait | Done | — |
+| 10 | Phone at 1.3× font: Skeletal label pills are not truncated, but they partly cover the slim model next to their anchors (not rechecked after the 2026-12-20 pill fix) | UI, shared | Recheck on a device |
 | 11 | Owner approval of C4 before starting C5 (Muscular) | Done: approved 2026-12-12; C5 started (see [05-muscular.md](05-muscular.md)) | Owner |

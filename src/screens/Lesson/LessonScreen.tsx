@@ -22,7 +22,7 @@ import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { markSectionComplete } from '../../data/repositories/lessonProgress';
 import { LessonBody } from '../../features/lessons/LessonBody';
 import { sectionShowsModel } from '../../features/lessons/lessonModel';
-import { getOrganImage } from '../../features/organs/organImages';
+import { getOrganImage, getOrganImageLabel } from '../../features/organs/organImages';
 import { edge, maxWidth, radius, spacing, raised } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
 
@@ -126,7 +126,7 @@ export function LessonScreen({
             organId={organ.id}
             size={layout.wide ? 330 : layout.tablet ? 310 : 190}
             beat
-            label={`3D model of the ${organ.id}`}
+            label={getOrganImageLabel(organ)}
           />
         </View>
       ) : null}

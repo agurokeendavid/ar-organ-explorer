@@ -1590,7 +1590,8 @@
         "name": "Full Explorer",
         "how": "Finish all six organ systems",
         "icon": "military-tech",
-        "tone": "model"
+        "tone": "model",
+        "minTopics": 6
       }
     ]
   },

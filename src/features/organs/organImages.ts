@@ -13,6 +13,15 @@ const images: Record<string, number> = {
   reproductive: require('../../../assets/images/reproductive.png'),
 };
 
+/**
+ * What a screen reader says for an organ's picture. The Circulatory picture shows only the heart;
+ * the others show the whole system.
+ */
+export function getOrganImageLabel(organ: { id: string; name: string }): string {
+  const subject = organ.id === 'heart' ? 'heart' : organ.name.toLowerCase();
+  return `3D model of the ${subject}`;
+}
+
 export function getOrganImage(organId: string): number | undefined {
   return images[organId];
 }

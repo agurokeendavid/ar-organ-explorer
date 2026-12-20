@@ -697,4 +697,4 @@ Please send feedback per step number, plus your device model and Android version
 | 8 | Optional food-route tap-through activity | Deferred | Consider with the interactive games task |
 | 9 | No pilot APK for C3 | By owner request | Build on request |
 | 10 | Owner approval of C3 before starting C4 (Skeletal) | **Done 2026-12-12** (C4 started; items 1–9 and 11 stay open) | Owner |
-| 11 | Phone at 1.3× font: the 3D-viewer label pill truncates "Gullet (esophagus)" (shared one-line pill design; the chip and info card show the full name) | UI, shared | Decide whether pills may wrap or the label should be shorter; affects all topics |
+| 11 | ~~Phone at 1.3× font: the 3D-viewer label pill truncates "Gullet (esophagus)"~~ **Fixed 2026-12-20**: long names wrap in the pill. Checked on the phone emulator at 1.3× | Done | — |

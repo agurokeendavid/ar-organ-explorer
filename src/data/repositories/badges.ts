@@ -1,6 +1,6 @@
 import { readProfileId, writeProfileId } from '../currentProfile';
 import { getDb } from '../db';
-import { content } from '../content';
+import { content, getPublishedOrgans } from '../content';
 import { evaluateBadges } from '../badgeRules';
 import { getAllActivityProgress } from './activityProgress';
 import { getAllArPlacements } from './arPlacement';
@@ -60,6 +60,7 @@ export function evaluateAndPersistBadges(
     activityProgress: getAllActivityProgress(),
     tutorQuestionCount: countUserQuestions(),
     organSectionCounts,
+    publishedOrganIds: getPublishedOrgans().map(organ => organ.id),
     now: new Date(now),
   });
 

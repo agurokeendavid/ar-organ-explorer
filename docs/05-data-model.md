@@ -113,7 +113,7 @@ above is version 1.
 | `ar_adventurer` | `COUNT(DISTINCT organ_id) FROM ar_placement >= 3` |
 | `curious_mind` | ≥ 5 tutor questions asked |
 | `streak_3` | streak ≥ 3 (lessons, quizzes, AR and activities all count) |
-| `full_explorer` | all six systems have every section completed |
+| `full_explorer` | six topics are published and every section of each is completed (hidden topics never count; the badge is hidden until then, `minTopics: 6`) |
 | `video_fan`, `game_player`, `game_champion` | no rule until videos and games are built |
 
 Rules live in `src/data/badgeRules.ts`; names, wording, icons and which feature a badge needs live in

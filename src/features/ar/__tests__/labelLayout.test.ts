@@ -39,6 +39,27 @@ describe('layoutLabels', () => {
     expect(ys[2] - ys[1]).toBeGreaterThanOrEqual(LABEL_MIN_GAP);
   });
 
+  it('gives two-line pills room: no overlap and no clipping at the edges', () => {
+    const out = layoutLabels(
+      [
+        { key: 'a', anchor: { x: 50, y: H - 3 }, height: 64 },
+        { key: 'b', anchor: { x: 50, y: H - 2 }, height: 36 },
+        { key: 'c', anchor: { x: 50, y: H - 1 }, height: 64 },
+      ],
+      W,
+      H,
+    );
+    const heights = [64, 36, 64];
+    for (let i = 0; i < out.length; i++) {
+      expect(out[i].pillY - heights[i] / 2).toBeGreaterThanOrEqual(0);
+      expect(out[i].pillY + heights[i] / 2).toBeLessThanOrEqual(H);
+      if (i > 0) {
+        const space = out[i].pillY - heights[i] / 2 - (out[i - 1].pillY + heights[i - 1] / 2);
+        expect(space).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('keeps pills inside the stage vertically', () => {
     const out = layoutLabels(
       [

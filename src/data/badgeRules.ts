@@ -21,6 +21,9 @@ export const BLOOD_TRAVELER_ACTIVITY = {
 /** Key of the per-topic "Expert" badge, e.g. `topic_heart` for Circulatory Expert. */
 export const topicBadgeKey = (organId: string) => `topic_${organId}`;
 
+/** Full Explorer is "all six organ systems", so it needs this many published topics. */
+export const FULL_EXPLORER_TOPICS = 6;
+
 export type BadgeContext = {
   lessonProgress: LessonProgressRow[];
   quizAttempts: QuizAttemptRow[];
@@ -29,6 +32,8 @@ export type BadgeContext = {
   tutorQuestionCount: number;
   /** Every organ id the app knows about, with the authored section count for that organ. */
   organSectionCounts: Record<string, number>;
+  /** Topics pupils can see; hidden ones (Brain, Kidneys) never count towards Full Explorer. */
+  publishedOrganIds: string[];
   now?: Date;
 };
 
@@ -46,10 +51,9 @@ function isTopicFinished(ctx: BadgeContext, organId: string): boolean {
 }
 
 function isFullyExplored(ctx: BadgeContext): boolean {
-  const organIds = Object.keys(ctx.organSectionCounts);
   return (
-    organIds.length > 0 &&
-    organIds.every(organId => isTopicFinished(ctx, organId))
+    ctx.publishedOrganIds.length >= FULL_EXPLORER_TOPICS &&
+    ctx.publishedOrganIds.every(organId => isTopicFinished(ctx, organId))
   );
 }
 

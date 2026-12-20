@@ -11,6 +11,7 @@ const emptyContext: BadgeContext = {
   activityProgress: [],
   tutorQuestionCount: 0,
   organSectionCounts: { heart: 4, lungs: 6 },
+  publishedOrganIds: ['heart', 'lungs'],
   now,
 };
 
@@ -187,47 +188,45 @@ describe('evaluateBadges', () => {
     expect(evaluateBadges(empty).quiz_ace).toBe(false);
   });
 
-  it('full_explorer: earned only when every known organ has all its sections completed', () => {
-    const partial: BadgeContext = {
-      ...emptyContext,
-      lessonProgress: [
-        { organ_id: 'heart', section_index: 0, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 1, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 2, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 3, completed_at: daysAgo(0) },
-        // lungs still missing sections
-      ],
-    };
-    const complete: BadgeContext = {
-      ...emptyContext,
-      lessonProgress: [
-        { organ_id: 'heart', section_index: 0, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 1, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 2, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 3, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 0, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 1, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 2, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 3, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 4, completed_at: daysAgo(0) },
-        { organ_id: 'lungs', section_index: 5, completed_at: daysAgo(0) },
-      ],
-    };
-    expect(evaluateBadges(partial).full_explorer).toBe(false);
-    expect(evaluateBadges(complete).full_explorer).toBe(true);
-  });
-
-  it('full_explorer: is unreachable for an organ with no authored sections yet', () => {
+  describe('full_explorer', () => {
+    const six = ['heart', 'lungs', 'digestive', 'skeleton', 'muscular', 'reproductive'];
+    const finish = (organIds: string[]) =>
+      organIds.flatMap(organ_id =>
+        [0, 1].map(section_index => ({ organ_id, section_index, completed_at: daysAgo(0) })),
+      );
+    // Brain and Kidneys are in the catalog but hidden from pupils.
     const ctx: BadgeContext = {
       ...emptyContext,
-      organSectionCounts: { heart: 4, lungs: 0 },
-      lessonProgress: [
-        { organ_id: 'heart', section_index: 0, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 1, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 2, completed_at: daysAgo(0) },
-        { organ_id: 'heart', section_index: 3, completed_at: daysAgo(0) },
-      ],
+      organSectionCounts: {
+        ...Object.fromEntries(six.map(id => [id, 2])),
+        brain: 0,
+        kidneys: 0,
+      },
+      publishedOrganIds: six,
     };
-    expect(evaluateBadges(ctx).full_explorer).toBe(false);
+
+    it('is earned by finishing all six published topics, ignoring hidden ones', () => {
+      expect(evaluateBadges({ ...ctx, lessonProgress: finish(six) }).full_explorer).toBe(true);
+    });
+
+    it('is not earned while a published topic is unfinished', () => {
+      const lessonProgress = finish(six).slice(0, -1);
+      expect(evaluateBadges({ ...ctx, lessonProgress }).full_explorer).toBe(false);
+    });
+
+    it('is not earned while fewer than six topics are published', () => {
+      const five = six.slice(0, 5);
+      expect(
+        evaluateBadges({ ...ctx, publishedOrganIds: five, lessonProgress: finish(five) })
+          .full_explorer,
+      ).toBe(false);
+    });
+
+    it('is not earned if a published topic has no sections', () => {
+      const organSectionCounts = { ...ctx.organSectionCounts, reproductive: 0 };
+      expect(
+        evaluateBadges({ ...ctx, organSectionCounts, lessonProgress: finish(six) }).full_explorer,
+      ).toBe(false);
+    });
   });
 });

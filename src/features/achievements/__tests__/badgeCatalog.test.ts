@@ -1,4 +1,4 @@
-import { evaluateBadges } from '../../../data/badgeRules';
+import { evaluateBadges, FULL_EXPLORER_TOPICS } from '../../../data/badgeRules';
 import { BadgeFeature, content } from '../../../data/content';
 import { getBadgeName, getVisibleBadges, topicLabel } from '../badgeCatalog';
 
@@ -25,7 +25,6 @@ describe('badge catalog', () => {
       'quiz_starter',
       'quiz_ace',
       'streak_3',
-      'full_explorer',
     ]);
     const expert = visible.find(badge => badge.key === 'topic_heart');
     expect(expert?.name).toBe('Circulatory Expert');
@@ -50,6 +49,14 @@ describe('badge catalog', () => {
     ).toContain('ar_adventurer');
   });
 
+  it('shows Full Explorer only once six topics are published, matching its rule', () => {
+    const six = content.organs.slice(0, 6);
+    expect(keys(getVisibleBadges(entries, six.slice(0, 5), all))).not.toContain('full_explorer');
+    expect(keys(getVisibleBadges(entries, six, all))).toContain('full_explorer');
+    const entry = entries.find(badge => badge.key === 'full_explorer');
+    expect(entry?.minTopics).toBe(FULL_EXPLORER_TOPICS);
+  });
+
   it('hides Blood Traveler when the Circulatory topic is not published', () => {
     expect(keys(getVisibleBadges(entries, [lungs], none))).not.toContain(
       'blood_traveler',
@@ -64,6 +71,7 @@ describe('badge catalog', () => {
       activityProgress: [],
       tutorQuestionCount: 0,
       organSectionCounts: { heart: 4, lungs: 4, brain: 4 },
+      publishedOrganIds: ['heart', 'lungs', 'brain'],
     });
     const withoutRule = keys(
       getVisibleBadges(entries, [heart, lungs, brain], all),

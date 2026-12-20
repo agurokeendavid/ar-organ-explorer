@@ -154,7 +154,8 @@ models are final.
 
 Stage with the model, labels, credit and Rotate / Scale / Move / labels / reset; beside it (landscape)
 or below it: the selected part with the robot, the part buttons, the blurb and the two stats. Tapping a
-label or the model selects that part. The former Organ detail screen is merged here.
+label or the model selects that part. Long label names wrap inside their pill (at most half the stage
+wide, shrunk to the longest line) and are never cut off. The former Organ detail screen is merged here.
 
 ## 9. Quiz (4.1)
 

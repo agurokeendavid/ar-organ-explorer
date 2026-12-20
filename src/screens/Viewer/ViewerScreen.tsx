@@ -429,7 +429,9 @@ const useStyles = themed(({ colors, layout }) =>
       backgroundColor: colors.primary.solid,
       ...raised(colors.primary.edge, edge.button),
     },
-    partLabel: { textAlign: 'center' },
+    // Full chip width: Android can measure a shrink-wrapped label a hair too narrow, and then drops
+    // its last word ("Arms and hands" was drawn as "Arms and").
+    partLabel: { alignSelf: 'stretch', textAlign: 'center' },
     stats: { flexDirection: 'row', gap: spacing[12] },
     stat: { flex: 1, padding: spacing[14], borderRadius: radius.button },
     pressed: { transform: [{ translateY: motion.pressShift }] },

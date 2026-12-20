@@ -84,9 +84,9 @@ Reproductive is a **new** topic: there was no `reproductive` organ, sections, qu
 Reproductive takes the visible slot Kidneys held in the original six-topic catalog
 (docs/08-content-update.md), listed sixth after Muscular once published.
 
-**Pre-existing, not changed:** the "Full Explorer" badge ("Finish all six organ systems") counts
+**Pre-existing, not changed in C6 (fixed 2026-12-20, open item 11):** the "Full Explorer" badge ("Finish all six organ systems") counts
 every organ id, including the hidden Brain and Kidneys, which have no sections, so no pupil can
-earn it today. C6 doesn't change that. See open item 11.
+earn it. C6 doesn't change that. See open item 11.
 
 ## Pupil flow as built (seen in a preview build only)
 
@@ -791,9 +791,9 @@ the teacher's decision on open items 3, 5 and 6, and their approval or changes.
 | 6 | ~~Tablet lesson side pane showed the male model beside every section~~ **Done** (follow-up): Reproductive shows the picture pane only beside section 1; other topics unchanged | Done | — |
 | 7 | DOCX figures not shipped: rights unknown, and several show cartoon children; the brief asks for teacher-reviewed clinical diagrams for both sets of structures | Pending rights / teacher decision | Client to supply cleared clinical diagrams |
 | 8 | Source issues: "2. Scrotum" lettering; "glands" vs "organs"; items 2, 8, 19, 20 feedback problems (see above) | For the content author | Fix in the DOCX |
-| 9 | Shared UI (C5 items 10–11): lesson picture accessibility label uses the organ id ("3D model of the reproductive"); chip and pill measurement items. The new labels fit in the checks above | UI, shared | As in C5 |
+| 9 | ~~Shared UI (C5 items 10–11)~~ **Fixed 2026-12-20**, see C5 | Done | — |
 | 10 | Tutor matcher: the singular "testis" does not match "What do the testes do?" | Tutor, shared | Matcher plural rule, if wanted |
-| 11 | Pre-existing: "Full Explorer" counts the hidden Brain and Kidneys, so it can't be earned. Suggest counting published topics only once Reproductive is approved (then six published topics match the badge text) | Badges, shared | Owner decision |
+| 11 | ~~"Full Explorer" counts the hidden Brain and Kidneys, so it can't be earned~~ **Fixed 2026-12-20**: it counts published topics only, and stays hidden until six are published, so it appears when Reproductive is approved | Done | — |
 | 12 | AR card for Reproductive: none while hidden; render ready | After approval | Developer, on approval |
 | 13 | Physical device run, TalkBack, physical tablet | Blocked: no device | As for C1–C5 |
 | 14 | No pilot APK for C6 | By owner request | Build on request |

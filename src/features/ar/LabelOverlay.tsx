@@ -3,8 +3,8 @@
 // Pills sit against the nearest stage edge (labelLayout.ts) so they never leave the stage
 // or overlap each other.
 
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { radius, spacing } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
 import { LABEL_EDGE_INSET, layoutLabels } from './labelLayout';
@@ -28,13 +28,30 @@ export type LabelOverlayProps = {
 export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: LabelOverlayProps) {
   const { text } = useUi();
   const styles = useStyles();
+  // Long names wrap instead of being cut off, so pill heights vary and are measured.
+  const [heights, setHeights] = useState<Readonly<Record<string, number>>>({});
+  const onPillLayout = useCallback((key: string, height: number) => {
+    setHeights(prev => (prev[key] === height ? prev : { ...prev, [key]: height }));
+  }, []);
   const placements = layoutLabels(
-    labels.map(l => ({ key: l.partName, anchor: l.anchor })),
+    labels.map(l => ({ key: l.partName, anchor: l.anchor, height: heights[l.partName] })),
     stageWidth,
     stageHeight,
   );
   const byName = new Map(labels.map(l => [l.partName, l]));
   const pillMaxWidth = Math.max(0, stageWidth / 2 - LABEL_EDGE_INSET);
+
+  // A wrapped name would keep its pill at the full maximum width and hide the model, so the text
+  // is narrowed to its longest line. Remembered per size, so a rotation or font change re-measures.
+  const { fontScale } = useWindowDimensions();
+  const [wrapWidths, setWrapWidths] = useState<Readonly<Record<string, number>>>({});
+  const wrapKey = (key: string) => `${key}|${pillMaxWidth}|${fontScale}`;
+  const onTextLayout = (key: string, lines: readonly { width: number }[]) => {
+    if (lines.length < 2) return;
+    const id = wrapKey(key);
+    const width = Math.ceil(Math.max(...lines.map(line => line.width))) + 1;
+    setWrapWidths(prev => (id in prev ? prev : { ...prev, [id]: width }));
+  };
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
@@ -61,6 +78,7 @@ export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: Labe
             accessibilityRole="button"
             accessibilityState={{ selected }}
             onPress={() => onSelect(p.key)}
+            onLayout={e => onPillLayout(p.key, e.nativeEvent.layout.height)}
             hitSlop={8}
             style={[
               styles.pill,
@@ -69,7 +87,15 @@ export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: Labe
               selected && styles.pillSelected,
             ]}
           >
-            <Text numberOfLines={1} style={[text.smallStrong, styles.text, selected && styles.textSelected]}>
+            <Text
+              onTextLayout={e => onTextLayout(p.key, e.nativeEvent.lines)}
+              style={[
+                text.smallStrong,
+                styles.text,
+                selected && styles.textSelected,
+                { width: wrapWidths[wrapKey(p.key)] },
+              ]}
+            >
               {p.key}
             </Text>
           </Pressable>
