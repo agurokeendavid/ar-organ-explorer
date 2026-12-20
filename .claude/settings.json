@@ -1,10 +1,9 @@
 {
-  "enabledPlugins": {
-    "code-simplifier@claude-plugins-official": true,
-    "expo@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
-  },
   "permissions": {
+    "allow": [
+      "Read(android/app/debug.keystore)",
+      "Edit(android/app/debug.keystore)"
+    ],
     "deny": [
       "Read(.env)",
       "Read(.env.*)",
@@ -47,10 +46,10 @@
       "Bash(rm *credentials.json*)",
       "Bash(rm google-services.json*)",
       "Bash(rm GoogleService-Info.plist*)"
-    ],
-    "allow": [
-      "Read(android/app/debug.keystore)",
-      "Edit(android/app/debug.keystore)"
     ]
+  },
+  "enabledPlugins": {
+    "code-simplifier@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
   }
 }
