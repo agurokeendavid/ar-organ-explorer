@@ -6,7 +6,7 @@
 | Phase / runtime ID | C1 pilot · `heart` · content version `heart:c1` |
 | Source | `docs/AR CONTENTS/Circulatory System.docx` (local, git-ignored) |
 | Topic brief | [content-topics/01-circulatory.md](../content-topics/01-circulatory.md) |
-| Pilot build | `ar-organ-explorer-1.2-m7-ar.apk` — versionName `1.2-m7-ar`, versionCode 4, arm64 only (see [Installing the AR pilot APK](#installing-the-ar-pilot-apk-on-an-arcore-device)); previous: `1.1-c1-classroom` (versionCode 3) |
+| Pilot build | Latest: `ar-organ-explorer-1.4-five-topics.apk` — versionName `1.4-five-topics`, versionCode 6, arm64 only. C1's AR pilot: `ar-organ-explorer-1.2-m7-ar.apk` — versionCode 4, arm64 only (see [Installing the AR pilot APK](#installing-the-ar-pilot-apk-on-an-arcore-device)); previous: `1.1-c1-classroom` (versionCode 3) |
 | Science / clinical reviewer | _Not yet assigned — approval and date pending_ |
 | Owner approval to start C2 | **Given 2026-12-12**, before the device and reviewer checks below; those stay open. C2: [02-respiratory.md](02-respiratory.md) |
 
@@ -567,8 +567,9 @@ mode on, API 37 emulators. Emulators can't scan a printed card, so the AR scene 
 
 ### Installing the AR pilot APK on an ARCore device
 
-**File:** `dist/ar-organ-explorer-1.2-m7-ar.apk` (63 MB, versionName `1.2-m7-ar`, versionCode 4).
-SHA-256 `3a3202b5b13b5931488d431f9a294d8ee5d7eb7cbfc91cacfb99a5dad29d3197`. It is built for
+**File:** `dist/ar-organ-explorer-1.4-five-topics.apk` (67 MB, versionName `1.4-five-topics`,
+versionCode 6, built 2026-12-20). SHA-256
+`7d9d1d9f4448af4f03e1f2239d65f0d41e2ff71c92613f11ba53d19d3f5dfb97`. It is built for
 **64-bit ARM (arm64-v8a)** only and signed with the project's debug key, so it is for a pilot
 sideload, not a store. `dist/` is git-ignored: send the file itself, not a repo link.
 
@@ -584,7 +585,7 @@ sideload, not a store. `dist/` is git-ignored: send the file itself, not a repo 
    If the Play Store says the device isn't compatible, it can't do AR; the rest of the app can
    still be tested.
 2. Print `docs/ar-cards/body-explorer-ar-cards.pdf` at **100% / actual size** (not "fit to page"),
-   on matte paper if possible, and cut out the card. Showing the PDF on a laptop screen also works
+   on matte paper if possible, and cut out the cards. Showing the PDF on a laptop screen also works
    for a quick test, but screens reflect light; paper is more reliable.
 
 **Install**
@@ -594,10 +595,10 @@ sideload, not a store. `dist/` is git-ignored: send the file itself, not a repo 
    allow **Install unknown apps** for that app (Files, Drive, Chrome…), go back and tap
    **Install** again. If Play Protect warns about an unrecognised app, choose **Install anyway**.
    (It warns because the build is not from the Play Store.)
-3. If the friend already has an earlier pilot (1.0 or 1.1), it upgrades in place and keeps the
+3. If the friend already has an earlier pilot (1.0 to 1.3), it upgrades in place and keeps the
    pupils' progress. If Android says **App not installed**, uninstall the old one first.
 4. With a computer instead: enable *Developer options → USB debugging*, connect, and run
-   `adb install -r dist/ar-organ-explorer-1.2-m7-ar.apk`.
+   `adb install -r dist/ar-organ-explorer-1.4-five-topics.apk`.
 
 **First run**
 1. Turn on **airplane mode** (optional, but this is how a classroom would use it).
