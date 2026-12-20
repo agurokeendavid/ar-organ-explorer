@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useIsImmersive } from '../../app/shell/immersive';
 import { Icon } from '../../components/Icon';
 import { Pop } from '../../components/Motion';
 import { onBadgesEarned } from '../../data/repositories/badges';
@@ -25,6 +26,7 @@ const SHOW_MS = 4000;
 export function BadgeToast({ onOpen }: { onOpen: () => void }) {
   const { colors, text, layout } = useUi();
   const insets = useSafeAreaInsets();
+  const immersive = useIsImmersive();
   const [names, setNames] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -53,8 +55,9 @@ export function BadgeToast({ onOpen }: { onOpen: () => void }) {
       pointerEvents="box-none"
       style={[
         styles.layer,
-        // The bottom bar already pads for the system navigation; beside the rail nothing does.
-        { bottom: (layout.wide ? insets.bottom : 0) + spacing[16] },
+        // The bottom bar already pads for the system navigation; beside the rail, or with
+        // the bar hidden (AR camera), nothing does.
+        { bottom: (layout.wide || immersive ? insets.bottom : 0) + spacing[16] },
       ]}
     >
       <Pop key={names.join('|')}>

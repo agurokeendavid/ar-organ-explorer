@@ -74,7 +74,8 @@ export function LabelOverlay({ labels, stageWidth, stageHeight, onSelect }: Labe
         const selected = byName.get(p.key)?.selected ?? false;
         return (
           <Pressable
-            key={`pill-${p.key}`}
+            // A new stage size starts a fresh pill: Android kept the old line breaks after rotating.
+            key={`pill-${p.key}-${Math.round(pillMaxWidth)}`}
             accessibilityRole="button"
             accessibilityState={{ selected }}
             onPress={() => onSelect(p.key)}

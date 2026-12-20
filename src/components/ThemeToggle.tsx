@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 
 /** Sun/moon switch between the light and dark themes. */
 export function ThemeToggle() {
-  const { colors, dark, toggleDark } = useUi();
+  const { colors, dark, toggleDark, layout } = useUi();
   const styles = useStyles();
 
   return (
@@ -17,30 +17,35 @@ export function ThemeToggle() {
       accessibilityState={{ checked: dark }}
       style={styles.track}
     >
-      <View
-        style={[
-          styles.side,
-          { backgroundColor: dark ? colors.surface : colors.accent.solid },
-        ]}
-      >
-        <Icon
-          name="light-mode"
-          size={22}
-          color={dark ? colors.text.muted : colors.accent.on}
-        />
-      </View>
-      <View
-        style={[
-          styles.side,
-          { backgroundColor: dark ? colors.primary.solid : colors.surface },
-        ]}
-      >
-        <Icon
-          name="dark-mode"
-          size={21}
-          color={dark ? colors.primary.on : colors.text.muted}
-        />
-      </View>
+      {/* Narrow phones show only the theme in use, which leaves the title its room. */}
+      {layout.compact && dark ? null : (
+        <View
+          style={[
+            styles.side,
+            { backgroundColor: dark ? colors.surface : colors.accent.solid },
+          ]}
+        >
+          <Icon
+            name="light-mode"
+            size={22}
+            color={dark ? colors.text.muted : colors.accent.on}
+          />
+        </View>
+      )}
+      {layout.compact && !dark ? null : (
+        <View
+          style={[
+            styles.side,
+            { backgroundColor: dark ? colors.primary.solid : colors.surface },
+          ]}
+        >
+          <Icon
+            name="dark-mode"
+            size={21}
+            color={dark ? colors.primary.on : colors.text.muted}
+          />
+        </View>
+      )}
     </Pressable>
   );
 }

@@ -5,6 +5,8 @@ export type Layout = {
   height: number;
   /** Tablet type sizes and gutters. */
   tablet: boolean;
+  /** Narrow phone held upright: smaller type, gutters and pictures. */
+  compact: boolean;
   /** Side rail and two-pane screens. */
   wide: boolean;
   /** Cards beside each other on Home. */
@@ -27,10 +29,12 @@ export function getLayout(
   const scale = Math.max(1, fontScale);
   const room = width / scale;
   const wide = room >= breakpoints.wide && height >= breakpoints.wideMinHeight;
+  const tablet = wide || Math.min(width, height) / scale >= breakpoints.tablet;
   return {
     width,
     height,
-    tablet: wide || Math.min(width, height) / scale >= breakpoints.tablet,
+    tablet,
+    compact: !tablet && room < breakpoints.compact,
     wide,
     twoColumns: room >= breakpoints.twoColumns,
     sideBySide: wide || (width > height && width >= breakpoints.tablet),

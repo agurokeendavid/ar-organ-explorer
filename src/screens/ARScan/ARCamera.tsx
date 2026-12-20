@@ -185,18 +185,22 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
     [resolved, inspect.labelsVisible, inspect.selectedPart],
   );
   const visible = modelVisible(scan) && !modelError;
+  // On a phone on its side the panel is a column on the right, and labels stay clear of it.
+  const openWidth = layout.short
+    ? Math.max(0, stage.width - SIDE_PANEL - insets.right - spacing[16])
+    : stage.width;
   const placedLabels: PlacedLabel[] = useMemo(
     () =>
       visible
         ? projected
-            .filter(p => p.x >= 0 && p.y >= 0 && p.x <= stage.width && p.y <= stage.height)
+            .filter(p => p.x >= 0 && p.y >= 0 && p.x <= openWidth && p.y <= stage.height)
             .map(p => ({
               partName: p.partName,
               anchor: { x: p.x, y: p.y },
               selected: p.partName === inspect.selectedPart,
             }))
         : [],
-    [visible, projected, stage, inspect.selectedPart],
+    [visible, projected, stage, openWidth, inspect.selectedPart],
   );
 
   const selectPart = useCallback((name: string) => {
@@ -235,6 +239,11 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
     setStage({ width, height });
   };
 
+  const topGap = insets.top + (layout.short || layout.compact ? spacing[10] : spacing[18]);
+  // The panel never reaches the top bar, whatever the text size; what doesn't fit scrolls.
+  const room = stage.height - topGap - minTouch - insets.bottom - spacing[28];
+  const panelMaxHeight = Math.max(0, layout.short ? room : Math.min(room, stage.height * 0.6));
+
   return (
     <View style={styles.root} onLayout={onStageLayout}>
       <StatusBar barStyle="light-content" />
@@ -261,23 +270,33 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
       {scanning ? (
         <View style={styles.center} pointerEvents="none">
           <Reticle solid={tracking === 'found' || !!scan.comingSoon} />
-          {coach ? (
-            <Text style={[text.bodyStrong, styles.coach]} accessibilityLiveRegion="polite">
-              {coach}
-            </Text>
+          {/* Below the ring, which stays at the exact centre: that is where the table hit test aims. */}
+          {coach && !layout.short ? (
+            <View style={[styles.coachWrap, { top: stage.height / 2 + RETICLE / 2 + spacing[16] }]}>
+              <Text style={[text.bodyStrong, styles.coach]} accessibilityLiveRegion="polite">
+                {coach}
+              </Text>
+            </View>
           ) : null}
         </View>
       ) : (
         <LabelOverlay
           labels={placedLabels}
-          stageWidth={stage.width}
+          stageWidth={openWidth}
           stageHeight={stage.height}
           onSelect={selectPart}
         />
       )}
 
       {/* Top bar: close, organ name, help */}
-      <View style={[styles.top, { paddingTop: insets.top + spacing[18] }]} pointerEvents="box-none">
+      <View style={[
+          styles.top,
+          {
+            paddingTop: topGap,
+            paddingLeft: insets.left + spacing[18],
+            paddingRight: insets.right + spacing[18],
+          },
+        ]} pointerEvents="box-none">
         <RoundButton icon="close" label="Close AR" onPress={onClose} />
         <View style={styles.pill}>
           <Text style={[text.smallStrong, styles.onCamera]} numberOfLines={1}>
@@ -289,7 +308,7 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
 
       {toast ? (
         <View
-          style={[styles.toast, { top: insets.top + spacing[18] + minTouch + spacing[10] }]}
+          style={[styles.toast, { top: topGap + minTouch + spacing[10] }]}
           pointerEvents="none"
           accessibilityLiveRegion="polite"
         >
@@ -298,8 +317,26 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
       ) : null}
 
       {/* Bottom panel */}
-      <View style={[styles.bottomWrap, { paddingBottom: insets.bottom + spacing[16] }]} pointerEvents="box-none">
-        <View style={styles.panel}>
+      <View style={[
+          styles.bottomWrap,
+          {
+            paddingBottom: insets.bottom + PANEL_MARGIN(layout.compact),
+            paddingLeft: insets.left + PANEL_MARGIN(layout.compact),
+            paddingRight: insets.right + PANEL_MARGIN(layout.compact),
+          },
+        ]} pointerEvents="box-none">
+        <ScrollView
+          style={[styles.panel, { maxHeight: panelMaxHeight }]}
+          contentContainerStyle={styles.panelContent}
+        >
+          {scanning && layout.short && coach ? (
+            <Text
+              style={[text.bodyStrong, { color: colors.text.primary }]}
+              accessibilityLiveRegion="polite"
+            >
+              {coach}
+            </Text>
+          ) : null}
           {modelError ? (
             <Text style={[text.body, { color: colors.text.body }]} accessibilityRole="alert">
               This model couldn't be loaded.
@@ -342,7 +379,10 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
                 }}
               />
               {sheetOpen && activePart ? (
-                <ScrollView style={{ maxHeight: layout.height * 0.3 }} contentContainerStyle={styles.sheet}>
+                <ScrollView
+                  nestedScrollEnabled
+                  style={layout.short ? null : { maxHeight: layout.height * (layout.compact ? 0.24 : 0.3) }}
+                  contentContainerStyle={styles.sheet}>
                   <Text style={[text.h3, { color: colors.text.primary }]} accessibilityRole="header">
                     {activePart.name}
                   </Text>
@@ -378,7 +418,7 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
               ) : null}
             </>
           ) : null}
-        </View>
+        </ScrollView>
       </View>
 
       {helpOpen ? <Help onClose={() => setHelpOpen(false)} onOpenViewer={onOpenViewer} /> : null}
@@ -404,6 +444,7 @@ function RoundButton({ icon, label, onPress }: { icon: string; label: string; on
 
 /** ~140 dp ring, pulsing while searching and solid once a card or surface is found. */
 function Reticle({ solid }: { solid: boolean }) {
+  const { layout } = useUi();
   const styles = useStyles();
   const reduced = useReducedMotion();
   const pulse = useSharedValue(1);
@@ -428,7 +469,7 @@ function Reticle({ solid }: { solid: boolean }) {
     transform: [{ scale: pulse.value }],
     opacity: solid ? 1 : 0.85,
   }));
-  return <Animated.View style={[styles.reticle, solid && styles.reticleSolid, animated]} />;
+  return <Animated.View style={[styles.reticle, layout.short && styles.reticleSmall, solid && styles.reticleSolid, animated]} />;
 }
 
 function Help({ onClose, onOpenViewer }: { onClose: () => void; onOpenViewer: () => void }) {
@@ -442,7 +483,7 @@ function Help({ onClose, onOpenViewer }: { onClose: () => void; onOpenViewer: ()
   ];
   return (
     <View style={styles.helpScrim} accessibilityViewIsModal>
-      <View style={styles.helpCard}>
+      <ScrollView style={styles.helpCard} contentContainerStyle={styles.helpContent}>
         <Text style={[text.h2, { color: colors.text.primary }]} accessibilityRole="header">
           How AR works
         </Text>
@@ -453,12 +494,16 @@ function Help({ onClose, onOpenViewer }: { onClose: () => void; onOpenViewer: ()
         ))}
         <Button label="Got it" tone="model" onPress={onClose} />
         <Button label="Open 3D viewer" tone="plain" small onPress={onOpenViewer} />
-      </View>
+      </ScrollView>
     </View>
   );
 }
 
 const RETICLE = 140;
+/** Panel width on a phone on its side; leaves the reticle in view at the centre. */
+const SIDE_PANEL = 260;
+const SMALL_RETICLE = 100;
+const PANEL_MARGIN = (compact: boolean) => (compact ? spacing[10] : spacing[16]);
 
 const useStyles = themed(({ colors, layout }) =>
   StyleSheet.create({
@@ -467,8 +512,12 @@ const useStyles = themed(({ colors, layout }) =>
       ...StyleSheet.absoluteFill,
       alignItems: 'center',
       justifyContent: 'center',
-      gap: spacing[16],
-      paddingHorizontal: spacing[24],
+    },
+    coachWrap: {
+      position: 'absolute',
+      left: spacing[24],
+      right: spacing[24],
+      alignItems: 'center',
     },
     reticle: {
       width: RETICLE,
@@ -477,6 +526,7 @@ const useStyles = themed(({ colors, layout }) =>
       borderWidth: 2,
       borderColor: colors.camera.reticle,
     },
+    reticleSmall: { width: SMALL_RETICLE, height: SMALL_RETICLE, borderRadius: SMALL_RETICLE / 2 },
     reticleSolid: { borderWidth: 3, borderColor: colors.camera.on },
     coach: {
       color: colors.camera.on,
@@ -496,7 +546,6 @@ const useStyles = themed(({ colors, layout }) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: spacing[12],
-      paddingHorizontal: spacing[18],
     },
     round: {
       width: 38,
@@ -530,18 +579,20 @@ const useStyles = themed(({ colors, layout }) =>
       left: 0,
       right: 0,
       bottom: 0,
-      paddingHorizontal: spacing[16],
-      alignItems: 'center',
+      alignItems: layout.short ? 'flex-end' : 'center',
     },
     panel: {
-      width: '100%',
+      width: layout.short ? SIDE_PANEL : '100%',
       maxWidth: layout.tablet ? maxWidth.list : maxWidth.form,
-      gap: spacing[10],
-      padding: spacing[14],
-      paddingHorizontal: spacing[16],
+      flexGrow: 0,
       borderRadius: radius.md,
       backgroundColor: colors.surface,
       opacity: 0.96,
+    },
+    panelContent: {
+      gap: spacing[10],
+      paddingVertical: layout.compact ? spacing[10] : spacing[14],
+      paddingHorizontal: layout.compact ? spacing[10] : spacing[16],
     },
     chips: { gap: spacing[8], paddingVertical: spacing[2] },
     chip: {
@@ -566,10 +617,13 @@ const useStyles = themed(({ colors, layout }) =>
     helpCard: {
       width: '100%',
       maxWidth: maxWidth.form,
-      gap: spacing[12],
-      padding: spacing[22],
+      flexGrow: 0,
       borderRadius: radius.xl,
       backgroundColor: colors.surface,
+    },
+    helpContent: {
+      gap: spacing[12],
+      padding: layout.compact ? spacing[16] : spacing[22],
     },
   }),
 );

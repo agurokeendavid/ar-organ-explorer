@@ -106,6 +106,7 @@ Line height = size × ratio. Text reflows up to the 1.3× system scale.
 | Rule | Value |
 |---|---|
 | Phone | anything below the tablet breakpoint: one column, bottom bar |
+| `compact`: smaller type (`compactText`: h1 22, h2 21, body 16, nav 12), 14 dp gutters, one-icon theme switch | not a tablet, width < 400 dp (360 dp phones such as the Huawei P30 lite and vivo V50 Lite) |
 | Tablet type and gutters (32 dp, phone 18 dp) | shorter side ≥ 600 dp |
 | `wide`: left rail (116 dp) and two-pane screens | width ≥ 840 dp and height ≥ 480 dp |
 | `twoColumns`: Home cards side by side | width ≥ 700 dp |

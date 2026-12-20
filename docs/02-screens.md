@@ -46,7 +46,7 @@ The arrows on Home return here.
 "Tuesday" / "Hi, {name}", pencil and switch-pupil buttons. A chalkboard **CONTINUE** card (organ
 picture, lesson title, progress; opens the first unfinished section). It shows the active topic
 while it is unfinished, otherwise the first published topic with sections left (since C2), then the outline's groups as
-colour cards: Lessons (Organized Lessons, Lesson Discussions and Activities), AR and 3D (AR Scanner,
+colour cards: Lessons (Lesson Outline, Discussions and Activities), AR and 3D (AR Scanner,
 3D Viewer), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory), Learning Progress (Progress Report). Two columns
 where they fit. No camera request here.
 
@@ -102,7 +102,9 @@ One AR session covers scanning and the AR view (§7), so the anchor survives eve
 - **Coach text** — under the reticle, `bodyStrong`, `camera.on` with an 8 dp `camera.shadow`,
   TalkBack live region.
 - **Bottom panel** — `surface` at 96%, radius 20, margin 16, padding `14 16`, max 760 dp (tablet)
-  or 560 dp (phone):
+  or 560 dp (phone). Margin and padding are 10 on `compact` phones. It never reaches the top bar:
+  taller content scrolls. On a phone on its side (`short`) it is a 260 dp column on the right, the
+  ring is 100 dp, the coach text moves into the panel, and labels stay left of it:
   - *Card mode (default):* "No AR card? Place the model on a table instead."† and **Place on a
     table** (plain).
   - *Table mode:* **Place organ** (model button, disabled until a surface is under the reticle) and
@@ -159,7 +161,12 @@ credit, and resets the pose. In card mode the card decides.
 Stage with the model, labels, credit and Rotate / Scale / Move / labels / reset; beside it (landscape)
 or below it: the selected part with the robot, the part buttons, the blurb and the two stats. Tapping a
 label or the model selects that part. Long label names wrap inside their pill (at most half the stage
-wide, shrunk to the longest line) and are never cut off. The former Organ detail screen is merged here.
+wide, shrunk to the longest line) and are never cut off. When one side of a low stage can't hold its
+labels, the one nearest the middle moves across.
+
+On phones the stage takes about two thirds of the height, the camera comes closer when the stage is
+under 360 dp high, and the credit sits under the stats so it can't cover labels. On a phone on its
+side the nav bar hides (Back leads out) and the controls sit above the text, beside the stage. The former Organ detail screen is merged here.
 
 ## 9. Quiz (4.1)
 

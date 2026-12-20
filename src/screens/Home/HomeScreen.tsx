@@ -79,10 +79,10 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
       icon: 'menu-book',
       items: [
         {
-          label: 'Organized Lessons',
+          label: 'Lesson Outline',
           onPress: () => navigation.navigate('Lessons'),
         },
-        { label: 'Lesson Discussions and Activities', onPress: openLesson },
+        { label: 'Discussions and Activities', onPress: openLesson },
       ],
     },
     {
@@ -183,7 +183,7 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
           >
             <OrganImage
               organId={organId}
-              size={layout.wide ? 150 : layout.twoColumns ? 180 : 108}
+              size={layout.wide ? 150 : layout.twoColumns ? 180 : layout.compact ? 84 : 108}
               beat
             />
             <View style={styles.boardText}>
@@ -274,10 +274,10 @@ const useStyles = themed(({ colors, layout }) =>
     board: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: spacing[16],
+      gap: layout.compact ? spacing[12] : spacing[16],
       paddingHorizontal: layout.tablet ? spacing[20] : spacing[12],
       paddingVertical: spacing[10],
-      borderWidth: 10,
+      borderWidth: layout.compact ? 6 : 10,
       borderColor: colors.board.wood,
       ...raised(colors.board.woodEdge, edge.board),
       borderRadius: radius.lg,

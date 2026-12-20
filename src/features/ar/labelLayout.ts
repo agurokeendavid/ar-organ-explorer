@@ -29,19 +29,47 @@ export const LABEL_HALF_HEIGHT = 20;
 /** Clear space kept between two pills that are taller than one line. */
 export const LABEL_SPACE = LABEL_MIN_GAP - 2 * LABEL_HALF_HEIGHT;
 
+const halfHeight = (l: LabelInput) => Math.max(LABEL_HALF_HEIGHT, (l.height ?? 0) / 2);
+
+/** Height a side needs to show its pills without overlap. */
+function sideHeight(group: readonly LabelInput[]): number {
+  return group.reduce((sum, l) => sum + 2 * halfHeight(l), 0) + LABEL_SPACE * Math.max(0, group.length - 1);
+}
+
+/**
+ * Pills go to the edge nearest their anchor. On a low stage (a phone) one side can hold fewer pills
+ * than that, so the label nearest the middle moves across while the other side has room for it.
+ */
+function assignSides(labels: readonly LabelInput[], width: number, height: number) {
+  const sides = {
+    left: labels.filter(l => l.anchor.x < width / 2),
+    right: labels.filter(l => l.anchor.x >= width / 2),
+  };
+  for (const [from, to] of [['left', 'right'], ['right', 'left']] as const) {
+    while (sides[from].length > 1 && sideHeight(sides[from]) > height) {
+      const nearest = sides[from].reduce((a, b) =>
+        Math.abs(b.anchor.x - width / 2) < Math.abs(a.anchor.x - width / 2) ? b : a,
+      );
+      if (sideHeight([...sides[to], nearest]) > height) break;
+      sides[from] = sides[from].filter(l => l !== nearest);
+      sides[to] = [...sides[to], nearest];
+    }
+  }
+  return sides;
+}
+
 export function layoutLabels(
   labels: readonly LabelInput[],
   width: number,
   height: number,
 ): LabelPlacement[] {
   const placements: LabelPlacement[] = [];
+  const sides = assignSides(labels, width, height);
   for (const side of ['left', 'right'] as const) {
-    const group = labels
-      .filter(l => (l.anchor.x < width / 2 ? 'left' : 'right') === side)
-      .sort((a, b) => a.anchor.y - b.anchor.y);
+    const group = [...sides[side]].sort((a, b) => a.anchor.y - b.anchor.y);
 
     // Spread pill centres so neighbours keep LABEL_MIN_GAP, staying inside the stage.
-    const half = group.map(l => Math.max(LABEL_HALF_HEIGHT, (l.height ?? 0) / 2));
+    const half = group.map(halfHeight);
     const maxY = half.map(h => Math.max(h, height - h));
     const gap = (i: number) => half[i - 1] + half[i] + LABEL_SPACE;
     const ys = group.map((l, i) => Math.min(maxY[i], Math.max(half[i], l.anchor.y)));

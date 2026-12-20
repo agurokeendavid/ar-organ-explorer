@@ -16,7 +16,7 @@ export function RobotNote({
   const styles = useStyles();
   return (
     <View style={styles.card}>
-      <Robot mood={mood} size={layout.tablet ? 78 : 60} />
+      <Robot mood={mood} size={layout.tablet ? 78 : layout.compact ? 48 : 60} />
       <View style={styles.text}>{children}</View>
     </View>
   );

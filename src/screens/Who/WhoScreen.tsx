@@ -94,10 +94,11 @@ const useStyles = themed(({ colors, layout }) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
       justifyContent: 'center',
-      gap: spacing[16],
+      gap: layout.compact ? spacing[12] : spacing[16],
     },
     card: {
-      width: layout.tablet ? 210 : 160,
+      // Two across on a 360 dp phone too.
+      width: layout.tablet ? 210 : layout.compact ? 148 : 160,
       minHeight: 172,
       alignItems: 'center',
       justifyContent: 'center',

@@ -52,7 +52,11 @@ export function Screen({
   const { colors, text, dark, layout } = useUi();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
-  const gutter = layout.tablet ? spacing[32] : spacing[18];
+  const gutter = layout.tablet
+    ? spacing[32]
+    : layout.compact
+    ? spacing[14]
+    : spacing[18];
   const band = group ? colors.groups[group] : null;
   const on = band ? band.on : colors.board.on;
   // Light status-bar icons on the board (wide windows always show it behind the status bar)
@@ -159,7 +163,13 @@ const useStyles = themed(({ colors, layout }) =>
     titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
     title: { flexShrink: 1 },
     fill: { flex: 1 },
-    content: { paddingTop: layout.tablet ? spacing[22] : spacing[16] },
+    content: {
+      paddingTop: layout.tablet
+        ? spacing[22]
+        : layout.compact || layout.short
+        ? spacing[12]
+        : spacing[16],
+    },
     centered: { flexGrow: 1, justifyContent: 'center' },
     column: { width: '100%', maxWidth: maxWidth.content, alignSelf: 'center' },
   }),

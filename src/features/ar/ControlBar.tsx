@@ -36,7 +36,7 @@ export function ControlBar({
   onToggleLabels,
   onReset,
 }: ControlBarProps) {
-  const { colors, text } = useUi();
+  const { colors, text, layout } = useUi();
   const styles = useStyles();
   const tone = colors.groups.model;
 
@@ -71,54 +71,70 @@ export function ControlBar({
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[text.bodyStrong, { color: ink(selected) }]}>
+            <Text
+              style={[
+                layout.compact || layout.short ? text.smallStrong : text.bodyStrong,
+                { color: ink(selected) },
+              ]}
+            >
               {t.label}
             </Text>
           </Pressable>
         );
       })}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={labelsVisible ? 'Hide labels' : 'Show labels'}
-        accessibilityState={{ selected: labelsVisible }}
-        onPress={onToggleLabels}
-        style={({ pressed }) => [
-          styles.button,
-          face(labelsVisible),
-          pressed && styles.pressed,
-        ]}
-      >
-        <Icon
-          name={labelsVisible ? 'label' : 'label-off'}
-          size={24}
-          color={ink(labelsVisible)}
-        />
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Reset"
-        onPress={onReset}
-        style={({ pressed }) => [
-          styles.button,
-          face(false),
-          pressed && styles.pressed,
-        ]}
-      >
-        <Icon name="restart-alt" size={24} color={ink(false)} />
-      </Pressable>
+      {/* Kept together, so large text never leaves one icon alone on a second row. */}
+      <View style={styles.icons}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={labelsVisible ? 'Hide labels' : 'Show labels'}
+          accessibilityState={{ selected: labelsVisible }}
+          onPress={onToggleLabels}
+          style={({ pressed }) => [
+            styles.button,
+            face(labelsVisible),
+            pressed && styles.pressed,
+          ]}
+        >
+          <Icon
+            name={labelsVisible ? 'label' : 'label-off'}
+            size={24}
+            color={ink(labelsVisible)}
+          />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Reset"
+          onPress={onReset}
+          style={({ pressed }) => [
+            styles.button,
+            face(false),
+            pressed && styles.pressed,
+          ]}
+        >
+          <Icon name="restart-alt" size={24} color={ink(false)} />
+        </Pressable>
+      </View>
     </View>
   );
 }
 
-const useStyles = themed(() =>
+const useStyles = themed(({ layout }) =>
   StyleSheet.create({
-    bar: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] },
+    bar: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: layout.compact || layout.short ? spacing[6] : spacing[8],
+    },
+    icons: {
+      flexDirection: 'row',
+      gap: layout.compact || layout.short ? spacing[6] : spacing[8],
+    },
     button: {
       minWidth: minTouch,
       minHeight: minTouch,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingHorizontal: spacing[8],
+      paddingHorizontal: layout.compact || layout.short ? spacing[4] : spacing[8],
       borderWidth: 2,
       borderRadius: radius.sm,
     },

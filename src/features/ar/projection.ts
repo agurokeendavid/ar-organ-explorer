@@ -23,6 +23,19 @@ export const VIEWER_CAMERA: ViewerCamera = {
   far: 10,
 };
 
+/** Stages lower than this (phones) bring the camera closer, so the model is not tiny. */
+const LOW_STAGE_DP = 360;
+const LOW_STAGE_DISTANCE = 0.3;
+/** Below this width ÷ height the model's width is what has to fit, so the camera backs off. */
+const NARROW_ASPECT = 0.85;
+
+/** The viewer's camera for a stage of this size (dp). */
+export function viewerCameraFor(width: number, height: number): ViewerCamera {
+  if (width <= 0 || height <= 0 || height >= LOW_STAGE_DP) return VIEWER_CAMERA;
+  const distance = LOW_STAGE_DISTANCE * Math.max(1, NARROW_ASPECT / (width / height));
+  return { ...VIEWER_CAMERA, distance };
+}
+
 export function tanHalfFovY(cam: ViewerCamera): number {
   return SENSOR_HEIGHT_MM / 2 / cam.focalLengthMm;
 }

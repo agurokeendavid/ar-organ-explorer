@@ -3,12 +3,12 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 
-let immersive = false;
+/** Screens asking for it. Counted, because `replace` mounts the new screen before the old leaves. */
+let requests = 0;
 const listeners = new Set<() => void>();
 
-function set(value: boolean) {
-  if (immersive === value) return;
-  immersive = value;
+function request(change: 1 | -1) {
+  requests += change;
   listeners.forEach(l => l());
 }
 
@@ -21,13 +21,14 @@ function subscribe(listener: () => void) {
 
 /** Shell: whether the focused screen is full-bleed. */
 export function useIsImmersive(): boolean {
-  return useSyncExternalStore(subscribe, () => immersive);
+  return useSyncExternalStore(subscribe, () => requests > 0);
 }
 
 /** Screen: hide the nav bar while `on` and this screen is mounted. */
 export function useImmersive(on: boolean): void {
   useEffect(() => {
-    set(on);
-    return () => set(false);
+    if (!on) return;
+    request(1);
+    return () => request(-1);
   }, [on]);
 }

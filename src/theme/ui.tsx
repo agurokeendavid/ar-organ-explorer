@@ -10,7 +10,7 @@ import { useWindowDimensions } from 'react-native';
 import { getSetting, setSetting } from '../data/repositories/settings';
 import { getLayout, Layout } from './layout';
 import { darkColors, lightColors, ThemeColors } from './tokens';
-import { phoneText, tabletText, TextStyles } from './typography';
+import { compactText, phoneText, tabletText, TextStyles } from './typography';
 
 export type Ui = {
   colors: ThemeColors;
@@ -38,7 +38,11 @@ export function UiProvider({ children }: { children: ReactNode }) {
       colors: dark ? darkColors : lightColors,
       dark,
       layout,
-      text: layout.tablet ? tabletText : phoneText,
+      text: layout.tablet
+        ? tabletText
+        : layout.compact
+        ? compactText
+        : phoneText,
       toggleDark,
     };
   }, [dark, width, height, fontScale, toggleDark]);

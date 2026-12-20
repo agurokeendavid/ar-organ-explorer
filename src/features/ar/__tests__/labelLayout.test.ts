@@ -75,4 +75,20 @@ describe('layoutLabels', () => {
       expect(p.pillY).toBeLessThanOrEqual(H - LABEL_HALF_HEIGHT);
     }
   });
+
+  it('moves a label across when a low stage cannot hold them all on one side', () => {
+    const low = 140;
+    const labels = [
+      { key: 'nose', anchor: { x: 181, y: 30 }, height: 34 },
+      { key: 'windpipe', anchor: { x: 182, y: 62 }, height: 58 },
+      { key: 'bronchi', anchor: { x: 184, y: 78 }, height: 34 },
+    ];
+    const out = layoutLabels(labels, W, low);
+    expect(out.map(p => p.side).sort()).toEqual(['left', 'right', 'right']);
+    for (const p of out) {
+      const half = Math.max(LABEL_HALF_HEIGHT, labels.find(l => l.key === p.key)!.height / 2);
+      expect(p.pillY - half).toBeGreaterThanOrEqual(0);
+      expect(p.pillY + half).toBeLessThanOrEqual(low);
+    }
+  });
 });

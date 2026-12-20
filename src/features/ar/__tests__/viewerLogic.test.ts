@@ -1,7 +1,7 @@
 import { content } from '../../../data/content';
 import { resolveLabels, visibleLabels } from '../labels';
 import { contentNodeName, glbNodeName, nodeAliases } from '../nodeAliases';
-import { metresPerDpAtOrigin, projectToStage, VIEWER_CAMERA } from '../projection';
+import { metresPerDpAtOrigin, projectToStage, VIEWER_CAMERA, viewerCameraFor } from '../projection';
 import {
   applyDrag,
   applyPinch,
@@ -188,5 +188,21 @@ describe('inspectReducer', () => {
     s = inspectReducer(s, { type: 'drag', dx: 100, dy: -20, metresPerDp: 0.001 });
     expect(s.transform.rotationY).toBe(0);
     expect(s.transform.userScale).toBeGreaterThan(1);
+  });
+});
+
+describe('viewerCameraFor', () => {
+  it('keeps the normal camera on tall stages and comes closer on low ones', () => {
+    expect(viewerCameraFor(600, 500)).toBe(VIEWER_CAMERA);
+    expect(viewerCameraFor(0, 0)).toBe(VIEWER_CAMERA);
+    expect(viewerCameraFor(326, 280).distance).toBeLessThan(VIEWER_CAMERA.distance);
+  });
+
+  it.each([[326, 280], [400, 250], [200, 340]])('fits the model in a %i×%i stage', (w, h) => {
+    const cam = viewerCameraFor(w, h);
+    const half = NORMALIZED_SIZE_M / 2;
+    const corner = projectToStage([half, half, 0], cam, w, h)!;
+    expect(corner.x).toBeLessThan(w);
+    expect(corner.y).toBeGreaterThan(0);
   });
 });

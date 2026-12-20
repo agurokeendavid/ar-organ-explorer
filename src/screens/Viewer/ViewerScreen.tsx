@@ -25,6 +25,7 @@ import {
   useTapGesture,
 } from 'react-native-gesture-handler';
 import { RootStackScreenProps } from '../../app/navigation/types';
+import { useImmersive } from '../../app/shell/immersive';
 import { RobotNote } from '../../components/RobotNote';
 import { Screen } from '../../components/Screen';
 import { getOrgan, getOrganView } from '../../data/content';
@@ -37,7 +38,7 @@ import { contentNodeName } from '../../features/ar/nodeAliases';
 import {
   metresPerDpAtOrigin,
   projectToStage,
-  VIEWER_CAMERA,
+  viewerCameraFor,
 } from '../../features/ar/projection';
 import {
   initialInspectState,
@@ -99,8 +100,10 @@ function Viewer({
   onBack: () => void;
 }) {
   const organ = getOrganView(getOrgan(organId)!, viewId);
-  const { colors, text } = useUi();
+  const { colors, text, layout } = useUi();
   const styles = useStyles();
+  // A phone on its side has no height to spare: the nav bar goes and Back leads out.
+  useImmersive(layout.short);
   const firstPart = organ.parts[0]?.name ?? '';
   const [state, dispatch] = useReducer(
     inspectReducer,
@@ -123,7 +126,11 @@ function Viewer({
   }, []);
 
   // --- gestures: one-finger drag uses the active tool, pinch always scales, tap picks ---
-  const metresPerDp = metresPerDpAtOrigin(VIEWER_CAMERA, stage.height);
+  const camera = useMemo(
+    () => viewerCameraFor(stage.width, stage.height),
+    [stage],
+  );
+  const metresPerDp = metresPerDpAtOrigin(camera, stage.height);
   const pan = usePanGesture({
     runOnJS: true,
     maxPointers: 1,
@@ -174,12 +181,7 @@ function Viewer({
         model.normScale,
         state.transform,
       );
-      const anchor = projectToStage(
-        world,
-        VIEWER_CAMERA,
-        stage.width,
-        stage.height,
-      );
+      const anchor = projectToStage(world, camera, stage.width, stage.height);
       if (!anchor) continue;
       if (
         anchor.x < 0 ||
@@ -199,6 +201,7 @@ function Viewer({
     model,
     organ,
     stage,
+    camera,
     state.labelsVisible,
     state.selectedPart,
     state.transform,
@@ -209,6 +212,24 @@ function Viewer({
     setStage({ width, height });
   };
 
+  const viewSwitch =
+    organ.views && viewId ? (
+      <ViewSwitch
+        views={organ.views}
+        selected={viewId}
+        onSelect={onViewChange}
+      />
+    ) : null;
+  const controls = (
+    <ControlBar
+      tool={state.tool}
+      labelsVisible={state.labelsVisible}
+      onToolChange={tool => dispatch({ type: 'setTool', tool })}
+      onToggleLabels={() => dispatch({ type: 'toggleLabels' })}
+      onReset={() => dispatch({ type: 'reset', firstPart })}
+    />
+  );
+
   return (
     <Screen
       title="3D Viewer"
@@ -216,12 +237,11 @@ function Viewer({
       group="model"
       onBack={onBack}
       fixed
+      standalone={layout.short}
     >
       <View style={styles.panes}>
         <View style={styles.stagePane}>
-          {organ.views && viewId ? (
-            <ViewSwitch views={organ.views} selected={viewId} onSelect={onViewChange} />
-          ) : null}
+          {layout.short ? null : viewSwitch}
           {/* The frame's border stays outside the measured stage, so labels line up. */}
           <View style={styles.frame}>
             <GestureDetector gesture={gesture}>
@@ -237,6 +257,7 @@ function Viewer({
                       source={source}
                       partNodes={partNodes}
                       transform={state.transform}
+                      camera={camera}
                       onLoaded={setModel}
                       pickRef={pickRef}
                       style={StyleSheet.absoluteFill}
@@ -259,7 +280,7 @@ function Viewer({
                   stageHeight={stage.height}
                   onSelect={selectPart}
                 />
-                {organ.modelCredit ? (
+                {organ.modelCredit && layout.tablet ? (
                   <Text
                     style={[text.credit, styles.credit]}
                     pointerEvents="none"
@@ -271,87 +292,91 @@ function Viewer({
             </GestureDetector>
           </View>
 
-          <ControlBar
-            tool={state.tool}
-            labelsVisible={state.labelsVisible}
-            onToolChange={tool => dispatch({ type: 'setTool', tool })}
-            onToggleLabels={() => dispatch({ type: 'toggleLabels' })}
-            onReset={() => dispatch({ type: 'reset', firstPart })}
-          />
+          {layout.short ? null : controls}
         </View>
 
-        <ScrollView style={styles.infoPane} contentContainerStyle={styles.info}>
-          {activePart ? (
-            <RobotNote mood="happy">
-              <Text style={[text.h3, { color: colors.text.primary }]}>
-                {activePart.name}
-              </Text>
-              <Text
-                style={[text.body, { color: colors.text.body }]}
-                accessibilityLiveRegion="polite"
-              >
-                {activePart.description}
-              </Text>
-            </RobotNote>
-          ) : null}
-
-          <View style={styles.parts}>
-            {organ.parts.map(part => {
-              const selected = part.name === activePart?.name;
-              return (
-                <Pressable
-                  key={part.name}
-                  onPress={() => selectPart(part.name)}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  style={({ pressed }) => [
-                    styles.part,
-                    selected && styles.partSelected,
-                    pressed && styles.pressed,
-                  ]}
+        <View style={styles.infoPane}>
+          {layout.short ? viewSwitch : null}
+          {layout.short ? controls : null}
+          <ScrollView style={styles.fill} contentContainerStyle={styles.info}>
+            {activePart ? (
+              <RobotNote mood="happy">
+                <Text style={[text.h3, { color: colors.text.primary }]}>
+                  {activePart.name}
+                </Text>
+                <Text
+                  style={[text.body, { color: colors.text.body }]}
+                  accessibilityLiveRegion="polite"
                 >
-                  <Text
-                    style={[
-                      text.bodyStrong,
-                      styles.partLabel,
-                      {
-                        color: selected
-                          ? colors.primary.on
-                          : colors.text.primary,
-                      },
+                  {activePart.description}
+                </Text>
+              </RobotNote>
+            ) : null}
+
+            <View style={styles.parts}>
+              {organ.parts.map(part => {
+                const selected = part.name === activePart?.name;
+                return (
+                  <Pressable
+                    key={part.name}
+                    onPress={() => selectPart(part.name)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    style={({ pressed }) => [
+                      styles.part,
+                      selected && styles.partSelected,
+                      pressed && styles.pressed,
                     ]}
                   >
-                    {part.name}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+                    <Text
+                      style={[
+                        text.bodyStrong,
+                        styles.partLabel,
+                        {
+                          color: selected
+                            ? colors.primary.on
+                            : colors.text.primary,
+                        },
+                      ]}
+                    >
+                      {part.name}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
 
-          <Text style={[text.body, { color: colors.text.body }]}>
-            {organ.blurb}
-          </Text>
-          <View style={styles.stats}>
-            {organ.stats.map((stat, index) => {
-              const tone =
-                colors.groups[index % 2 === 0 ? 'lessons' : 'progress'];
-              return (
-                <View
-                  key={stat.label}
-                  accessible
-                  style={[styles.stat, { backgroundColor: tone.solid }]}
-                >
-                  <Text style={[text.h2, { color: tone.on }]}>
-                    {stat.value}
-                  </Text>
-                  <Text style={[text.smallStrong, { color: tone.on }]}>
-                    {stat.label}
-                  </Text>
-                </View>
-              );
-            })}
-          </View>
-        </ScrollView>
+            <Text style={[text.body, { color: colors.text.body }]}>
+              {organ.blurb}
+            </Text>
+            <View style={styles.stats}>
+              {organ.stats.map((stat, index) => {
+                const tone =
+                  colors.groups[index % 2 === 0 ? 'lessons' : 'progress'];
+                return (
+                  <View
+                    key={stat.label}
+                    accessible
+                    style={[styles.stat, { backgroundColor: tone.solid }]}
+                  >
+                    <Text style={[text.h2, { color: tone.on }]}>
+                      {stat.value}
+                    </Text>
+                    <Text style={[text.smallStrong, { color: tone.on }]}>
+                      {stat.label}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+            {/* On a phone's small stage the credit would cover the labels. */}
+            {organ.modelCredit && !layout.tablet ? (
+              <Text style={[text.credit, { color: colors.text.muted }]}>
+                {organ.modelCredit}
+              </Text>
+            ) : null}
+          </ScrollView>
+        </View>
       </View>
     </Screen>
   );
@@ -392,9 +417,13 @@ const useStyles = themed(({ colors, layout }) =>
     panes: {
       flex: 1,
       flexDirection: layout.sideBySide ? 'row' : 'column',
-      gap: spacing[18],
+      gap: layout.tablet ? spacing[18] : spacing[12],
     },
-    stagePane: { flex: layout.sideBySide ? 1.15 : 1.25, gap: spacing[10] },
+    // Upright phones give the model most of the height; the text below scrolls.
+    stagePane: {
+      flex: layout.sideBySide ? 1.15 : layout.tablet ? 1.25 : 2.1,
+      gap: spacing[10],
+    },
     frame: {
       flex: 1,
       overflow: 'hidden',
@@ -419,7 +448,8 @@ const useStyles = themed(({ colors, layout }) =>
       bottom: spacing[8],
       color: colors.text.muted,
     },
-    infoPane: { flex: 1 },
+    fill: { flex: 1 },
+    infoPane: { flex: 1, gap: spacing[10] },
     info: { gap: spacing[14], paddingBottom: spacing[12] },
     parts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] },
     part: {

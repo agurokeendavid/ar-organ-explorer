@@ -16,7 +16,7 @@ import {
 } from 'react-native-filament';
 import type { BufferSource } from 'react-native-filament';
 import { glbNodeName } from '../nodeAliases';
-import { VIEWER_CAMERA } from '../projection';
+import type { ViewerCamera } from '../projection';
 import { ModelTransform, normalizationScale, Vec3 } from '../transform';
 
 export type LoadedModelInfo = {
@@ -37,24 +37,25 @@ export type OrganSceneProps = {
   /** content.json node names to resolve for labels. */
   partNodes: readonly string[];
   transform: ModelTransform;
+  /** Must be the camera the labels are projected with. */
+  camera: ViewerCamera;
   onLoaded: (info: LoadedModelInfo) => void;
   pickRef: MutableRefObject<PickFn | null>;
   style?: ViewStyle;
 };
 
-const CAMERA_POSITION: Vec3 = [0, 0, VIEWER_CAMERA.distance];
 const CAMERA_TARGET: Vec3 = [0, 0, 0];
 
-export function OrganScene({ style, ...modelProps }: OrganSceneProps) {
+export function OrganScene({ style, camera, ...modelProps }: OrganSceneProps) {
   return (
     <FilamentScene>
       <FilamentView style={style} enableTransparentRendering>
         <Camera
-          cameraPosition={CAMERA_POSITION}
+          cameraPosition={[0, 0, camera.distance]}
           cameraTarget={CAMERA_TARGET}
-          focalLengthInMillimeters={VIEWER_CAMERA.focalLengthMm}
-          near={VIEWER_CAMERA.near}
-          far={VIEWER_CAMERA.far}
+          focalLengthInMillimeters={camera.focalLengthMm}
+          near={camera.near}
+          far={camera.far}
         />
         <DefaultLight />
         <OrganModel {...modelProps} />
@@ -70,7 +71,7 @@ function OrganModel({
   transform,
   onLoaded,
   pickRef,
-}: Omit<OrganSceneProps, 'style'>) {
+}: Omit<OrganSceneProps, 'style' | 'camera'>) {
   const { transformManager, nameComponentManager, view } = useFilamentContext();
   const model = useModel(source);
   // useModel returns a fresh object every render; key on the asset, which is stable once loaded.

@@ -258,6 +258,8 @@ export function raised(color: string, size: number) {
 /** Window-size breakpoints (dp). `wide` also needs some height, so a phone in landscape
  * keeps the phone layout. */
 export const breakpoints = {
+  /** Narrower phones (360 dp wide is common on 1080 px screens): smaller type and gutters. */
+  compact: 400,
   twoColumns: 700,
   tablet: 600,
   wide: 840,

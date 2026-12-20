@@ -73,6 +73,16 @@ describe('getLayout', () => {
     });
   });
 
+  it.each([
+    ['Huawei P30 lite, 1080×2312 px at 480 dpi', 360, 770, true],
+    ['vivo V50 Lite, 1080×2392 px at 480 dpi', 360, 797, true],
+    ['412 dp phone', 412, 892, false],
+    ['360 dp phone on its side', 770, 360, false],
+    ['600 dp tablet', 600, 960, false],
+  ])('compact: %s', (_name, width, height, compact) => {
+    expect(getLayout(width, height)).toMatchObject({ compact });
+  });
+
   it('marks only short landscape windows as short', () => {
     expect(getLayout(892, 412)).toMatchObject({ short: true });
     expect(getLayout(412, 892)).toMatchObject({ short: false });

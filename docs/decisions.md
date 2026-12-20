@@ -405,3 +405,16 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Light:** ambient 260 plus Viro's default spot of 1000 washed the colours out. Now 100 and 60.
 - **Not confirmed on a phone.** If it still looks wrong on an ARCore device, get a screenshot, the
   device model and the distance to the card.
+
+## Narrow phones (2026-12-21)
+
+- **Report:** AR, the 3D viewer and the app in general did not fit a Huawei P30 lite and a vivo V50 Lite.
+  Both are 1080 px wide, about 360 dp; the phone layout was drawn for 412 dp. Reproduced on an
+  emulator set to 1080×2312 at 480 dpi with 1.3× text: the 3D stage was about 135 dp high with a label cut off.
+- **Fix:** a `compact` layout tier (`src/theme/layout.ts`), chosen from the window size, never the
+  device name, plus new viewer and AR panel layouts for phones (docs/02-screens.md §6, §8).
+- **AR support is separate from layout.** Google's ARCore list (developers.google.com/ar/devices, read
+  2026-12-21) has no P30 lite, and only the 5G V50 Lite. Phones not on it get the 3D viewer instead.
+- **Checked** on the emulator; the AR layout with a stand-in for the camera. Not yet on either phone.
+- **Home labels (owner):** "Organized Lessons" is now "Lesson Outline"; "Lesson Discussions and
+  Activities" is now "Discussions and Activities".
