@@ -2,15 +2,40 @@
 
 | | |
 | --- | --- |
-| **Status** | **Blocked: teacher approval required before pupils see it.** The topic is built (lesson, quiz, model, picture, tutor answers, tests) but **hidden from pupils**. Also pending: science/clinical review, the female 3D view (no freely licensed mesh yet) and physical-device checks (see [Open items](#open-items-and-blockers)) |
-| Phase / runtime ID | C6 · `reproductive` (new topic) · content version `reproductive:c6`, held in `pendingApproval` (**not** in `contentVersion`, so not published) |
+| **Status** | **Published 2026-12-21**, with male and female 3D models and two AR cards. Pending: science/clinical review and physical-device checks (see [Open items](#open-items-and-blockers)) |
+| Phase / runtime ID | C6 · `reproductive` (new topic) · content version `reproductive:c6` |
 | Source | `docs/AR CONTENTS/Reproductive System.docx` (local, git-ignored) |
 | Topic brief | [content-topics/06-reproductive.md](../content-topics/06-reproductive.md) |
 | Pilot build | **None built for C6** (the owner asked for no installable APK unless requested). Testing used temporary x86_64 release builds on emulators only. Latest pilot remains `1.3-c2-respiratory` (versionCode 5) |
 | Started | 2026-12-12, on the owner's go-ahead to start C6 (C1–C5 device and reviewer checks stay open) |
-| Teacher approval to show pupils | _Pending_. Until then the topic stays hidden (below) |
+| Teacher approval to show pupils | Relayed by the owner on 2026-12-21 ("the teacher wants a reproductive for both male and female"). No written approval on file |
 | Science / clinical reviewer | _Not yet assigned; approval and date pending_ |
 | Owner approval to start the next task (videos) | _Pending_ |
+
+## Update 2026-12-21: published, with male and female models
+
+This section replaces anything below that says the topic is hidden, male-only or without a card;
+those parts record the 2026-12-12 build.
+
+| What | Now |
+| --- | --- |
+| Visibility | In `contentVersion`: Lessons, Home, Progress, AI Tutor, badges ("Reproductive Expert", and "Full Explorer" now that six topics are out) |
+| Lesson pictures | Section 1 male, section 2 female, each with its credit and **Open 3D viewer**; sections 3–4 have none |
+| 3D viewer | **Male / Female** switch above the stage |
+| AR cards | Male and Female, seven cards in the PDF. Each opens its own model |
+
+**Female model** — `assets/models/reproductive-system-female.glb`
+
+| | |
+| --- | --- |
+| Source | HuBMAP Human Reference Atlas 3D reference organs, Visible Human Female: uterus v1.2, ovaries v1.3, fallopian tubes v1.2 (https://humanatlas.io/3d-reference-library) |
+| Licence and credit | **CC BY 4.0**; shown as "3D model: adapted from HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0" |
+| Build | `node scripts/build-hra-female-model.mjs <folder>` (download list in the script), then `node scripts/build-model-meta.mjs` |
+| Size | 32,582 triangles, 597 KB |
+| Labelled nodes | `ovaries`, `fallopian_tubes`, `uterus`, `cervix` |
+| Known gap | No vagina mesh in the atlas, only its upper end at the cervix (`cervicovaginal_junction`, unlabelled). "Vagina" has a chip and description but no label |
+
+The part descriptions are the lesson's Remember lines. **Anatomy sign-off: pending.**
 
 ## Competency and objectives (from the source)
 
@@ -21,7 +46,7 @@ Learning objectives (module, verbatim) and where they are covered:
 
 1. Identify the major parts of the male reproductive system. → section 1, the 3D model, Q1
 2. Describe the basic functions of the major male reproductive organs. → section 1, Q1
-3. Identify the major parts of the female reproductive system. → section 2, Q2 (no 3D model: open item 4)
+3. Identify the major parts of the female reproductive system. → section 2, the female 3D model, Q2
 4. Describe the basic functions of the major female reproductive organs. → section 2, Q2
 5. Explain how the male and female reproductive systems work together in human reproduction. → section 3, Q3, Q4
 6. Recognize the importance of personal hygiene and proper care of the reproductive system. → section 4, Q5
@@ -310,7 +335,7 @@ Figure: none shipped (see Illustrations).
 
 #### Section 2 of 4 — Major Parts of the Female Reproductive System
 
-*Source:* Reproductive System.docx › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified. No 3D model of the female organs (BodyParts3D has none; open item).
+*Source:* Reproductive System.docx › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified.
 
 > The female reproductive system is made up of organs that produce egg cells, support fertilization, and provide a place for a baby to develop during pregnancy.
 >
@@ -374,6 +399,8 @@ Figure: none shipped (see Illustrations).
 > Remember: The vagina connects the cervix to the outside of the body and serves as the birth canal.
 
 Keyword card: none (no matching source box).
+
+Shows an **Open 3D viewer** button.
 
 Figure: none shipped (see Illustrations).
 
@@ -607,7 +634,7 @@ Correct: **C** (index 2). Explanation (`why`, always shown): Proper hygiene and 
 
 <!-- END GENERATED CONTENT -->
 
-### AI Tutor answers (saved, offline; hidden until the topic is approved)
+### AI Tutor answers (saved, offline)
 
 | Question (app copy) | Answer (verbatim) | Source |
 | --- | --- | --- |
@@ -775,26 +802,26 @@ checked: TalkBack, dark mode for this topic, a physical device, AR (no card).
 
 ## Owner test walkthrough
 
-There is nothing for pupils to see in C6. To review the hidden topic, ask for a preview build
-(made locally with `TEACHER_APPROVED = True`, not committed), or read this document. Please send
-the teacher's decision on open items 3, 5 and 6, and their approval or changes.
+Lessons → Reproductive system: open sections 1 and 2, **Open 3D viewer** on each, and switch
+Male / Female. With an ARCore phone, scan both cards. Please send the teacher's decision on open
+items 3 and 5.
 
 ## Open items and blockers
 
 | # | Item | Type | Owner / next step |
 | --- | --- | --- | --- |
-| 1 | **Teacher approval to show the topic to pupils** (grade fit; wording of fertilization, puberty and menstruation; quiz choice; catalog order) | **Blocked: teacher approval required** | Teacher reviewer, then the one-line publish step above |
+| 1 | ~~Teacher approval to show the topic to pupils~~ **Relayed by the owner 2026-12-21** | Done | Keep a written approval if the school needs one |
 | 2 | **Science/clinical review** of the lesson excerpts, part descriptions, quiz selection and model | **Blocked: reviewer not designated** | Client to name the reviewer |
 | 3 | **Flow of Human Reproduction transcribed from a picture**: check the 6 lines against `word/media/image20.jpeg`; confirm the "Important:" box placement | Pending | Reviewer / content author |
-| 4 | **Female 3D view missing.** BodyParts3D has no female reproductive organs (and no sperm duct or scrotum). The brief asks for two clinical views. Needs a freely licensed isolated female mesh (ovaries, fallopian tubes, uterus, cervix, vagina) or a teacher-supplied model, plus a view chooser in the shared viewer. A lead to check: a CC BY "Female reproductive organs" model on AnatomyTOOL.org (its page returned 404 on 2026-12-12); also check Z-Anatomy (CC BY-SA 4.0) | **Blocked: asset** | Owner / teacher to supply or approve a source |
-| 5 | **Model suitability (teacher judgement):** isolated male organs including the penis; a male-only model for a topic about both sexes; skin-like colours; default front view puts the penis in front (a side default view would read more like a clinical diagram, but needs a shared viewer option) | Teacher decision | Teacher; then adjust colours, pose or scope |
+| 4 | ~~Female 3D view missing~~ **Done 2026-12-21** (Human Reference Atlas). No vagina, sperm duct or scrotum mesh, so those have no label | Done | Reviewer to check the model |
+| 5 | **Model suitability (teacher judgement):** isolated male organs including the penis; skin-like colours; default front view puts the penis in front (a side default view would read more like a clinical diagram, but needs a shared viewer option) | Teacher decision | Teacher; then adjust colours, pose or scope |
 | 6 | ~~Tablet lesson side pane showed the male model beside every section~~ **Done** (follow-up): Reproductive shows the picture pane only beside section 1; other topics unchanged | Done | — |
 | 7 | DOCX figures not shipped: rights unknown, and several show cartoon children; the brief asks for teacher-reviewed clinical diagrams for both sets of structures | Pending rights / teacher decision | Client to supply cleared clinical diagrams |
 | 8 | Source issues: "2. Scrotum" lettering; "glands" vs "organs"; items 2, 8, 19, 20 feedback problems (see above) | For the content author | Fix in the DOCX |
 | 9 | ~~Shared UI (C5 items 10–11)~~ **Fixed 2026-12-20**, see C5 | Done | — |
 | 10 | Tutor matcher: the singular "testis" does not match "What do the testes do?" | Tutor, shared | Matcher plural rule, if wanted |
 | 11 | ~~"Full Explorer" counts the hidden Brain and Kidneys, so it can't be earned~~ **Fixed 2026-12-20**: it counts published topics only, and stays hidden until six are published, so it appears when Reproductive is approved | Done | — |
-| 12 | AR card for Reproductive: none while hidden; render ready | After approval | Developer, on approval |
+| 12 | ~~AR card for Reproductive~~ **Done 2026-12-21**: male and female cards; print page 2 of the PDF | Done | School prints them |
 | 13 | Physical device run, TalkBack, physical tablet | Blocked: no device | As for C1–C5 |
 | 14 | No pilot APK for C6 | By owner request | Build on request |
 | 15 | Owner OK before the next task (videos, then interactive games) | **Waiting** | Owner |

@@ -13,23 +13,28 @@ Nothing in AR uses the network.
 ```
 ViroARSceneNavigator                          (src/features/ar/viro/OrganARView.tsx)
 └─ ViroARScene (onTrackingUpdated)
-   ├─ ViroAmbientLight  intensity 260
-   ├─ ViroSpotLight     direction [0,-1,-0.2], castsShadow
-   ├─ card mode:  ViroARImageMarker target "card_<organ>"   ← ARCore Augmented Images
+   ├─ ViroAmbientLight  AR_AMBIENT_INTENSITY (100)
+   ├─ ViroSpotLight     AR_SPOT_INTENSITY (60), direction [0,-1,-0.2], castsShadow
+   ├─ card mode:  ViroARImageMarker target "card_<organ>" or "card_<organ>_<view>"   ← ARCore Augmented Images
    │   └─ organ model
    └─ table mode: ViroNode at the centre-ray hit point, facing the camera
        └─ organ model
-organ model = ViroNode (pose: arModelPose) ⊃ ViroQuad shadow receiver, Viro3DObject (GLB),
-              one empty ViroNode per visible label (projected to the RN LabelOverlay)
+organ model = ViroQuad shadow receiver + ViroNode (position + tilt) ⊃ ViroNode (yaw + scale) ⊃
+              Viro3DObject (GLB), one empty ViroNode per visible label (projected to the RN LabelOverlay)
 ```
 
 Rules:
 - One anchor per session. Changing tool, labels or selected part must not re-anchor the model.
-- Normalize scale on load: fit the model's bounding box to ~0.18 m on its longest axis, then
-  apply user scale on top. This is what keeps the UI independent of model geometry. In AR the box
+- Normalize scale on load: fit the model's bounding box to ~0.18 m (table) or 0.13 m (80 mm card)
+  on its longest axis, then apply user scale on top. This is what keeps the UI independent of model geometry. In AR the box
   and node origins come from `src/features/ar/modelMeta.json` (`scripts/build-model-meta.mjs`).
 - Cap user scale to 0.5×–3× of the normalized size; cap rotation to the Y axis for `rotate`
   (free-axis rotation confuses this age group).
+- On a card the model leans back 70° so its front faces the pupil looking down at the card; on a
+  table it stands upright. Viro's PBR lights are in lumens-like units: more than about 100 ambient
+  plus 60 spot washes the colours out. Both are in `arModel.ts` (docs/decisions.md → "AR card view fix").
+- An organ may have several models (`views`, e.g. male and female). A card opens its own view; on a
+  table and in the 3D viewer a switch picks it.
 - Card first, table as a fallback (owner, 2026-12-10). Printed cards: `docs/ar-cards/`, made by
   `scripts/build-ar-cards.mjs`; each card image is also the tracked target
   (`assets/ar-cards/card_<organ>.png`, 80 mm wide). Make a card only from a final model.

@@ -54,13 +54,13 @@ export function wrapAngle(radians: number): number {
 }
 
 /**
- * Scale factor that fits a bounding box's longest axis to NORMALIZED_SIZE_M.
+ * Scale factor that fits a bounding box's longest axis to `sizeM` (NORMALIZED_SIZE_M by default).
  * `halfExtent` is the AABB half-size in model units. Degenerate boxes return 1.
  */
-export function normalizationScale(halfExtent: Vec3): number {
+export function normalizationScale(halfExtent: Vec3, sizeM: number = NORMALIZED_SIZE_M): number {
   const longest = Math.max(halfExtent[0], halfExtent[1], halfExtent[2]) * 2;
   if (!Number.isFinite(longest) || longest <= 0) return 1;
-  return NORMALIZED_SIZE_M / longest;
+  return sizeM / longest;
 }
 
 /** Applies a one-finger drag (dp) for the active tool. */

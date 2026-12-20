@@ -308,6 +308,50 @@
       ]
     }
   },
+  "reproductive-system-female.glb": {
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "halfExtent": [
+      0.063703,
+      0.041478,
+      0.031446
+    ],
+    "nodes": {
+      "cervicovaginal_junction": [
+        0.005422,
+        -0.034465,
+        -0.008096
+      ],
+      "cervix": [
+        0.003504,
+        -0.025889,
+        -0.002967
+      ],
+      "fallopian_tubes": [
+        0.036326,
+        0.000455,
+        0.021027
+      ],
+      "ovaries": [
+        -0.057974,
+        0.013042,
+        0.01837
+      ],
+      "reproductive_female": [
+        0,
+        0,
+        0
+      ],
+      "uterus": [
+        -0.000238,
+        -0.002339,
+        0.031446
+      ]
+    }
+  },
   "reproductive-system.glb": {
     "center": [
       0,

@@ -1,6 +1,6 @@
 // C6 Reproductive model (runtime id `reproductive`). Nodes must match data/content.json →
-// organs[reproductive].parts[].node. HIDDEN from pupils until a teacher approves the topic
-// (docs/decisions.md → "C6 Reproductive stays hidden until a teacher approves").
+// organs[reproductive].parts[].node. This is the male view; the female
+// view is built by scripts/build-hra-female-model.mjs.
 //
 // Everything comes from BodyParts3D 4.0 ('is_a' OBJ set, the same release and frame as the
 // part_of set; see muscular.mjs). File ids are from isa_element_parts.txt, chosen one by one, so
@@ -9,8 +9,7 @@
 // Scope: the MALE structures only, as isolated organs (no body, skin, bones or hair). BodyParts3D
 // is built from one adult male and has no female reproductive organs, no sperm duct (vas
 // deferens) and no scrotum mesh, so:
-// - the female view the brief asks for is blocked until a freely licensed female mesh or a
-//   teacher-supplied model is available (docs/content-delivery/06-reproductive.md);
+// - the female view comes from another source (docs/content-delivery/06-reproductive.md);
 // - "Sperm Duct (Vas Deferens)" and "Scrotum" have no node and no label.
 // Labelled: testes, epididymis, urethra, penis, seminal vesicles, prostate gland (the source's
 // part terms, Reproductive System.docx). Left out on purpose: the dorsal arteries and veins of the

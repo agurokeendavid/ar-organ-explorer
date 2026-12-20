@@ -615,12 +615,13 @@ screenshots (power + volume down). A screen recording of the AR part helps most.
 
 ### Checklist for a real ARCore phone or tablet
 
-Install `dist/ar-organ-explorer-1.5-app-icon.apk` as described above, with the card printed and
+Install the newest APK in `dist/` (the AR card view fix of 2026-12-21 needs a build after 1.5) as described above, with the card printed and
 airplane mode on.
 
 1. AR & 3D → Camera access → Allow camera. The camera opens full screen, the nav bar hides.
-2. Point at the Circulatory card on a table: the heart appears standing on the card within a few
-   seconds, about card-sized, its front towards you. AR beginner pops up (first time per pupil).
+2. Point at the Circulatory card on a table: the heart appears on the card within a few
+   seconds, a bit larger than the card, leaning back with its front towards you, in normal colours
+   (not white). Try every card; the two Reproductive cards open the male and the female model. AR beginner pops up (first time per pupil).
 3. Labels: up to three pills whose lines end on the right chambers/vessels. If every line is off by
    the same factor (about 2–3×), Viro's `project()` answers in dp, not pixels: remove the
    `PixelRatio` division in `OrganARView.tsx`.

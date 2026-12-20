@@ -12,7 +12,7 @@ export type RootStackParamList = {
   Lesson: { organId: OrganId; sectionIndex?: number };
   Activity: { organId: OrganId; activityId: string };
   ARScan: { organId: OrganId };
-  Viewer: { organId: OrganId; partName?: string };
+  Viewer: { organId: OrganId; partName?: string; view?: string };
   Quiz: { organId: OrganId };
   Results: {
     organId: OrganId;

@@ -460,6 +460,49 @@
           "node": "prostate_gland",
           "source": "Reproductive System.docx › Other Important Male Reproductive Glands › 2. Prostate Gland, its sentence. Label: the heading's term in lower case"
         }
+      ],
+      "views": [
+        {
+          "id": "male",
+          "label": "Male"
+        },
+        {
+          "id": "female",
+          "label": "Female",
+          "model": "reproductive-system-female.glb",
+          "modelCredit": "3D model: adapted from HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0",
+          "parts": [
+            {
+              "name": "Ovaries",
+              "description": "The ovaries produce egg cells and female reproductive hormones.",
+              "node": "ovaries",
+              "source": "Reproductive System.docx › Major Parts of the Female Reproductive System › A. Ovaries, Remember line"
+            },
+            {
+              "name": "Fallopian tubes",
+              "description": "The fallopian tubes transport egg cells toward the uterus and are the usual site of fertilization.",
+              "node": "fallopian_tubes",
+              "source": "Reproductive System.docx › Major Parts of the Female Reproductive System › B. Fallopian Tubes (Oviducts), Remember line"
+            },
+            {
+              "name": "Uterus",
+              "description": "The uterus is where a baby develops during pregnancy.",
+              "node": "uterus",
+              "source": "Reproductive System.docx › Major Parts of the Female Reproductive System › C. Uterus, Remember line"
+            },
+            {
+              "name": "Cervix",
+              "description": "The cervix is the lower opening of the uterus that connects it to the vagina.",
+              "node": "cervix",
+              "source": "Reproductive System.docx › Major Parts of the Female Reproductive System › D. Cervix, Remember line"
+            },
+            {
+              "name": "Vagina",
+              "description": "The vagina connects the cervix to the outside of the body and serves as the birth canal.",
+              "source": "Reproductive System.docx › Major Parts of the Female Reproductive System › E. Vagina, Remember line"
+            }
+          ]
+        }
       ]
     }
   ],
@@ -659,7 +702,9 @@
         "keyword": "",
         "definition": "",
         "figure": "",
-        "source": "Reproductive System.docx › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified. No 3D model of the female organs (BodyParts3D has none; open item)."
+        "source": "Reproductive System.docx › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified.",
+        "showModel": true,
+        "modelView": "female"
       },
       {
         "title": "How the Male and Female Reproductive Systems Work Together?",
@@ -1450,43 +1495,43 @@
       "q": "What is the reproductive system?",
       "a": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › Introduction, paragraph 3 (lesson section 1). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › Introduction, paragraph 3 (lesson section 1). Question wording is app copy pending teacher review."
     },
     {
       "q": "What do the testes do?",
       "a": "The testes produce sperm cells and the hormone testosterone.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › A. Testes (Testicles), Remember line (lesson section 1). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › A. Testes (Testicles), Remember line (lesson section 1). Question wording is app copy pending teacher review."
     },
     {
       "q": "What do the ovaries do?",
       "a": "The ovaries produce egg cells and female reproductive hormones.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › A. Ovaries, Remember line (lesson section 2). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › A. Ovaries, Remember line (lesson section 2). Question wording is app copy pending teacher review."
     },
     {
       "q": "What is fertilization?",
       "a": "Fertilization is the process in which a sperm cell joins with an egg cell.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › B. Fertilization, paragraph 1 (lesson section 3). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › B. Fertilization, paragraph 1 (lesson section 3). Question wording is app copy pending teacher review."
     },
     {
       "q": "What is puberty?",
       "a": "Puberty is the stage when a child's body begins to change and develop into an adult body. These changes happen because of hormones produced by the body.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › Changes in the Reproductive System During Puberty, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › Changes in the Reproductive System During Puberty, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review."
     },
     {
       "q": "What is menstruation?",
       "a": "Menstruation, commonly called a period, is a natural process that happens as part of the female reproductive cycle.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › C. Menstruation, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › C. Menstruation, paragraph 1 (lesson section 4). Question wording is app copy pending teacher review."
     },
     {
       "q": "How can I keep my reproductive system healthy?",
       "a": "By practicing proper personal hygiene, eating nutritious foods, exercising regularly, getting enough sleep, and respecting personal boundaries, we can help maintain a healthy reproductive system.",
       "organId": "reproductive",
-      "source": "Reproductive System.docx › Summary of the Lesson, bullet 4 (lesson section 4). Question wording is app copy pending teacher review. Hidden until the topic is approved."
+      "source": "Reproductive System.docx › Summary of the Lesson, bullet 4 (lesson section 4). Question wording is app copy pending teacher review."
     }
   ],
   "badges": {
@@ -1680,10 +1725,10 @@
     "lungs": "c2",
     "digestive": "c3",
     "skeleton": "c4",
-    "muscular": "c5"
+    "muscular": "c5",
+    "reproductive": "c6"
   },
   "pendingApproval": {
-    "$note": "Topics built but hidden from pupils until a teacher approves them. To publish, move the entry into contentVersion (docs/decisions.md).",
-    "reproductive": "c6"
+    "$note": "Topics built but hidden from pupils until a teacher approves them. To publish, move the entry into contentVersion (docs/decisions.md)."
   }
 }

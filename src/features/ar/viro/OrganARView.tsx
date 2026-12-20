@@ -7,7 +7,8 @@
 //    ├─ ViroAmbientLight, ViroSpotLight (casts the shadow)
 //    ├─ card mode:  ViroARImageMarker per printed card → organ model on the card
 //    └─ table mode: ViroNode at the hit-test point under the reticle → organ model
-//       organ model = ViroNode (pose from arModelPose) ⊃ Viro3DObject, shadow quad, label nodes
+//       organ model = shadow quad + ViroNode (position, tilt) ⊃ ViroNode (turn, scale) ⊃
+//                     Viro3DObject, label nodes (pose from arModelPose)
 //
 // One anchor per session: the card or table pose is set once; tool, label and part changes only
 // change the inner node's transform, never the anchor.
@@ -34,7 +35,16 @@ import {
   ViroSpotLight,
 } from '@reactvision/react-viro';
 import { AR_CARDS, CARD_WIDTH_M, isCardInView } from '../arCards';
-import { arModelPose, getModelMeta, isInFront, pickPlacementHit, yawFacingCamera, type HitResult } from '../arModel';
+import {
+  AR_AMBIENT_INTENSITY,
+  AR_SPOT_INTENSITY,
+  arModelPose,
+  getModelMeta,
+  isInFront,
+  pickPlacementHit,
+  yawFacingCamera,
+  type HitResult,
+} from '../arModel';
 import type { ResolvedLabel } from '../labels';
 import { getModelSource } from '../modelAssets';
 import { cameraTrackingFromViro, type CameraTracking, type ScanMode } from '../scanState';
@@ -60,8 +70,8 @@ export type OrganARViewApi = {
 
 export type OrganARViewProps = {
   mode: ScanMode;
-  /** Organ to draw once anchored. */
-  organId: string | null;
+  /** Card mode: tracking target of the card the model stands on. */
+  cardTarget: string | null;
   modelFile: string | null;
   modelVisible: boolean;
   transform: ModelTransform;
@@ -105,7 +115,7 @@ type CameraOrientation = { position: Vec3; forward: Vec3 };
 
 function OrganScene({ arSceneNavigator }: { arSceneNavigator: NavigatorApi }) {
   const props = useContext(SceneProps)!;
-  const { mode, organId, apiRef, onSurface, onTracking } = props;
+  const { mode, cardTarget, apiRef, onSurface, onTracking } = props;
   const sceneRef = useRef<ViroARScene>(null);
   const lastHit = useRef<{ position: Vec3; yaw: number } | null>(null);
   const [tablePose, setTablePose] = useState<{ position: Vec3; yaw: number } | null>(null);
@@ -164,9 +174,10 @@ function OrganScene({ arSceneNavigator }: { arSceneNavigator: NavigatorApi }) {
       ref={sceneRef}
       onTrackingUpdated={(state: number, reason: number) => onTracking(cameraTrackingFromViro(state, reason))}
     >
-      <ViroAmbientLight color={props.lightColor} intensity={260} />
+      <ViroAmbientLight color={props.lightColor} intensity={AR_AMBIENT_INTENSITY} />
       <ViroSpotLight
         color={props.lightColor}
+        intensity={AR_SPOT_INTENSITY}
         position={[0, 2, 0.4]}
         direction={[0, -1, -0.2]}
         innerAngle={10}
@@ -188,15 +199,15 @@ function OrganScene({ arSceneNavigator }: { arSceneNavigator: NavigatorApi }) {
               onAnchorUpdated={(a: { trackingMethod?: string }) => props.onCard(card.target, isCardInView(a?.trackingMethod))}
               onAnchorRemoved={() => props.onCard(card.target, false)}
             >
-              {organId === card.organId ? (
-                <OrganModel sceneNavigator={arSceneNavigator} sceneRef={sceneRef} />
+              {cardTarget === card.target ? (
+                <OrganModel key={props.modelFile} sceneNavigator={arSceneNavigator} sceneRef={sceneRef} />
               ) : null}
             </ViroARImageMarker>
           ))
         : null}
       {mode === 'table' && tablePose ? (
         <ViroNode position={tablePose.position} rotation={[0, tablePose.yaw, 0]}>
-          <OrganModel sceneNavigator={arSceneNavigator} sceneRef={sceneRef} />
+          <OrganModel key={props.modelFile} sceneNavigator={arSceneNavigator} sceneRef={sceneRef} />
         </ViroNode>
       ) : null}
     </ViroARScene>
@@ -211,7 +222,7 @@ function OrganModel({
   sceneRef: MutableRefObject<ViroARScene | null>;
 }): ReactNode {
   const props = useContext(SceneProps)!;
-  const { modelFile, modelVisible, transform, labels, onLabels, onModelError } = props;
+  const { mode, modelFile, modelVisible, transform, labels, onLabels, onModelError } = props;
   const meta = modelFile ? getModelMeta(modelFile) : undefined;
   const source = modelFile ? getModelSource(modelFile) : undefined;
   const labelNodes = useRef<Record<string, ViroNode | null>>({});
@@ -261,31 +272,33 @@ function OrganModel({
   }, [modelVisible, labels, onLabels, sceneNavigator, sceneRef]);
 
   if (!meta || source == null) return null;
-  const pose = arModelPose(meta, transform);
+  const pose = arModelPose(meta, transform, mode);
   return (
     <ViroNode visible={modelVisible}>
       {/* Shadow on the card or table, under the model. */}
       <ViroQuad rotation={[-90, 0, 0]} width={0.4} height={0.4} arShadowReceiver />
-      <ViroNode position={pose.position} rotation={pose.rotation} scale={pose.scale}>
-        <Viro3DObject
-          source={source}
-          type="GLB"
-          position={pose.innerPosition}
-          onError={onModelError}
-        />
-        {labels.map(label => (
-          <ViroNode
-            key={label.partName}
-            ref={(node: ViroNode | null) => {
-              labelNodes.current[label.partName] = node;
-            }}
-            position={[
-              label.modelPosition[0] + pose.innerPosition[0],
-              label.modelPosition[1] + pose.innerPosition[1],
-              label.modelPosition[2] + pose.innerPosition[2],
-            ]}
+      <ViroNode position={pose.position} rotation={pose.tilt}>
+        <ViroNode rotation={pose.rotation} scale={pose.scale}>
+          <Viro3DObject
+            source={source}
+            type="GLB"
+            position={pose.innerPosition}
+            onError={onModelError}
           />
-        ))}
+          {labels.map(label => (
+            <ViroNode
+              key={label.partName}
+              ref={(node: ViroNode | null) => {
+                labelNodes.current[label.partName] = node;
+              }}
+              position={[
+                label.modelPosition[0] + pose.innerPosition[0],
+                label.modelPosition[1] + pose.innerPosition[1],
+                label.modelPosition[2] + pose.innerPosition[2],
+              ]}
+            />
+          ))}
+        </ViroNode>
       </ViroNode>
     </ViroNode>
   );

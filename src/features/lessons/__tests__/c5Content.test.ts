@@ -40,6 +40,7 @@ describe('C5 muscular content', () => {
       'digestive',
       'skeleton',
       'muscular',
+      'reproductive',
     ]);
     expect(getQuestionSetVersion('muscular')).toBe('muscular:c5');
   });

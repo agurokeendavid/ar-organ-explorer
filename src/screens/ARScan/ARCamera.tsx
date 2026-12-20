@@ -30,10 +30,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useImmersive } from '../../app/shell/immersive';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { getOrgan, getPublishedOrgans } from '../../data/content';
+import { getOrgan, getOrganView, getPublishedOrgans } from '../../data/content';
 import { cardForTarget } from '../../features/ar/arCards';
 import { arLabels, AR_METRES_PER_DP, getModelMeta } from '../../features/ar/arModel';
 import { ControlBar } from '../../features/ar/ControlBar';
+import { ViewSwitch } from '../../features/ar/ViewSwitch';
 import { LabelOverlay, PlacedLabel } from '../../features/ar/LabelOverlay';
 import { visibleLabels } from '../../features/ar/labels';
 import { recordPlacementOnce } from '../../features/ar/placements';
@@ -74,7 +75,11 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
   const [scan, dispatchScan] = useReducer(scanReducer, 'card', initialScanState);
   const tracking = trackingState(scan);
   const placedOrganId = scan.mode === 'card' ? scan.card?.organId ?? null : scan.placed ? organId : null;
-  const organ = getOrgan(placedOrganId ?? organId);
+  const baseOrgan = getOrgan(placedOrganId ?? organId);
+  // Which model of an organ with several views: the card decides, or the switch on a table.
+  const [tableView, setTableView] = useState(() => getOrgan(organId)?.views?.[0]?.id);
+  const viewId = scan.mode === 'card' ? scan.card?.view : tableView;
+  const organ = baseOrgan && getOrganView(baseOrgan, viewId);
   const meta = organ ? getModelMeta(organ.model) : undefined;
   const firstPart = organ?.parts[0]?.name ?? '';
 
@@ -235,7 +240,7 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
       <StatusBar barStyle="light-content" />
       <OrganARView
         mode={scan.mode}
-        organId={placedOrganId}
+        cardTarget={scan.card?.target ?? null}
         modelFile={organ?.model ?? null}
         modelVisible={visible}
         transform={inspect.transform}
@@ -308,6 +313,9 @@ export default function ARCamera({ organId, onClose, onOpenViewer, onStartFailed
               </Text>
               <Button label="Place on a table" tone="plain" icon="table-restaurant" small onPress={() => setMode('table')} />
             </>
+          ) : null}
+          {scan.mode === 'table' && organ?.views && tableView ? (
+            <ViewSwitch views={organ.views} selected={tableView} onSelect={setTableView} />
           ) : null}
           {scanning && scan.mode === 'table' ? (
             <>

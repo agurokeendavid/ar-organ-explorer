@@ -14,6 +14,7 @@ import { Screen } from '../../components/Screen';
 import {
   getActivity,
   getOrgan,
+  getOrganView,
   getQuestions,
   getSections,
 } from '../../data/content';
@@ -108,6 +109,8 @@ export function LessonScreen({
 
   const position = `Section ${sectionIndex + 1} of ${sections.length}`;
   const showModelPane = sectionShowsModel(organ, section);
+  const { modelView } = section;
+  const { modelCredit } = getOrganView(organ, modelView);
 
   const stepBars = (
     <StepBars
@@ -124,15 +127,16 @@ export function LessonScreen({
         <View style={styles.stage}>
           <OrganImage
             organId={organ.id}
+            view={modelView}
             size={layout.wide ? 330 : layout.tablet ? 310 : 190}
             beat
-            label={getOrganImageLabel(organ)}
+            label={getOrganImageLabel(organ, modelView)}
           />
         </View>
       ) : null}
-      {organ.modelCredit ? (
+      {modelCredit ? (
         <Text style={[text.credit, { color: colors.text.muted }]}>
-          {organ.modelCredit}
+          {modelCredit}
         </Text>
       ) : null}
       <Button
@@ -140,7 +144,9 @@ export function LessonScreen({
         tone="model"
         icon="view-in-ar"
         small
-        onPress={() => navigation.navigate('Viewer', { organId: organ.id })}
+        onPress={() =>
+          navigation.navigate('Viewer', { organId: organ.id, view: modelView })
+        }
       />
     </>
   );

@@ -26,9 +26,12 @@ type Organ = {
   totalLessons: number;
   stats: { value: string; label: string }[];   // exactly 2
   parts: { name: string; description: string; node?: string }[];
+  views?: OrganView[];   // several models for one topic (Reproductive: male, female); the first is
+                         // the default. Read through getOrganView(organ, viewId)
 };
 
-type Section  = { title: string; body: string; keyword: string; definition: string; figure: string };
+type Section  = { title: string; body: string; keyword: string; definition: string; figure: string;
+                  showModel?: boolean; modelView?: string /* a views[].id */ };
 type Question = { q: string; options: string[]; answer: number; why: string };
 ```
 

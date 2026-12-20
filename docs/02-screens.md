@@ -66,7 +66,7 @@ Follow the blood** opens the activity; **Next section** stays disabled with the 
 it is done. Last section: **Take the quiz** and **Back to lessons**. Each section opens at its top.
 A topic whose model shows only some of its structures sets `lessonModel: "flagged"` in
 `content.json` (Reproductive): its picture, credit and **Open 3D viewer** appear only on sections
-with `showModel`; its other sections are one centred reading column with the step bars above it.
+with `showModel` (male model in section 1, female in section 2, from `modelView`); its other sections are one centred reading column with the step bars above it.
 
 ## 5. Activity: Follow the blood (1.2, 4.3)
 
@@ -123,8 +123,12 @@ A card for a topic that isn't published says "<system> is coming soon. Try anoth
 places nothing. An anchored organ writes one `ar_placement` row per session and checks badges.
 
 **Printed cards:** `docs/ar-cards/body-explorer-ar-cards.pdf` (80 mm cards, print at 100%), made by
-`scripts/build-ar-cards.mjs` from the 3D viewer render. Only Circulatory has a card until the other
-models are final.
+`scripts/build-ar-cards.mjs` from the 3D viewer render. Seven cards: one per system, and two for
+Reproductive (male and female), each opening its own model.
+
+**Male / Female switch:** topics with `views` (Reproductive) show two radio buttons above the stage
+in the 3D viewer and in the AR panel in table mode. Switching changes the model, parts, labels and
+credit, and resets the pose. In card mode the card decides.
 
 ---
 
@@ -132,8 +136,8 @@ models are final.
 
 **Purpose:** inspect the anchored organ, read part labels, manipulate it. Same session as §6.
 
-- The model sits on the card or table (normalized to 0.18 m, lifted by half its height) with a soft
-  shadow. Tool, label and part changes never re-anchor it.
+- On a card the model is 0.13 m and leans back so its front faces the pupil; on a table it is 0.18 m
+  and upright. Both clear the surface and have a soft shadow. Tool, label and part changes never re-anchor it.
 - **Labels** — up to 3, the selected part first: the viewer's `LabelOverlay` pills (`label.*`
   tokens, selected = `primary`) with a leader line to the projected node. Anchors come from named
   GLB nodes (`modelMeta.json`), never screen coordinates. Labels behind the camera or off screen

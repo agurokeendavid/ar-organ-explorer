@@ -26,8 +26,8 @@ const ROOT = process.cwd();
 const content = JSON.parse(fs.readFileSync('data/content.json', 'utf8'));
 const cardsSource = fs.readFileSync('src/features/ar/arCards.ts', 'utf8');
 const cardWidthM = Number(/CARD_WIDTH_M = ([\d.]+)/.exec(cardsSource)?.[1]);
-const cards = [...cardsSource.matchAll(/\{\s*target:\s*'([^']+)',\s*organId:\s*'([^']+)'\s*\}/g)].map(
-  ([, target, organId]) => ({ target, organId }),
+const cards = [...cardsSource.matchAll(/\{\s*target:\s*'([^']+)',\s*organId:\s*'([^']+)'(?:,\s*view:\s*'([^']+)')?\s*\}/g)].map(
+  ([, target, organId, view]) => ({ target, organId, view }),
 );
 if (!cards.length || !cardWidthM) throw new Error('Could not read AR_CARDS / CARD_WIDTH_M from arCards.ts');
 
@@ -86,7 +86,12 @@ const fonts = `
 function cardHtml(card, index) {
   const organ = content.organs.find(o => o.id === card.organId);
   if (!organ) throw new Error(`No organ ${card.organId} in content.json`);
-  const render = path.join(ROOT, 'assets/ar-cards/renders', `${card.organId}.png`);
+  // An organ with several models (views) has one card and one render per view.
+  const view = organ.views?.find(v => v.id === card.view);
+  if (card.view && !view) throw new Error(`No view ${card.view} for ${card.organId}`);
+  const title = view ? `${view.label} ${organ.name.toLowerCase()}` : organ.name;
+  const credit = view?.modelCredit ?? organ.modelCredit ?? '';
+  const render = path.join(ROOT, 'assets/ar-cards/renders', `${[card.organId, card.view].filter(Boolean).join('-')}.png`);
   if (!fs.existsSync(render)) throw new Error(`Missing render ${render}`);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}
 html,body{margin:0;width:${CARD_PX}px;height:${CARD_PX}px;overflow:hidden;background:#fff}
@@ -95,16 +100,18 @@ svg{position:absolute;inset:0}
 .inner{position:absolute;inset:${BORDER}px;border:3px solid ${ink};border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .band{background:#2f6be0;color:#fff;padding:6px 10px 5px;display:flex;align-items:baseline;justify-content:space-between}
 .title{font:800 17px/1.05 Bricolage}
+.title.long{font-size:13px}
 .tag{white-space:nowrap;font:600 9px/1 Source;letter-spacing:.08em;background:#ffc83d;color:#3b2a00;border-radius:999px;padding:3px 6px}
 .pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fdeef1}
 .pic img{width:100%;height:100%;object-fit:cover}
+.pic img.whole{object-fit:contain}
 .foot{font:400 6.5px/1.2 Source;color:${ink};padding:3px 8px 4px;text-align:center}
 </style></head><body><div class="card">
 <svg width="${CARD_PX}" height="${CARD_PX}" viewBox="0 0 ${CARD_PX} ${CARD_PX}">${borderShapes(7919 * (index + 1))}</svg>
 <div class="inner">
-  <div class="band"><span class="title">${organ.name}</span><span class="tag">AR CARD</span></div>
-  <div class="pic"><img src="${pathToFileURL(render).href}"></div>
-  <div class="foot">${organ.modelCredit ?? ''}</div>
+  <div class="band"><span class="title${view ? ' long' : ''}">${title}</span><span class="tag">AR CARD</span></div>
+  <div class="pic"><img class="${view ? 'whole' : ''}" src="${pathToFileURL(render).href}"></div>
+  <div class="foot">${credit}</div>
 </div></div></body></html>`;
 }
 
@@ -116,7 +123,7 @@ body{margin:0;font:400 10pt/1.35 Source;color:${ink}}
 h1{font:800 16pt/1.1 Bricolage;margin:0 0 2mm}
 p{margin:0 0 5mm}
 .grid{display:grid;grid-template-columns:repeat(2,${mm + 6}mm);gap:6mm;justify-content:center}
-.cut{border:0.3mm dashed #9aa0ab;padding:3mm;width:${mm}mm;height:${mm}mm}
+.cut{break-inside:avoid;border:0.3mm dashed #9aa0ab;padding:3mm;width:${mm}mm;height:${mm}mm}
 .cut img{display:block;width:${mm}mm;height:${mm}mm}
 </style></head><body>
 <h1>Body Explorer AR — AR cards</h1>

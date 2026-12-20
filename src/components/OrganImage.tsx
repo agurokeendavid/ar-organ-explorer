@@ -15,6 +15,8 @@ import { motion } from '../theme/tokens';
 
 export type OrganImageProps = {
   organId: string;
+  /** One of the organ's `views`; default is the organ's own model. */
+  view?: string;
   size: number;
   /** Gentle heartbeat. */
   beat?: boolean;
@@ -25,11 +27,12 @@ export type OrganImageProps = {
 /** Still picture rendered from the organ's own 3D model. Renders nothing if there is none. */
 export function OrganImage({
   organId,
+  view,
   size,
   beat = false,
   label,
 }: OrganImageProps) {
-  const source = getOrganImage(organId);
+  const source = getOrganImage(organId, view);
   const reduced = useReducedMotion();
   const scale = useSharedValue(1);
 

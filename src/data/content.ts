@@ -27,7 +27,24 @@ export type Organ = {
    * model shows only some of the structures the topic teaches.
    */
   lessonModel?: 'all' | 'flagged';
-  parts: { name: string; description: string; node?: string; source?: string }[];
+  parts: OrganPart[];
+  /**
+   * Models to switch between, for a topic one model can't show (Reproductive: male and female).
+   * The first view is the organ's own `model` and `parts`; see getOrganView().
+   */
+  views?: OrganView[];
+};
+
+export type OrganPart = { name: string; description: string; node?: string; source?: string };
+
+/** One model of an organ. Fields left out are the organ's own. */
+export type OrganView = {
+  id: string;
+  /** Button label, e.g. "Female". */
+  label: string;
+  model?: string;
+  modelCredit?: string;
+  parts?: OrganPart[];
 };
 
 /**
@@ -48,6 +65,8 @@ export type Section = {
    * `lessonModel: 'flagged'`; otherwise every section offers it.
    */
   showModel?: boolean;
+  /** Which of the organ's `views` the section's picture and viewer button show (default: first). */
+  modelView?: string;
   /** Source document › heading / figure, for reviewers. Never rendered. */
   source?: string;
 };
@@ -137,6 +156,29 @@ export function getOrgan(id: string): Organ | undefined {
   return content.organs.find(organ => organ.id === id);
 }
 
+const viewCache = new Map<string, Organ>();
+
+/**
+ * The organ with the model, credit and parts of one of its views. Unknown or missing view: the
+ * organ itself. The same object is returned every time, so it is safe in hook dependencies.
+ */
+export function getOrganView(organ: Organ, viewId: string | undefined): Organ {
+  const view = organ.views?.find(v => v.id === viewId);
+  if (!view) return organ;
+  const key = `${organ.id}:${view.id}`;
+  let resolved = viewCache.get(key);
+  if (!resolved) {
+    resolved = {
+      ...organ,
+      model: view.model ?? organ.model,
+      modelCredit: view.modelCredit ?? organ.modelCredit,
+      parts: view.parts ?? organ.parts,
+    };
+    viewCache.set(key, resolved);
+  }
+  return resolved;
+}
+
 export function getSections(organId: string): Section[] {
   return content.sections[organId] ?? [];
 }
@@ -174,7 +216,7 @@ export function getTutorEntries(): TutorEntry[] {
 
 /**
  * Topics shown to pupils: only those with published (reviewed-source) content. A topic in
- * `pendingApproval` (e.g. Reproductive, waiting for a teacher) is not shown.
+ * `pendingApproval` (waiting for a teacher) is not shown.
  */
 export function getPublishedOrgans(): Organ[] {
   const published = content.contentVersion ?? {};

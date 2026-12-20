@@ -321,7 +321,10 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   were added. The general "What does our brain do?" answer stays (it is not tied to a topic).
 - **Shared viewer left as is**, as in C4 (label pills and chip measurement noted in the delivery doc).
 
-## C6 Reproductive (2026-12-12) — built, hidden until a teacher approves
+## C6 Reproductive (2026-12-12) — built hidden, published 2026-12-21
+
+> Published, with a female model and two cards: see "Reproductive published" below. The notes on
+> hiding it, the male-only model and "no AR card" describe the state before that.
 
 - **Started on the owner's OK** with the C1–C5 device and reviewer checks still open. No pilot
   APK (owner: build one only on request); emulator checks used a temporary x86_64 build.
@@ -373,3 +376,32 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - The launcher icon is the approved robot guide on the Lessons yellow (`#ffc83d`): an adaptive icon for Android 8+,
   a one-colour version for Android 13+ themed icons, and plain PNGs for Android 7. Regenerate with
   `node scripts/build-app-icon.mjs`.
+
+## Reproductive published, male and female models (2026-12-21)
+
+- **Published on the owner's word.** The owner wrote that the teacher wants Reproductive published
+  with both a male and a female model. This is taken as the teacher's approval; no written approval
+  or science review is on file. `TEACHER_APPROVED = True` in `scripts/content/c6_reproductive.py`;
+  the version stays `c6`. The `pendingApproval` mechanism stays for future topics.
+- **Organ views.** An organ can list `views` (id, label, model, credit, parts).
+  `getOrganView()` resolves one and falls back to the organ's own model, so other topics are
+  unchanged. Reproductive stays one topic with one quiz, one progress row and one badge.
+- **Female source:** HuBMAP Human Reference Atlas 3D organs (Visible Human Female), CC BY 4.0,
+  built by `scripts/build-hra-female-model.mjs`. Part texts are the lesson's own Remember lines.
+  The atlas has **no vagina mesh**, only its upper end at the cervix, so "Vagina" has a chip and a
+  description but no label, and that piece stays unlabelled.
+- **Two AR cards**, `card_reproductive_male` and `card_reproductive_female`. New cards go last in
+  `AR_CARDS`: a card's position seeds its border shapes, so the five printed cards stay valid.
+
+## AR card view fix (2026-12-21)
+
+- **Report:** models looked broken when a printed card was scanned (no screenshot or device model).
+- **Method:** the emulator can't draw Viro's surface, so the app's GLBs were rendered with
+  `@reactvision/viro-web-renderer` 1.3.0 (the same engine, as WASM) in headless Edge, from simulated
+  camera positions. All files load correctly; pose and light were wrong.
+- **Pose:** an 18 cm model stood upright on an 8 cm card, so from above only its top showed, far too
+  large (the skeleton was a skull on tiny feet). On a card it is now 13 cm and leans back 70°, lifted
+  to clear the card. Table mode keeps 18 cm upright.
+- **Light:** ambient 260 plus Viro's default spot of 1000 washed the colours out. Now 100 and 60.
+- **Not confirmed on a phone.** If it still looks wrong on an ARCore device, get a screenshot, the
+  device model and the distance to the card.

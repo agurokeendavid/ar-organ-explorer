@@ -3,6 +3,7 @@
 // mapping onto ViroReact nodes lives here. Pure functions, so they are unit-tested.
 
 import { glbNodeName } from './nodeAliases';
+import type { ScanMode } from './scanState';
 import { resolveLabels, type LabelPart, type ResolvedLabel } from './labels';
 import { normalizationScale, type ModelTransform, type Vec3 } from './transform';
 import rawMeta from './modelMeta.json';
@@ -25,24 +26,51 @@ export function getModelMeta(modelFile: string): ModelMeta | undefined {
 export const AR_METRES_PER_DP = 0.0006;
 
 /**
+ * Size (longest axis) and lean of a model on a printed card. ARCore finds an 8 cm card only from
+ * about 25–30 cm away, with the tablet held over it. A full-size (18 cm) upright model would reach
+ * most of the way to the lens and show only its top, so on a card the model is smaller and leans
+ * back to face the pupil, like the picture printed on the card. It also faces the pupil when the
+ * card is held up or shown on a screen.
+ */
+export const CARD_MODEL_SIZE_M = 0.13;
+export const CARD_TILT_DEG = 70;
+
+/**
+ * AR light levels (ViroReact, default 1000). The models have flat colours, which wash out to white
+ * at the usual levels; these keep them close to the 3D viewer. Tuned by rendering the app's models
+ * with Viro's own engine (docs/decisions.md → "AR card view fix").
+ */
+export const AR_AMBIENT_INTENSITY = 100;
+export const AR_SPOT_INTENSITY = 60;
+
+/**
  * Pose for the ViroReact nodes of one placed organ:
- *   outer ViroNode: position (on the anchor), rotation (Y only, degrees), scale
+ *   anchor ViroNode: position (on the anchor), tilt (X only, degrees; 0 on a table)
+ *   model ViroNode: rotation (Y only, degrees), scale
  *   inner Viro3DObject: position = −center (model units, inside the scaled node)
- * The model sits on the card or table: it is lifted by its scaled half-height.
+ * The model rests on the card or table: it is lifted by its scaled half-height (for a leaning
+ * model, by enough to clear the surface at any turn).
  * Move drags across the surface (x) and towards/away from the pupil (z).
  */
 export type ArPose = {
   position: Vec3;
+  tilt: Vec3;
   rotation: Vec3;
   scale: Vec3;
   innerPosition: Vec3;
 };
 
-export function arModelPose(meta: ModelMeta, t: ModelTransform, baseYawDeg: number = 0): ArPose {
-  const k = normalizationScale(meta.halfExtent) * t.userScale;
+export function arModelPose(meta: ModelMeta, t: ModelTransform, mode: ScanMode = 'table'): ArPose {
+  const onCard = mode === 'card';
+  const k = normalizationScale(meta.halfExtent, onCard ? CARD_MODEL_SIZE_M : undefined) * t.userScale;
+  const tiltDeg = onCard ? CARD_TILT_DEG : 0;
+  const tilt = (tiltDeg * Math.PI) / 180;
+  const [hx, hy, hz] = meta.halfExtent;
+  const lift = hy * Math.cos(tilt) + Math.hypot(hx, hz) * Math.sin(tilt);
   return {
-    position: [t.offset[0], meta.halfExtent[1] * k, -t.offset[1]],
-    rotation: [0, baseYawDeg + (t.rotationY * 180) / Math.PI, 0],
+    position: [t.offset[0], lift * k, -t.offset[1]],
+    tilt: [-tiltDeg, 0, 0],
+    rotation: [0, (t.rotationY * 180) / Math.PI, 0],
     scale: [k, k, k],
     innerPosition: [-meta.center[0], -meta.center[1], -meta.center[2]],
   };

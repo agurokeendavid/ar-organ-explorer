@@ -6,6 +6,8 @@ import { AR_CARDS, cardForOrgan, cardForTarget, isCardInView } from '../arCards'
 import {
   arLabels,
   arModelPose,
+  CARD_MODEL_SIZE_M,
+  CARD_TILT_DEG,
   getModelMeta,
   isInFront,
   ModelMeta,
@@ -28,7 +30,7 @@ import { modelToWorld, NORMALIZED_SIZE_M, Vec3 } from '../transform';
 
 const run = (actions: ScanAction[], start: ScanState = initialScanState()) => actions.reduce(scanReducer, start);
 const normal: ScanAction = { type: 'tracking', camera: 'normal' };
-const heartCard: ScanAction = { type: 'cardInView', match: { kind: 'organ', organId: 'heart' } };
+const heartCard: ScanAction = { type: 'cardInView', match: { kind: 'organ', organId: 'heart', target: 'card_heart' } };
 
 describe('scan tracking states (docs/02-screens.md §6)', () => {
   it('starts searching for a card, and a card in view anchors the organ', () => {
@@ -38,7 +40,7 @@ describe('scan tracking states (docs/02-screens.md §6)', () => {
     const s1 = run([normal, heartCard]);
     expect(trackingState(s1)).toBe('found');
     expect(s1.placed).toBe(true);
-    expect(s1.card).toEqual({ organId: 'heart', inView: true });
+    expect(s1.card).toEqual({ organId: 'heart', target: 'card_heart', inView: true });
     expect(modelVisible(s1)).toBe(true);
   });
 
@@ -139,7 +141,7 @@ describe('AR cards → organs', () => {
   const published = new Set(['heart']);
 
   it('maps a published card to its organ, others to coming soon or unknown', () => {
-    expect(cardForTarget('card_heart', published)).toEqual({ kind: 'organ', organId: 'heart' });
+    expect(cardForTarget('card_heart', published)).toEqual({ kind: 'organ', organId: 'heart', target: 'card_heart' });
     const cards = [...AR_CARDS, { target: 'card_lungs', organId: 'lungs' }];
     expect(cardForTarget('card_lungs', published, cards)).toEqual({ kind: 'comingSoon', organId: 'lungs' });
     expect(cardForTarget('card_nope', published)).toEqual({ kind: 'unknown' });
@@ -213,6 +215,28 @@ describe('AR model pose and labels', () => {
     expect(pose.position[2]).toBeCloseTo(-0.1); // drag up moves away from the pupil
     expect(pose.rotation).toEqual([0, 90, 0]);
     expect(pose.innerPosition).toEqual([-0.01, -0.02, 0.03]);
+    expect(pose.tilt).toEqual([-0, 0, 0]); // upright on a table
+  });
+
+  it('on a card the model is smaller, leans back to face the pupil and never dips into the card', () => {
+    const pose = arModelPose(meta, { rotationY: 0, userScale: 1, offset: [0, 0] }, 'card');
+    expect(pose.scale[0]).toBeCloseTo(CARD_MODEL_SIZE_M / 0.4);
+    expect(pose.tilt).toEqual([-CARD_TILT_DEG, 0, 0]);
+    const tilt = (CARD_TILT_DEG * Math.PI) / 180;
+    for (const organ of content.organs) {
+      for (const file of [organ.model, ...(organ.views ?? []).flatMap(v => v.model ?? [])]) {
+        const m = getModelMeta(file)!;
+        for (let yaw = 0; yaw < 2 * Math.PI; yaw += 0.3) {
+          const p = arModelPose(m, { rotationY: yaw, userScale: 1, offset: [0, 0] }, 'card');
+          const [hx, hy, hz] = m.halfExtent.map(h => h * p.scale[0]);
+          const depth = hx * Math.abs(Math.sin(yaw)) + hz * Math.abs(Math.cos(yaw));
+          const reach = hy * Math.cos(tilt) + depth * Math.sin(tilt);
+          expect(p.position[1] - reach).toBeGreaterThanOrEqual(-1e-9);
+          // The tablet finds a card from about 25 cm: the model stays well clear of the lens.
+          expect(p.position[1] + reach).toBeLessThan(0.21);
+        }
+      }
+    }
   });
 
   it('matches the viewer transform up to the lift and the move axis', () => {

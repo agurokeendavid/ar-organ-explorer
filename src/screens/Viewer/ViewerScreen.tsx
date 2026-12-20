@@ -27,8 +27,9 @@ import {
 import { RootStackScreenProps } from '../../app/navigation/types';
 import { RobotNote } from '../../components/RobotNote';
 import { Screen } from '../../components/Screen';
-import { getOrgan } from '../../data/content';
+import { getOrgan, getOrganView } from '../../data/content';
 import { ControlBar } from '../../features/ar/ControlBar';
+import { ViewSwitch } from '../../features/ar/ViewSwitch';
 import { LabelOverlay, PlacedLabel } from '../../features/ar/LabelOverlay';
 import { resolveLabels, visibleLabels } from '../../features/ar/labels';
 import { getModelSource } from '../../features/ar/modelAssets';
@@ -63,8 +64,9 @@ export function ViewerScreen({
   route,
   navigation,
 }: RootStackScreenProps<'Viewer'>) {
-  const { organId, partName } = route.params;
+  const { organId, partName, view } = route.params;
   const organ = getOrgan(organId);
+  const [viewId, setViewId] = useState(view ?? organ?.views?.[0]?.id);
 
   if (!organ) {
     return null;
@@ -72,8 +74,11 @@ export function ViewerScreen({
 
   return (
     <Viewer
-      key={organ.id}
+      // A view is a different model with its own parts, so it starts fresh.
+      key={`${organ.id}:${viewId}`}
       organId={organ.id}
+      viewId={viewId}
+      onViewChange={setViewId}
       partName={partName}
       onBack={navigation.goBack}
     />
@@ -82,14 +87,18 @@ export function ViewerScreen({
 
 function Viewer({
   organId,
+  viewId,
+  onViewChange,
   partName,
   onBack,
 }: {
   organId: string;
+  viewId?: string;
+  onViewChange: (viewId: string) => void;
   partName?: string;
   onBack: () => void;
 }) {
-  const organ = getOrgan(organId)!;
+  const organ = getOrganView(getOrgan(organId)!, viewId);
   const { colors, text } = useUi();
   const styles = useStyles();
   const firstPart = organ.parts[0]?.name ?? '';
@@ -210,6 +219,9 @@ function Viewer({
     >
       <View style={styles.panes}>
         <View style={styles.stagePane}>
+          {organ.views && viewId ? (
+            <ViewSwitch views={organ.views} selected={viewId} onSelect={onViewChange} />
+          ) : null}
           {/* The frame's border stays outside the measured stage, so labels line up. */}
           <View style={styles.frame}>
             <GestureDetector gesture={gesture}>

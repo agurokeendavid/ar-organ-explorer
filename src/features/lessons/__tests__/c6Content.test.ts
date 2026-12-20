@@ -4,6 +4,7 @@ import path from 'path';
 import {
   content,
   getOrgan,
+  getOrganView,
   getPublishedOrgans,
   getQuestions,
   getQuestionSetVersion,
@@ -11,29 +12,24 @@ import {
   getTutorEntries,
 } from '../../../data/content';
 import modelMeta from '../../ar/modelMeta.json';
-import { AR_CARDS, cardForOrgan, cardForTarget } from '../../ar/arCards';
+import { AR_CARDS, cardForTarget } from '../../ar/arCards';
 import { getModelSource } from '../../ar/modelAssets';
 import { cardImages } from '../../ar/viro/cardImages';
 import { getAppBadges } from '../../achievements/appBadges';
-import { getVisibleBadges } from '../../achievements/badgeCatalog';
-import { BUILT_FEATURES } from '../../../app/pilot';
 import { createTutorClient } from '../../tutor/client';
-import { matchQuestion } from '../../tutor/matcher';
-import { getOrganImage } from '../../organs/organImages';
+import { getOrganImage, getOrganImageLabel } from '../../organs/organImages';
 import { getOrganProgressList, pickContinueOrgan } from '../organProgress';
 import { parseLessonBody } from '../parseLessonBody';
 import { sectionShowsModel } from '../lessonModel';
 
 jest.mock('../../../data/repositories/lessonProgress', () => ({
-  getAllProgress: () => [
-    // Rows a dev preview could leave behind must not surface the hidden topic.
-    { organ_id: 'reproductive', section_index: 0, completed_at: 1 },
-  ],
+  getAllProgress: () => [{ organ_id: 'reproductive', section_index: 0, completed_at: 1 }],
 }));
 
 const ROOT = path.join(__dirname, '../../../..');
 const MODEL = path.join(ROOT, 'assets/models/reproductive-system.glb');
-const VISIBLE = ['heart', 'lungs', 'digestive', 'skeleton', 'muscular'];
+const FEMALE_MODEL = path.join(ROOT, 'assets/models/reproductive-system-female.glb');
+const VISIBLE = ['heart', 'lungs', 'digestive', 'skeleton', 'muscular', 'reproductive'];
 
 function glbJson(file: string) {
   const buf = fs.readFileSync(file);
@@ -41,7 +37,7 @@ function glbJson(file: string) {
   return JSON.parse(buf.subarray(20, 20 + jsonLength).toString('utf8'));
 }
 
-describe('C6 reproductive content (built, hidden until a teacher approves)', () => {
+describe('C6 reproductive content (published 2026-12-21, male and female)', () => {
   const organ = content.organs.find(o => o.id === 'reproductive')!;
   const sections = getSections('reproductive');
   const questions = getQuestions('reproductive');
@@ -49,59 +45,45 @@ describe('C6 reproductive content (built, hidden until a teacher approves)', () 
     'reproductive-system.glb'
   ].nodes;
 
-  describe('hidden from pupils', () => {
-    it('is pending approval, not published', () => {
-      expect(content.contentVersion?.reproductive).toBeUndefined();
-      expect(content.pendingApproval?.reproductive).toBe('c6');
+  describe('published to pupils', () => {
+    it('has a content version and is no longer pending', () => {
+      expect(content.contentVersion?.reproductive).toBe('c6');
+      expect(content.pendingApproval?.reproductive).toBeUndefined();
       expect(getPublishedOrgans().map(o => o.id)).toEqual(VISIBLE);
     });
 
-    it('stays out of Lessons, Home Continue and Progress', () => {
+    it('is in Lessons and Progress, and Home can continue it', () => {
       const list = getOrganProgressList();
       expect(list.map(e => e.organ.id)).toEqual(VISIBLE);
-      // Even with a saved row for it and an unknown active id, Continue never picks it.
-      expect(pickContinueOrgan(list, 'reproductive')?.organ.id).not.toBe('reproductive');
+      expect(pickContinueOrgan(list, 'reproductive')?.organ.id).toBe('reproductive');
     });
 
-    it('has no AR card, so the scanner neither shows it nor prints it', () => {
-      expect(cardForOrgan('reproductive')).toBeUndefined();
-      expect(AR_CARDS.map(c => c.organId)).toEqual(VISIBLE);
-      expect(Object.keys(cardImages)).not.toContain('card_reproductive');
+    it('has a male and a female AR card, each with its own picture', () => {
+      const cards = AR_CARDS.filter(c => c.organId === 'reproductive');
+      expect(cards.map(c => c.view)).toEqual(['male', 'female']);
       const published = new Set(getPublishedOrgans().map(o => o.id));
-      expect(cardForTarget('card_reproductive', published)).toEqual({ kind: 'unknown' });
-      expect(fs.existsSync(path.join(ROOT, 'assets/ar-cards/card_reproductive.png'))).toBe(false);
+      cards.forEach(card => {
+        expect(cardForTarget(card.target, published)).toEqual({ kind: 'organ', ...card });
+        expect(cardImages[card.target]).toBeDefined();
+        expect(fs.existsSync(path.join(ROOT, `assets/ar-cards/${card.target}.png`))).toBe(true);
+        expect(organ.views!.some(v => v.id === card.view)).toBe(true);
+      });
+      expect(AR_CARDS.map(c => c.organId).filter((id, i, all) => all.indexOf(id) === i)).toEqual(VISIBLE);
     });
 
-    it('adds no badge: no "Reproductive Expert", and minTopics still counts five topics', () => {
+    it('adds its topic badge, and Full Explorer now that six topics are published', () => {
       const keys = getAppBadges().map(b => b.key);
-      expect(keys).not.toContain('topic_reproductive');
-      expect(getAppBadges().filter(b => b.key.startsWith('topic_'))).toHaveLength(5);
-      // AR Adventurer (minTopics 3) is visible with five published topics, and a badge needing
-      // six published topics would stay hidden.
-      expect(keys).toContain('ar_adventurer');
-      const needsSix = [{ ...content.badges.list[0], key: 'six', minTopics: 6 }];
-      expect(getVisibleBadges(needsSix, getPublishedOrgans(), BUILT_FEATURES)).toHaveLength(0);
+      expect(keys).toContain('topic_reproductive');
+      expect(keys.filter(k => k.startsWith('topic_'))).toHaveLength(6);
+      expect(keys).toContain('full_explorer');
     });
 
-    it('keeps its tutor answers out of the chips and the offline matcher', async () => {
-      const shown = getTutorEntries();
-      expect(shown.some(e => e.organId === 'reproductive')).toBe(false);
-      const own = content.tutor.filter(e => e.organId === 'reproductive');
+    it('answers its saved tutor questions offline', async () => {
+      const own = getTutorEntries().filter(e => e.organId === 'reproductive');
       expect(own.length).toBeGreaterThanOrEqual(6);
-      // Typing an exact saved question finds nothing from the hidden topic.
       for (const entry of own) {
-        expect(matchQuestion(entry.q, shown)?.entry.organId).not.toBe('reproductive');
-        const reply = await createTutorClient().ask(entry.q, {});
-        expect(reply.text).not.toBe(entry.a);
+        expect((await createTutorClient().ask(entry.q, {})).text).toBe(entry.a);
       }
-      // No unsourced general answer covers this topic.
-      content.tutor
-        .filter(e => !e.organId)
-        .forEach(e =>
-          expect(`${e.q} ${e.a}`).not.toMatch(
-            /reproduct|sperm|egg cell|ovar|uter|test[ie]s|puberty|menstru|fertili|penis|vagina/i,
-          ),
-        );
     });
   });
 
@@ -118,7 +100,7 @@ describe('C6 reproductive content (built, hidden until a teacher approves)', () 
       expect(getModelSource('kidneys.glb')).toBeDefined();
     });
 
-    it('versions quiz attempts as c6 now and after approval', () => {
+    it('versions quiz attempts as c6', () => {
       expect(getQuestionSetVersion('reproductive')).toBe('reproductive:c6');
     });
   });
@@ -215,13 +197,16 @@ describe('C6 reproductive content (built, hidden until a teacher approves)', () 
         expect(section.source).toBeTruthy();
         expect(!!section.keyword).toBe(!!section.definition);
       });
-      // Only the male section offers the model (it shows male structures only).
-      expect(sections.map(s => !!s.showModel)).toEqual([true, false, false, false]);
     });
 
-    it('shows the (male) model picture and viewer button beside section 1 only', () => {
+    it('shows the male model beside section 1 and the female model beside section 2', () => {
       expect(organ.lessonModel).toBe('flagged');
-      expect(sections.map(s => sectionShowsModel(organ, s))).toEqual([true, false, false, false]);
+      expect(sections.map(s => sectionShowsModel(organ, s))).toEqual([true, true, false, false]);
+      expect(getOrganView(organ, sections[0].modelView).model).toBe('reproductive-system.glb');
+      expect(getOrganView(organ, sections[1].modelView).model).toBe('reproductive-system-female.glb');
+      expect(getOrganImage('reproductive', 'female')).toBeDefined();
+      expect(getOrganImageLabel(organ, 'female')).toBe('3D model of the female reproductive system');
+      expect(getOrganImageLabel(organ)).toBe('3D model of the male reproductive system');
     });
 
     it('leaves every other topic showing the model beside every section', () => {
@@ -286,7 +271,48 @@ describe('C6 reproductive content (built, hidden until a teacher approves)', () 
     it('carries the BodyParts3D credit and a picture', () => {
       expect(organ.modelCredit).toMatch(/BodyParts3D/);
       expect(getOrganImage('reproductive')).toBeDefined();
-      expect(fs.existsSync(path.join(ROOT, 'assets/ar-cards/renders/reproductive.png'))).toBe(true);
+      expect(fs.existsSync(path.join(ROOT, 'assets/ar-cards/renders/reproductive-male.png'))).toBe(true);
+    });
+  });
+
+  describe('female model', () => {
+    const female = getOrganView(organ, 'female');
+    const meta = (modelMeta as Record<string, { nodes: Record<string, number[]> }>)[female.model].nodes;
+
+    it('covers the five female parts the lesson names, in its words', () => {
+      expect(female.parts.map(p => p.name)).toEqual(['Ovaries', 'Fallopian tubes', 'Uterus', 'Cervix', 'Vagina']);
+      female.parts.forEach(p => expect(sections[1].body).toContain(`Remember: ${p.description}`));
+      expect(female).toBe(getOrganView(organ, 'female')); // stable identity for hooks
+      expect(getOrganView(organ, 'male').parts).toBe(organ.parts);
+      expect(getOrganView(organ, undefined)).toBe(organ);
+    });
+
+    it('labels only what the source model has: no label for the vagina', () => {
+      const labelled = female.parts.filter(p => p.node);
+      expect(labelled.map(p => p.name)).toEqual(['Ovaries', 'Fallopian tubes', 'Uterus', 'Cervix']);
+      const nodes = glbJson(FEMALE_MODEL).nodes.map((n: { name?: string }) => n.name);
+      labelled.forEach(p => {
+        expect(nodes).toContain(p.node);
+        expect(meta[p.node!]).toBeDefined();
+      });
+    });
+
+    it('keeps its budget, orientation and credit', () => {
+      const json = glbJson(FEMALE_MODEL);
+      let tris = 0;
+      for (const mesh of json.meshes) {
+        for (const prim of mesh.primitives) tris += json.accessors[prim.indices].count / 3;
+      }
+      expect(tris).toBeLessThanOrEqual(40000);
+      expect(fs.statSync(FEMALE_MODEL).size).toBeLessThanOrEqual(3 * 1024 * 1024);
+      // Uterus above the cervix and tilted forward; tube label on the body's left, ovary on the right.
+      expect(meta.uterus[1]).toBeGreaterThan(meta.cervix[1]);
+      expect(meta.uterus[2]).toBeGreaterThan(meta.cervix[2]);
+      expect(meta.ovaries[0]).toBeLessThan(0);
+      expect(meta.fallopian_tubes[0]).toBeGreaterThan(0);
+      expect(getModelSource(female.model)).toBeDefined();
+      expect(female.modelCredit).toMatch(/Human Reference Atlas.*CC BY 4\.0/);
+      expect(json.asset.copyright).toMatch(/CC BY 4\.0/);
     });
   });
 

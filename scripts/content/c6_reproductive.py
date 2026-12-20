@@ -1,4 +1,4 @@
-"""C6 (Reproductive) content for data/content.json. HIDDEN from pupils until a teacher approves.
+"""C6 (Reproductive) content for data/content.json. Published 2026-12-21 (teacher approval).
 
 Every learner-facing string below is copied verbatim from
 "docs/AR CONTENTS/Reproductive System.docx" (local, git-ignored). The only edits are formatting, as
@@ -29,10 +29,8 @@ Summary: Word nests the part lists under the first summary bullet; the reader ha
 lists, so the two lead lines ("The major parts of the … include:") start their own paragraph with
 the parts as bullets, and the remaining summary bullets follow.
 
-Visibility: the topic is NOT published. Its content version is kept under `pendingApproval`, which
-getPublishedOrgans() / getTutorEntries() / the AR card logic ignore. When the teacher approves,
-set TEACHER_APPROVED = True below and rerun this script: that moves "reproductive": "c6" from
-`pendingApproval` to `contentVersion` (docs/decisions.md).
+Visibility: published. Setting TEACHER_APPROVED = False below and rerunning this script hides the
+topic again (its version moves from `contentVersion` back to `pendingApproval`, docs/decisions.md).
 
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/06-reproductive.md.
 
@@ -41,8 +39,8 @@ Usage: python -I scripts/content/c6_reproductive.py data/content.json
 import json
 import sys
 
-# Flip to True only after the teacher reviewer approves the Reproductive topic for pupils.
-TEACHER_APPROVED = False
+# The teacher approved the topic, with a male and a female model (owner, 2026-12-21).
+TEACHER_APPROVED = True
 
 path = sys.argv[1]
 with open(path, encoding='utf-8') as f:
@@ -58,8 +56,8 @@ reproductive = {
     "lessonTitle": "Reproductive System",
     "blurb": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",
     "totalLessons": 4,
-    # The model shows the male structures only, so the lesson shows its picture and viewer button
-    # only beside sections with showModel (section 1), not beside the female section.
+    # The lesson shows a model only beside the sections about its organs: male in section 1,
+    # female in section 2 (showModel, modelView).
     "lessonModel": "flagged",
     "stats": [
         {"value": "5", "label": "functions of the reproductive system",
@@ -67,8 +65,7 @@ reproductive = {
         {"value": "≈9", "label": "months of pregnancy",
          "source": SRC + " › C. Development of a Baby, stage 6: “Birth. After approximately nine months of pregnancy, the baby is usually ready to be born.” (“≈9” is the stat tile's short form of “approximately nine”)"},
     ],
-    # Male structures only: BodyParts3D has no female organs, sperm duct or scrotum (see
-    # scripts/models/reproductive.mjs). Female parts are taught in section 2 without a model.
+    # The male view. BodyParts3D has no sperm duct or scrotum (scripts/models/reproductive.mjs).
     "parts": [
         {"name": "Testes",
          "description": "The testes produce sperm cells and the hormone testosterone.",
@@ -94,6 +91,36 @@ reproductive = {
          "description": "This gland produces fluid that becomes part of semen and helps support sperm movement and survival.",
          "node": "prostate_gland",
          "source": SRC + " › Other Important Male Reproductive Glands › 2. Prostate Gland, its sentence. Label: the heading's term in lower case"},
+    ],
+    # Two models: the first view is the organ's own model and parts above (male, BodyParts3D). The
+    # female organs are from the Human Reference Atlas (scripts/build-hra-female-model.mjs). It has
+    # no vagina mesh, so "Vagina" has a description but no node and no label.
+    "views": [
+        {"id": "male", "label": "Male"},
+        {"id": "female", "label": "Female",
+         "model": "reproductive-system-female.glb",
+         "modelCredit": "3D model: adapted from HuBMAP Human Reference Atlas (Visible Human Female), CC BY 4.0",
+         "parts": [
+                {"name": "Ovaries",
+                 "description": "The ovaries produce egg cells and female reproductive hormones.",
+                 "node": "ovaries",
+                 "source": SRC + " › Major Parts of the Female Reproductive System › A. Ovaries, Remember line"},
+                {"name": "Fallopian tubes",
+                 "description": "The fallopian tubes transport egg cells toward the uterus and are the usual site of fertilization.",
+                 "node": "fallopian_tubes",
+                 "source": SRC + " › Major Parts of the Female Reproductive System › B. Fallopian Tubes (Oviducts), Remember line"},
+                {"name": "Uterus",
+                 "description": "The uterus is where a baby develops during pregnancy.",
+                 "node": "uterus",
+                 "source": SRC + " › Major Parts of the Female Reproductive System › C. Uterus, Remember line"},
+                {"name": "Cervix",
+                 "description": "The cervix is the lower opening of the uterus that connects it to the vagina.",
+                 "node": "cervix",
+                 "source": SRC + " › Major Parts of the Female Reproductive System › D. Cervix, Remember line"},
+                {"name": "Vagina",
+                 "description": "The vagina connects the cervix to the outside of the body and serves as the birth canal.",
+                 "source": SRC + " › Major Parts of the Female Reproductive System › E. Vagina, Remember line"},
+         ]},
     ],
 }
 
@@ -208,7 +235,9 @@ sections = [
         "keyword": "",
         "definition": "",
         "figure": "",
-        "source": SRC + " › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified. No 3D model of the female organs (BodyParts3D has none; open item).",
+        "source": SRC + " › Major Parts of the Female Reproductive System (intro; A. Ovaries; B. Fallopian Tubes (Oviducts); C. Uterus; D. Cervix; E. Vagina, each with its main functions and Remember line). The source has no section-level Remember line, so there is no keyword card; each part's Remember line stays in the text. Figure 5 (Major Organs in Female Reproductive System) not shipped: rights unverified.",
+        "showModel": True,
+        "modelView": "female",
     },
     {
         "title": "How the Male and Female Reproductive Systems Work Together?",
@@ -398,7 +427,7 @@ quiz = [
        "Incorrect. Nutritious food and physical activity support overall health."]),
 ]
 
-TUTOR_NOTE = " Question wording is app copy pending teacher review. Hidden until the topic is approved."
+TUTOR_NOTE = " Question wording is app copy pending teacher review."
 tutor = [
     {"q": "What is the reproductive system?",
      "a": "The reproductive system is a group of organs that allows human beings to reproduce. It includes different organs in males and females, and each organ has a specific function.",

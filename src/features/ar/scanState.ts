@@ -20,7 +20,7 @@ export type ScanState = {
   /** The AR session has reported tracking (normal or limited) at least once: AR is running. */
   everTracked: boolean;
   /** Card mode: the published organ whose card was found, and whether it is in view now. */
-  card: { organId: string; inView: boolean } | null;
+  card: { organId: string; target: string; view?: string; inView: boolean } | null;
   /** Card mode: a card for a topic that isn't published yet is in view. */
   comingSoon: string | null;
   /** Table mode: a flat surface is under the reticle. */
@@ -78,7 +78,7 @@ export function scanReducer(state: ScanState, action: ScanAction): ScanState {
       return {
         ...state,
         comingSoon: null,
-        card: { organId: match.organId, inView: true },
+        card: { organId: match.organId, target: match.target, view: match.view, inView: true },
         placed: true,
       };
     }
