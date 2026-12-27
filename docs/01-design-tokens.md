@@ -42,6 +42,7 @@ Text/background pairs are checked at 4.5:1 or better, in both themes, by
 | `board.bg` | `#1e5748` | `#143b31` |  |
 | `board.on` | `#ffffff` | `#ffffff` |  |
 | `board.track` | `rgba(255,255,255,0.25)` | `rgba(255,255,255,0.25)` |  |
+| `board.progress` | `#5bdc6c` | `#4fc960` | Continue progress fill (client menu mockup, 2026-12-27) |
 | `board.wood` | `#c98b4a` | `#8a5e33` |  |
 | `board.woodEdge` | `#94602b` | `#5c3d1f` |  |
 | `stage.inner` | `#ffffff` | `#33242b` |  |

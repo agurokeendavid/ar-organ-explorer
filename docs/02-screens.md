@@ -46,9 +46,27 @@ The arrows on Home return here.
 "Tuesday" / "Hi, {name}", pencil and switch-pupil buttons. A chalkboard **CONTINUE** card (organ
 picture, lesson title, progress; opens the first unfinished section). It shows the active topic
 while it is unfinished, otherwise the first published topic with sections left (since C2), then the outline's groups as
-colour cards: Lessons (Lesson Outline, Discussions and Activities), AR and 3D (AR Scanner,
-3D Viewer), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory), Learning Progress (Progress Report). Two columns
-where they fit. No camera request here.
+colour cards: Lessons, AR and 3D (AR Scanner, 3D Viewer), Supplementary Videos (Instructional
+Videos), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory),
+Learning Progress (Progress Report, Achievements), AI Support (AI Tutor). Two columns where they
+fit. No camera request here.
+
+Menu refresh after the client's mockup (2026-12-27, `design/client-feedback/2026-12-27-menu/`):
+
+- **Lessons card** has a row of its own and shows a tile per published system, in module order:
+  3 per row on phones and portrait tablets, 6 on wide windows. Each tile: `surface` with a raised
+  edge, the system's model picture in a round medallion (system colour `tint` fill, 4 dp `solid`
+  ring; 84 dp phone, 72 dp narrow phone, 96 dp tablet) and the name in capitals on two lines
+  ("CIRCULATORY" / "SYSTEM") in a `solid` pill, shrunk to fit so no word breaks. Colours: Circulatory
+  and Respiratory `model` blue, Digestive and Skeletal `assess` green, Muscular `organ` red,
+  Reproductive `videos` pink. Tapping a tile makes it the active topic and opens its lesson at the
+  first unfinished section. The Lessons tab still opens the full outline.
+- **Card headers:** a 2 dp divider (group `on` colour at 35%) between the icon well and the title.
+- **Buttons have icons:** AR Scanner `crop-free`, 3D Viewer `view-in-ar`, Instructional Videos
+  `play-circle`, Quiz `quiz`, Follow the blood `water-drop`, Progress Report `insert-chart`,
+  Achievements `emoji-events`, AI Tutor `smart-toy`.
+- **Continue card:** a divider (`board.track`) between the picture and the text; progress fill
+  `board.progress` (green).
 
 ## 3. Lessons (1.1)
 

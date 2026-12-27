@@ -449,3 +449,18 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   Home card, "Supplementary Videos → Instructional Videos" (client outline wording).
 - **Still open:** a science teacher's check of each video (notes in `docs/09-videos.md`); the
   videos add about 72 MB to the APK.
+
+## Home menu refresh (2026-12-27)
+
+- **Client:** a mockup of Home with the six systems as tiles in the Lessons card, dividers in the
+  card headers, icons on the buttons and a green Continue bar
+  (`design/client-feedback/2026-12-27-menu/`).
+- **Owner chose:** the app's own model renders in the tiles (not the mockup's illustrations),
+  module order (not the mockup's order), a tile opens that lesson where the pupil left off, and all
+  the other tweaks. "Lesson Outline" and "Discussions and Activities" are gone from Home; the
+  Lessons tab is the outline.
+- **Lessons card renders outside the two-column grid.** Inside the wrapping row, Android ignored its
+  100% basis and squeezed it into one column.
+- **Icon buttons keep their label's natural width** (capped at 80%). Shrunk to the exact measured
+  width, "AI Tutor" lost its last word on the tablet.
+- New token `board.progress` (docs/01).

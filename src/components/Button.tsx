@@ -110,6 +110,7 @@ export function Button({
         style={[
           small || flat ? ui.text.bodyStrong : ui.text.button,
           styles.label,
+          icon ? styles.iconLabel : null,
           { color: palette.on },
         ]}
       >
@@ -141,5 +142,8 @@ const useStyles = themed(() =>
       flexShrink: 1,
       paddingHorizontal: spacing[3],
     },
+    // Beside an icon, a label shrunk to its exact measured width can lose its last word on
+    // Android ("AI Tutor" drew as "AI"). Natural width, capped, wraps only when it must.
+    iconLabel: { flexShrink: 0, maxWidth: '80%' },
   }),
 );

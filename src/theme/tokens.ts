@@ -41,6 +41,8 @@ export type ThemeColors = {
     bg: string;
     on: string;
     track: string;
+    /** Continue progress fill on the chalkboard. */
+    progress: string;
     wood: string;
     woodEdge: string;
   };
@@ -71,6 +73,7 @@ export const lightColors: ThemeColors = {
     bg: '#1e5748',
     on: '#ffffff',
     track: 'rgba(255,255,255,0.25)',
+    progress: '#5bdc6c',
     wood: '#c98b4a',
     woodEdge: '#94602b',
   },
@@ -154,6 +157,7 @@ export const darkColors: ThemeColors = {
     bg: '#143b31',
     on: '#ffffff',
     track: 'rgba(255,255,255,0.25)',
+    progress: '#4fc960',
     wood: '#8a5e33',
     woodEdge: '#5c3d1f',
   },
