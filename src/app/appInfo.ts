@@ -4,7 +4,7 @@
 export const APP_NAME = 'Body Explorer AR';
 
 /** Must equal `versionName` in android/app/build.gradle (checked by a test). */
-export const APP_VERSION = '1.6-phone-layout';
+export const APP_VERSION = '1.7-videos-quizzes';
 
 export const APP_DEVELOPER = 'George Distura';
 

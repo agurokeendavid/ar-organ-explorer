@@ -82,8 +82,8 @@ android {
         applicationId "com.arorganexplorer"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
-        versionName "1.6-phone-layout"
+        versionCode 9
+        versionName "1.7-videos-quizzes"
     }
     signingConfigs {
         debug {
