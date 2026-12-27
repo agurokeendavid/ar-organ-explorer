@@ -11,6 +11,7 @@ const PER_PROFILE_TABLES = [
   'badge',
   'tutor_message',
   'activity_progress',
+  'video_watch',
 ];
 
 export function getProfiles(): Profile[] {

@@ -9,10 +9,11 @@
 import type { BadgeFeature } from '../data/content';
 
 /**
- * Features a pupil can use in this build. Badges for any other feature (videos, games) stay
+ * Features a pupil can use in this build. Badges for any other feature (games) stay
  * hidden on Achievements until the feature is added here.
  */
 export const BUILT_FEATURES: ReadonlySet<BadgeFeature> = new Set<BadgeFeature>([
   'tutor',
   'ar',
+  'videos',
 ]);

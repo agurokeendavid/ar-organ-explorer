@@ -69,6 +69,7 @@ describe('badge catalog', () => {
       quizAttempts: [],
       arPlacements: [],
       activityProgress: [],
+      videoWatches: [],
       tutorQuestionCount: 0,
       organSectionCounts: { heart: 4, lungs: 4, brain: 4 },
       publishedOrganIds: ['heart', 'lungs', 'brain'],
@@ -76,7 +77,7 @@ describe('badge catalog', () => {
     const withoutRule = keys(
       getVisibleBadges(entries, [heart, lungs, brain], all),
     ).filter(key => !(key in rules));
-    expect(withoutRule).toEqual(['video_fan', 'game_player', 'game_champion']);
+    expect(withoutRule).toEqual(['game_player', 'game_champion']);
   });
 
   it('names any key, including topics not yet published', () => {

@@ -101,6 +101,17 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
       ],
     },
     {
+      key: 'videos',
+      name: 'Supplementary Videos',
+      icon: 'play-circle',
+      items: [
+        {
+          label: 'Instructional Videos',
+          onPress: () => navigation.navigate('Videos', { organId }),
+        },
+      ],
+    },
+    {
       key: 'assess',
       name: 'Assessment',
       icon: 'quiz',

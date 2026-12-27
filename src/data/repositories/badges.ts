@@ -7,6 +7,7 @@ import { getAllArPlacements } from './arPlacement';
 import { getAllProgress } from './lessonProgress';
 import { getAllQuizAttempts } from './quizAttempt';
 import { countUserQuestions } from './tutorThread';
+import { getAllVideoWatches } from './videoWatch';
 
 export function getEarnedBadgeKeys(): string[] {
   const result = getDb().execute<{ key: string }>(
@@ -37,7 +38,7 @@ export function onBadgesEarned(listener: Listener): () => void {
 /**
  * Single home for badge evaluation, per docs/05-data-model.md: call this
  * after every write to lesson_progress, quiz_attempt, activity_progress,
- * ar_placement or tutor_message so newly-earned badges get persisted immediately.
+ * ar_placement, tutor_message or video_watch so newly-earned badges get persisted immediately.
  *
  * `announce: false` skips the shell pop-up, for screens that show new badges themselves
  * (Results).
@@ -58,6 +59,7 @@ export function evaluateAndPersistBadges(
     quizAttempts: getAllQuizAttempts(),
     arPlacements: getAllArPlacements(),
     activityProgress: getAllActivityProgress(),
+    videoWatches: getAllVideoWatches(),
     tutorQuestionCount: countUserQuestions(),
     organSectionCounts,
     publishedOrganIds: getPublishedOrgans().map(organ => organ.id),

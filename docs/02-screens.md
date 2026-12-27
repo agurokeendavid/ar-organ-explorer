@@ -12,8 +12,8 @@ tokens when they are.
 
 - **Navigation:** Home, Lessons, AR & 3D (opens the AR Scanner, which offers the 3D Viewer), Quiz, Progress. Bottom bar on phones
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
-  pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor is on the rail
-  only (the bottom bar keeps five entries). Videos and Games are added when they are built. Achievements opens from Progress and Home.
+  pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor and Videos are on the rail
+  only (the bottom bar keeps five entries). Games is added when it is built. Achievements opens from Progress and Home.
   On a short landscape window (a phone on its side) the bar is compact, with each icon beside its
   label, and the header band has less padding.
 - **Header band:** the group's colour (chalkboard for Home and the pupil screens), 48 dp back button,
@@ -193,7 +193,7 @@ badge's group colour with its icon, the name, how to earn it, and **Earned** (su
 (muted). Not-yet cards have a dashed neutral border and a grey medal. Opened from Progress (**See
 achievements**) and Home (Learning Progress → Achievements). The list, names and wording come from
 `content.json` → `badges` (README → Achievements). A topic badge ("Circulatory Expert") is shown
-for each published topic; badges for unbuilt features (AR, videos, games, and the tutor in release
+for each published topic; badges for unbuilt features (games, and the tutor in release
 builds) are hidden. Badges earned outside Results pop up as **New badge: …**† at the bottom of
 the content area (above the bottom bar, or beside the rail) for 4 s, so the screen title stays
 readable; tapping it opens Achievements.
@@ -229,7 +229,28 @@ not in the nav bar. One plain card, every row in the same small type (label, the
 Version (`versionName`), 3D models (each published model credit once), Fonts, Developed by
 George Distura. The developer line is deliberately not emphasised (owner, 2026-12-27).
 
-## Videos (3.1) and Games (4.3)
+## Videos (3.1; built 2026-12-27)
+
+Videos colour band, "Videos", subtitle "{n} of {total} watched"†. Opens from the rail (wide
+windows) and Home → Supplementary Videos → Instructional Videos, starting on the active topic.
+One bundled video per published system (`docs/09-videos.md`), so it plays with no internet.
+
+- **Player** — 16:9 frame, radius `lg`, `camera.bg` behind the picture, the platform's own
+  controls (play/pause, seek, ±5/15 s, full screen). Paused until the pupil presses play and
+  whenever the screen loses focus. Spinner while loading; on error "This video can't play right
+  now."† with **Try again**†.
+- **Caption** — system name (`h3`) and a **Watched**† chip (`success` colours, check icon) once
+  the video has played to the end. While a topic only has the placeholder clip: "Placeholder
+  clip. The video for this system is coming soon."† (`small`, muted).
+- **Topic list** — one row per system: model picture (64 dp tablet / 52 dp phone), system name,
+  and a play icon or a green check when watched. The selected row has a videos-colour border and
+  tint. Choosing a row also makes it the active topic.
+- **Layout** — phone and portrait tablet: player above the list. Wide windows: player (3/5)
+  beside the list (2/5).
+- Finishing a video records `video_watch` and evaluates badges (Video Fan pops up as a toast).
+- Empty state (no published topic has a video): "No videos yet."†
+
+## Games (4.3)
 
 Not built. See README "Follow-up questions to send to the client".
 

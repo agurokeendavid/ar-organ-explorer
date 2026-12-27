@@ -91,6 +91,11 @@ above is version 1.
 - `app_state` keeps only tablet-wide values (`setting:theme`).
 - Existing data becomes the profile "Explorer 1"; a clean install starts with none.
 
+### Version 4: videos
+
+- `video_watch (profile_id, organ_id, watched_at)`, primary key `(profile_id, organ_id)`: one row
+  once that topic's video has played to the end (first finish wins). Removed with its profile.
+
 ## Derived values
 
 | UI value | Derivation |
@@ -117,7 +122,8 @@ above is version 1.
 | `curious_mind` | ≥ 5 tutor questions asked |
 | `streak_3` | streak ≥ 3 (lessons, quizzes, AR and activities all count) |
 | `full_explorer` | six topics are published and every section of each is completed (hidden topics never count; the badge is hidden until then, `minTopics: 6`) |
-| `video_fan`, `game_player`, `game_champion` | no rule until videos and games are built |
+| `video_fan` | any `video_watch` row |
+| `game_player`, `game_champion` | no rule until games are built |
 
 Rules live in `src/data/badgeRules.ts`; names, wording, icons and which feature a badge needs live in
 `content.json` → `badges.list`. Earned rows whose key is no longer listed (the old `lung_learner`)

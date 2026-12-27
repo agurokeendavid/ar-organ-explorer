@@ -11,7 +11,7 @@ export type Destination = {
   railOnly?: boolean;
 };
 
-// Videos and games join when they are built (README "App flow").
+// Games join when they are built (README "App flow").
 export const DESTINATIONS: Destination[] = [
   { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName', 'About'] },
   {
@@ -25,6 +25,13 @@ export const DESTINATIONS: Destination[] = [
     label: 'AR & 3D',
     icon: 'view-in-ar',
     screens: ['Viewer', 'ARScan'],
+  },
+  {
+    key: 'videos',
+    label: 'Videos',
+    icon: 'play-circle',
+    screens: ['Videos'],
+    railOnly: true,
   },
   { key: 'assess', label: 'Quiz', icon: 'quiz', screens: ['Quiz', 'Results'] },
   {

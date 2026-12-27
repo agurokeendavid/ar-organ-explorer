@@ -13,6 +13,7 @@ import { ProgressScreen } from '../../screens/Progress/ProgressScreen';
 import { QuizScreen } from '../../screens/Quiz/QuizScreen';
 import { ResultsScreen } from '../../screens/Results/ResultsScreen';
 import { TutorScreen } from '../../screens/Tutor/TutorScreen';
+import { VideosScreen } from '../../screens/Videos/VideosScreen';
 import { ViewerScreen } from '../../screens/Viewer/ViewerScreen';
 import { WelcomeScreen } from '../../screens/Welcome/WelcomeScreen';
 import { WhoScreen } from '../../screens/Who/WhoScreen';
@@ -55,6 +56,7 @@ export function PupilNavigator() {
       <Stack.Screen name="Achievements" component={AchievementsScreen} />
       <Stack.Screen name="EditName" component={EditNameScreen} />
       <Stack.Screen name="Tutor" component={TutorScreen} />
+      <Stack.Screen name="Videos" component={VideosScreen} />
       <Stack.Screen name="About" component={AboutScreen} />
     </Stack.Navigator>
   );

@@ -12,6 +12,11 @@ export type ActivityProgressRow = {
   completed_at: number;
 };
 
+export type VideoWatchRow = {
+  organ_id: string;
+  watched_at: number;
+};
+
 /** The circulation route activity that earns Blood Traveler. */
 export const BLOOD_TRAVELER_ACTIVITY = {
   organId: 'heart',
@@ -29,6 +34,7 @@ export type BadgeContext = {
   quizAttempts: QuizAttemptRow[];
   arPlacements: ArPlacementRow[];
   activityProgress: ActivityProgressRow[];
+  videoWatches: VideoWatchRow[];
   tutorQuestionCount: number;
   /** Every organ id the app knows about, with the authored section count for that organ. */
   organSectionCounts: Record<string, number>;
@@ -59,7 +65,7 @@ function isFullyExplored(ctx: BadgeContext): boolean {
 
 /**
  * Which badges the pupil has earned, by key. Badges for features that are not built yet
- * (videos, games) have no rule and so are never earned here.
+ * (games) have no rule and so are never earned here.
  */
 export function evaluateBadges(ctx: BadgeContext): Record<string, boolean> {
   const activityTimestamps = [
@@ -91,6 +97,7 @@ export function evaluateBadges(ctx: BadgeContext): Record<string, boolean> {
     ),
     ar_beginner: ctx.arPlacements.length > 0,
     ar_adventurer: getOrgansInArCount(ctx.arPlacements) >= 3,
+    video_fan: ctx.videoWatches.length > 0,
     curious_mind: ctx.tutorQuestionCount >= 5,
     streak_3: streak >= 3,
     full_explorer: isFullyExplored(ctx),

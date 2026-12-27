@@ -64,6 +64,7 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
 | Animation | `react-native-reanimated` |
 | Permissions | `react-native-permissions` |
 | Connectivity | `@react-native-community/netinfo` (display only — never gating) |
+| Video | `react-native-video` (bundled files only, no streaming) |
 
 If you deviate, write the reason into `docs/decisions.md` (create it) in one line.
 
@@ -84,6 +85,7 @@ src/
 assets/
   fonts/          BricolageGrotesque-*.ttf, SourceSans3-*.ttf
   models/         *.glb
+  videos/         <organ id>.mp4 (docs/09-videos.md)
 ```
 
 ## Styling rules

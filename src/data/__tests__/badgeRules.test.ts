@@ -9,6 +9,7 @@ const emptyContext: BadgeContext = {
   quizAttempts: [],
   arPlacements: [],
   activityProgress: [],
+  videoWatches: [],
   tutorQuestionCount: 0,
   organSectionCounts: { heart: 4, lungs: 6 },
   publishedOrganIds: ['heart', 'lungs'],
@@ -228,5 +229,14 @@ describe('evaluateBadges', () => {
         evaluateBadges({ ...ctx, organSectionCounts, lessonProgress: finish(six) }).full_explorer,
       ).toBe(false);
     });
+  });
+
+  it('earns Video Fan after the first watched video', () => {
+    expect(evaluateBadges(emptyContext).video_fan).toBe(false);
+    const ctx: BadgeContext = {
+      ...emptyContext,
+      videoWatches: [{ organ_id: 'heart', watched_at: daysAgo(0) }],
+    };
+    expect(evaluateBadges(ctx).video_fan).toBe(true);
   });
 });

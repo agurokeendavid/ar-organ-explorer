@@ -23,6 +23,7 @@ export type RootStackParamList = {
   Achievements: undefined;
   EditName: undefined;
   Tutor: undefined;
+  Videos: { organId?: OrganId } | undefined;
   About: undefined;
 };
 

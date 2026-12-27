@@ -12,7 +12,7 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Videos and games are not built yet |
+| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Supplementary Videos are built with a placeholder clip until the real videos arrive; games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. **C2 Respiratory** is published from `Respiratory System.docx`: 4 sections and a 5-question quiz ([delivery doc](docs/content-delivery/02-respiratory.md)). **C3 Digestive** is published from `Digestive System.docx`: 4 sections (with the food's journey as six ordered steps) and a 5-question quiz ([delivery doc](docs/content-delivery/03-digestive.md)). **C4 Skeletal** is published from `Skeletal System.docx`: 4 sections (with the four joint types and their comparison list) and a 5-question quiz ([delivery doc](docs/content-delivery/04-skeletal.md)). **C5 Muscular** is published from `Muscular System.docx`: 4 sections (with the three muscle types and the biceps and triceps steps) and a 5-question quiz ([delivery doc](docs/content-delivery/05-muscular.md)); it takes the visible catalog slot Brain held (Brain and Kidneys stay hidden with their ids and saved records). The owner let C2–C6 start with earlier device and reviewer checks still open (2026-12-12). **C6 Reproductive** is published (2026-12-21) from `Reproductive System.docx`: 4 sections, a 5-question quiz, and male and female models ([delivery doc](docs/content-delivery/06-reproductive.md)); it takes the slot Kidneys held |
 | 3D model | `assets/models/heart.glb`, `lungs.glb`, `digestive-system.glb`, `skeleton.glb`, `muscular-system.glb` and `reproductive-system.glb` (male) are real models from BodyParts3D (CC BY-SA 2.1 JP); `reproductive-system-female.glb` is from the HuBMAP Human Reference Atlas (CC BY 4.0). The viewer shows each credit. The other two GLBs (brain, kidneys) are still placeholders and are hidden from pupils |
 | Pilot build | `1.6-phone-layout` (versionCode 8, 2026-12-21, arm64 only): all six topics, the AR card view fix and the narrow-phone layout. The AI Tutor answers from saved answers with no internet. AR scans the printed cards (all six topics) (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the model on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
@@ -59,18 +59,17 @@ at any time.
 | 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | Built (M7): scans the printed AR card; "Place on a table" as a fallback. Needs an ARCore device |
 | 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Built (M7): labels, info sheet, Rotate / Scale / Move, Reset |
 | 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built, with Organ detail merged in |
-| 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | **New.** Not built; no videos supplied |
+| 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | Built (2026-12-27): one bundled video per system, plays offline; each plays a placeholder clip until its video is supplied (docs/09-videos.md) |
 | 4.1 | Assessment | Quiz | Answers questions based on the lesson | Built |
 | 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
-| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; badges for videos and games appear when those are built |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; Video Fan since the Videos screen; badges for games appear when those are built |
 | 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Saved answers only, works with no internet |
 | 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them |
 
 **Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D (opens the AR
-Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor (Videos
-joins when built), and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
+Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor and Videos, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
 is in the header of every screen.
 
 ### Decisions from the owner and client
@@ -78,7 +77,7 @@ is in the header of every screen.
 | Topic | Decision |
 |---|---|
 | AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, two for Reproductive (male and female), in a **ready-made PDF of seven cards** that the school prints once. Table placement stays as a fallback for now (owner, 2026-12-10); the client may still drop it (follow-up 1) |
-| Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic |
+| Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic. One per system, bundled so it plays offline; the owner generates them with Gemini CLI (owner, 2026-12-27) |
 | Games | Planned later and built as the **final task** |
 | AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
 | Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. Built one at a time, each committed and then paused for the owner's OK (owner, 2026-12-12). All six are published (Reproductive on 2026-12-21) |
@@ -207,7 +206,7 @@ published.
 
 The app is **offline-first**: lessons, quizzes, the 3D viewer, AR, progress and saved tutor
 answers all work with no internet connection. No custom backend is required for v1. The tutor
-stays offline; bundling the videos is follow-up question 5.
+stays offline, and the videos are bundled in the app.
 
 **Target platform:** Android phones and tablets. React Native + TypeScript, ViroReact + ARCore
 for AR, SQLite for local data, local GLB/GLTF models.
@@ -257,6 +256,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 | `docs/06-ai-tutor.md` | Offline tutor behavior and the pluggable API boundary |
 | `docs/07-build-plan.md` | Milestones as agent-sized tasks, in dependency order |
 | `docs/08-content-update.md` | The six-module content update plan (C1–C6) and pilot checklist |
+| `docs/09-videos.md` | Supplementary Videos: file spec, how to add a video, Gemini CLI workflow and prompts |
 | `docs/content-delivery/` | One review document per published topic (C1: Circulatory, C2: Respiratory, C3: Digestive, C4: Skeletal, C5: Muscular, C6: Reproductive) |
 | `docs/decisions.md` | Recorded choices and deviations (renderer, models, pilot catalog, …) |
 | `data/content.json` | Seed content: organs, parts, lesson sections, quiz, tutor answers, badges |
