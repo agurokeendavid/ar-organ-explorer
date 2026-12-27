@@ -205,7 +205,8 @@ side the nav bar hides (Back leads out) and the controls sit above the text, bes
 Wide: question card with the robot on the left, answers on the right. Answers have coloured letters,
 which become a check or a cross after **Check answer**; a wrong pick shakes, a correct one pops with
 confetti. CORRECT / NOT QUITE, the picked option's feedback when wrong, and the explanation. Each
-question opens at its top; rotating keeps the answer.
+question opens at its top; rotating keeps the answer. Each quiz has the client's 20 questions, in order.
+A pupil who leaves halfway continues at the first question they haven't checked.
 
 **Locked** (client, 2026-12-27): until every section is read and the video watched, every way into
 the quiz (Home → Assessment → Quiz, the Quiz tab, the path's quiz node) shows one centred card
@@ -219,7 +220,7 @@ from the lesson re-checks, so the quiz shows once it unlocks.
 
 ## 10. Results (4.2)
 
-New badge pill, stars, score, note, then one card per question: "You said", **Correct answer** when
+New badge pill, stars (one per question, smaller above 10 questions), score, note, then one card per question: "You said", **Correct answer** when
 wrong, and the explanation. **Try again**, **Back to lessons**.
 
 ## 11. Progress Report (5.1)

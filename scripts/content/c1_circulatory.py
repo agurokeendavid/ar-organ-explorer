@@ -7,6 +7,9 @@ formatting: list bullets rendered as "• ", sub-headings marked "### ", option 
 quiz screen already shows CORRECT / NOT QUITE. Traceability lives in each `source`.
 Reviewer copy: docs/content-delivery/01-circulatory.md (keep in sync).
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c1_circulatory.py data/content.json
 """
 import json

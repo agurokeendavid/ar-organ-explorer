@@ -19,6 +19,9 @@ describes the unshipped Figure 9) is left out. The supporting organs (liver, gal
 pancreas) follow the food's journey in section 3 instead of preceding it.
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/03-digestive.md.
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c3_digestive.py data/content.json
 """
 import json

@@ -279,9 +279,35 @@ Figure: none shipped (see Illustrations).
 | Pulmonary artery | The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery. | `pulmonary_artery` | Circulatory System.docx › Assessment item 10, feedback for C |
 | Pulmonary veins | After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium. | `pulmonary_veins` | Circulatory System.docx › Assessment item 11, feedback for A |
 
-### Quiz (5 of the module's 20 assessment items)
+### Quiz (20 of the module's 20 assessment items)
 
-#### Q1 — Assessment item 3 (lesson section 2)
+#### Q1 — Assessment item 1 (lesson section 2)
+
+> During a school fun run, Daniel notices that his heartbeat becomes faster after running several laps. Why does this happen?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | The heart needs to rest after running. | The heart does not beat faster because it needs to rest. It works harder to meet the body's needs during exercise. |
+| B ✅ | The body needs more oxygen and nutrients during physical activity. | During physical activity, muscles need more oxygen and nutrients. The heart pumps blood faster to help deliver these materials. |
+| C | The blood stops moving when the body exercises. | Blood continues circulating during exercise. It does not stop moving. |
+| D | The lungs take over the function of the heart. | The lungs help exchange oxygen and carbon dioxide, but they do not replace the heart's pumping function. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): During physical activity, muscles need more oxygen and nutrients. The heart pumps blood faster to help deliver these materials.
+
+#### Q2 — Assessment item 2 (lesson section 2)
+
+> A doctor explains that the heart works like a water pump. Which statement BEST describes this comparison?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | The heart stores blood until the body needs it. | The heart does not simply store blood. It continuously pumps blood. |
+| B | The heart produces oxygen for the blood. | The lungs are responsible for providing oxygen to the blood, not the heart. |
+| C ✅ | The heart pushes blood through blood vessels to different parts of the body. | Like a pump that moves water through pipes, the heart pushes blood through blood vessels. |
+| D | The heart removes all waste materials from the body. | Blood carries waste materials away from body cells, while the heart provides the pumping force. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): Like a pump that moves water through pipes, the heart pushes blood through blood vessels.
+
+#### Q3 — Assessment item 3 (lesson section 2)
 
 > During a science activity, the teacher shows a picture of the circulatory system. A learner identifies the heart, blood, and blood vessels as its major parts. Why are all three important?
 
@@ -294,7 +320,7 @@ Figure: none shipped (see Illustrations).
 
 Correct: **A** (index 0). Explanation (`why`, always shown): The heart pumps blood, blood carries important materials, and blood vessels provide pathways for circulation.
 
-#### Q2 — Assessment item 4 (lesson section 2)
+#### Q4 — Assessment item 4 (lesson section 2)
 
 > Maria accidentally cuts her finger while preparing an art project. After a few minutes, the bleeding begins to slow down. Which component of the blood helps stop the bleeding?
 
@@ -307,7 +333,33 @@ Correct: **A** (index 0). Explanation (`why`, always shown): The heart pumps blo
 
 Correct: **D** (index 3). Explanation (`why`, always shown): Platelets help form blood clots that slow down or stop bleeding.
 
-#### Q3 — Assessment item 7 (lesson section 2)
+#### Q5 — Assessment item 5 (lesson section 2)
+
+> During a laboratory activity, learners observe that red blood cells contain a substance that helps carry oxygen. What is the main purpose of this function?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | To help the body fight germs | Fighting germs is the function of white blood cells. |
+| B ✅ | To deliver oxygen to body cells | Red blood cells contain hemoglobin, which helps transport oxygen to different body parts. |
+| C | To stop bleeding from wounds | Platelets help stop bleeding by forming blood clots. |
+| D | To produce new blood vessels | Red blood cells do not produce blood vessels. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Red blood cells contain hemoglobin, which helps transport oxygen to different body parts.
+
+#### Q6 — Assessment item 6 (lesson section 2)
+
+> Carlo gets sick because germs enter his body. Which component of his blood helps protect him against these harmful germs?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Platelets | Platelets help stop bleeding. |
+| B | Plasma | Plasma transports blood cells and dissolved substances. |
+| C ✅ | White blood cells | White blood cells help the body defend itself against germs and infections. |
+| D | Red blood cells | Red blood cells mainly transport oxygen. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): White blood cells help the body defend itself against germs and infections.
+
+#### Q7 — Assessment item 7 (lesson section 2)
 
 > A learner compares arteries and veins using a model of the circulatory system. Which statement correctly describes their difference?
 
@@ -320,20 +372,137 @@ Correct: **D** (index 3). Explanation (`why`, always shown): Platelets help form
 
 Correct: **A** (index 0). Explanation (`why`, always shown): This is the main difference between arteries and veins based on the direction of blood flow.
 
-#### Q4 — Assessment item 12 (lesson section 3)
+#### Q8 — Assessment item 8 (lesson section 2)
+
+> The teacher explains that capillaries are very small blood vessels. Why are these tiny vessels important to the body?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | They pump blood like the heart. | The heart pumps blood. Capillaries do not pump blood. |
+| B | They store oxygen for future use. | Capillaries are pathways for exchanging materials, not storage areas for oxygen. |
+| C | They prevent blood from reaching the body cells. | Capillaries allow materials to reach body cells rather than prevent their delivery. |
+| D ✅ | They allow oxygen, nutrients, and waste materials to move between the blood and body cells. | Their thin walls allow oxygen and nutrients to move into body cells and waste materials to enter the blood. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): Their thin walls allow oxygen and nutrients to move into body cells and waste materials to enter the blood.
+
+#### Q9 — Assessment item 9 (lesson section 3)
+
+> After playing football, Mark's leg muscles need oxygen to continue working. Which pathway correctly describes how oxygen-rich blood reaches his leg muscles?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Heart → Veins → Lungs → Body cells | Veins generally return blood toward the heart; they are not the main pathway for delivering oxygen-rich blood to body cells. |
+| B ✅ | Lungs → Left side of the heart → Arteries → Capillaries → Body cells | Blood receives oxygen in the lungs, returns to the left side of the heart, and is pumped through arteries and capillaries to body cells. |
+| C | Body cells → Right side of the heart → Arteries → Lungs | The pathway begins with blood returning from the body and does not describe the delivery of oxygen to the muscles. |
+| D | Lungs → Right side of the heart → Veins → Body cells | The right side of the heart pumps oxygen-poor blood toward the lungs. It does not send oxygen-rich blood directly to the body through veins. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Blood receives oxygen in the lungs, returns to the left side of the heart, and is pumped through arteries and capillaries to body cells.
+
+#### Q10 — Assessment item 10 (lesson section 3)
+
+> Blood returning from different parts of the body enters the right side of the heart. Where does the right side of the heart pump this blood next?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | To the stomach | The right side of the heart does not directly pump blood to the stomach. |
+| B | Directly to the brain | Blood must first pass through the lungs to receive oxygen. |
+| C ✅ | To the lungs | The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery. |
+| D | To the left side of the heart without passing through the lungs | Blood passes through the lungs before returning to the left side of the heart. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery.
+
+#### Q11 — Assessment item 11 (lesson section 3)
+
+> Inside the lungs, blood releases carbon dioxide and receives oxygen. What happens after this process?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | Oxygen-rich blood returns to the left side of the heart. | After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium. |
+| B | Oxygen-rich blood immediately returns to the stomach. | Blood does not travel directly from the lungs to the stomach. |
+| C | Blood stops circulating throughout the body. | Blood continues circulating after receiving oxygen. |
+| D | Blood returns to the right side of the heart. | Oxygen-rich blood returns to the left side, not the right side, of the heart. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium.
+
+#### Q12 — Assessment item 12 (lesson section 3)
 
 > During a class discussion, the teacher asks the learners to identify the correct sequence of blood circulation. Which sequence shows the correct pathway?
 
 | Shown | Option | Feedback shown when picked |
 | --- | --- | --- |
 | A | Left side of the heart → Lungs → Right side of the heart → Body | It begins with the left side of the heart instead of the right side. |
-| B | Body → Left side of the heart → Lungs → Right side of the heart | It places the body before the lungs in the circulation sequence. |
+| B | Body → Left side of the heart → Lungs → Right side of the heart | Blood from the body returns to the right side of the heart, not the left side. |
 | C | Lungs → Right side of the heart → Body → Left side of the heart | It incorrectly sends blood from the lungs to the right side of the heart. |
 | D ✅ | Right side of the heart → Lungs → Left side of the heart → Body | This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body. |
 
 Correct: **D** (index 3). Explanation (`why`, always shown): This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body.
 
-#### Q5 — Assessment item 18 (lesson section 4)
+#### Q13 — Assessment item 13 (lesson section 3)
+
+> Ana learns that blood carries oxygen and nutrients to the cells. What happens to the blood after delivering these materials to the body cells?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | It immediately stops moving. | Blood does not stop circulating after delivering oxygen and nutrients. |
+| B ✅ | It collects carbon dioxide and other waste materials before returning toward the heart. | Blood collects carbon dioxide and other waste materials from the body cells and returns toward the heart. |
+| C | It changes into a solid substance. | Blood remains a liquid as it circulates throughout the body. |
+| D | It returns to the lungs without passing through the heart. | Blood returns to the heart before being pumped toward the lungs. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Blood collects carbon dioxide and other waste materials from the body cells and returns toward the heart.
+
+#### Q14 — Assessment item 14 (lesson section 3)
+
+> During a science experiment, two learners compare pulmonary and systemic circulation. Which statement correctly explains pulmonary circulation?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | It is the movement of blood between the heart and the lungs. | Pulmonary circulation transports oxygen-poor blood from the right side of the heart to the lungs and returns oxygen-rich blood to the left side. |
+| B | It is the movement of food from the stomach to the intestines. | Moving food through the digestive system is not pulmonary circulation. |
+| C | It is the movement of blood between the heart and the rest of the body. | This describes systemic circulation. |
+| D | It is the movement of air into and out of the lungs. | This describes breathing, not blood circulation. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): Pulmonary circulation transports oxygen-poor blood from the right side of the heart to the lungs and returns oxygen-rich blood to the left side.
+
+#### Q15 — Assessment item 15 (lesson section 3)
+
+> A learner explains that systemic circulation is responsible for delivering oxygen-rich blood to different body parts. Which pathway BEST describes this process?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Right side of the heart → Lungs → Left side of the heart | This describes pulmonary circulation, not systemic circulation. |
+| B | Lungs → Right side of the heart → Body | The right side of the heart sends blood to the lungs, not directly to the body. |
+| C ✅ | Left side of the heart → Body → Right side of the heart | Systemic circulation begins when the left side pumps oxygen-rich blood to the body. Blood then returns to the right side of the heart. |
+| D | Body → Lungs → Left side of the heart | This is not the correct sequence of systemic circulation. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): Systemic circulation begins when the left side pumps oxygen-rich blood to the body. Blood then returns to the right side of the heart.
+
+#### Q16 — Assessment item 16 (lesson section 1)
+
+> A learner asks why the circulatory system must continuously transport blood throughout the body. Which answer is the MOST accurate?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Because blood is needed only when a person exercises. | The body needs blood circulation even when resting or sleeping. |
+| B | Because blood keeps the bones from becoming longer. | Blood does not primarily function to make bones longer. |
+| C | Because the heart needs to practice pumping blood. | The heart does not pump blood simply for practice. |
+| D ✅ | Because body cells continuously need oxygen and nutrients and must remove waste materials. | Body cells need a continuous supply of oxygen and nutrients and need waste materials carried away. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): Body cells need a continuous supply of oxygen and nutrients and need waste materials carried away.
+
+#### Q17 — Assessment item 17 (lesson section 2)
+
+> Imagine that a person's blood vessels become blocked, preventing enough blood from reaching a certain part of the body. What is the most likely effect?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | The affected body cells may not receive enough oxygen and nutrients. | Blocked blood vessels can reduce blood flow, preventing cells from receiving enough oxygen and nutrients. |
+| B | The affected body cells will produce unlimited energy. | Cells cannot produce unlimited energy without the materials they need. |
+| C | The heart will no longer need to pump blood. | The heart must continue pumping blood throughout the body. |
+| D | The body will stop producing carbon dioxide. | Body cells continue producing carbon dioxide as part of their normal activities. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): Blocked blood vessels can reduce blood flow, preventing cells from receiving enough oxygen and nutrients.
+
+#### Q18 — Assessment item 18 (lesson section 4)
 
 > During a health lesson, the teacher asks learners how to maintain a healthy circulatory system. Which combination of habits is the BEST choice?
 
@@ -346,20 +515,49 @@ Correct: **D** (index 3). Explanation (`why`, always shown): This is the correct
 
 Correct: **B** (index 1). Explanation (`why`, always shown): These habits support the health of the heart and blood vessels.
 
+#### Q19 — Assessment item 19 (lesson section 2)
+
+> After conducting a heartbeat investigation, Lea observes that her pulse is faster after marching in place than when she is resting. What conclusion can she make?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Physical activity causes the heart to stop pumping blood. | Physical activity does not cause the heart to stop pumping blood. |
+| B | The heart only works when a person is moving. | The heart works continuously, even when a person is resting or sleeping. |
+| C ✅ | The heart pumps blood faster during physical activity to help meet the body's increased needs. | A faster pulse after exercise shows that the heart is working harder to deliver oxygen and nutrients to the body. |
+| D | The blood vessels disappear during exercise. | Blood vessels remain present and continue transporting blood during exercise. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): A faster pulse after exercise shows that the heart is working harder to deliver oxygen and nutrients to the body.
+
+#### Q20 — Assessment item 20 (lesson section 2)
+
+> Imagine that the heart, blood, and blood vessels are compared to a delivery service. Which comparison BEST explains how the circulatory system works?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | The heart is the delivery package, blood is the road, and blood vessels are the driver. | The heart is not the package, and blood vessels are not the driver. |
+| B | The heart is the road, blood is the building, and blood vessels are the package. | The heart is not the road, and blood is not a building. |
+| C | The heart is the passenger, blood is the driver, and blood vessels are the destination. | Blood vessels are not the destination; they are the pathways through which blood travels. |
+| D ✅ | The heart is the pump or delivery center, blood carries the materials, and blood vessels are the pathways. | This comparison clearly explains how the heart, blood, and blood vessels work together to deliver important materials throughout the body. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): This comparison clearly explains how the heart, blood, and blood vessels work together to deliver important materials throughout the body.
+
 <!-- END GENERATED CONTENT -->
 
-### Assessment items not used in the pilot quiz
+### Quiz source and corrections (2026-12-27)
 
-Items 1, 2, 5, 6, 8–11, 13–17, 19 and 20 are unused. The five chosen items sample the
-brief's four areas: roles of heart, blood and vessels (items 3, 4, 7), the route through the
-lungs and body (item 12), and healthy habits (item 18).
+All 20 questions come from the client's `Circulatory quiz.docx`
+(`design/client-feedback/2026-12-27-questions/`, with a readable `.md` copy) in the same order.
+They replace the earlier 5-question quiz. `scripts/content/client_quiz.py` imports them and checks
+every answer key against its option and its "Correct." explanation. Missing final full stops were
+added. Notes elsewhere in this document about a 5-item quiz, and their Q1–Q5 numbers, describe the
+earlier version.
 
-**Item 4 mapping check.** Word lays the options out in two columns
-(`A. Red blood cells … C. Plasma` / `B. White blood cells … D. Platelets`), and the key
-"Correct Answer: D. Platelets" sits in the same paragraph. The letters and the a–d feedback
-order were checked against the Word numbering: display order A–D = Red blood cells, White
-blood cells, Plasma, Platelets, so the answer is index 3. Item 18's options come from an
-auto-numbered upper-letter list; the A–D order was checked the same way (answer B = index 1).
+Corrected with the owner's approval; **the client still has to confirm:**
+
+| Item | In the Word file | In the app |
+| --- | --- | --- |
+| 12 | The explanation for B gave the wrong reason ("It places the body before the lungs in the circulation sequence.") | "Blood from the body returns to the right side of the heart, not the left side." |
+| 15 | The explanation for A said the pathway is "in the wrong direction", but it is correct pulmonary circulation | "This describes pulmonary circulation, not systemic circulation." |
 
 ## Illustrations
 

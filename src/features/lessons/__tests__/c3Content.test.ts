@@ -33,7 +33,7 @@ describe('C3 digestive content', () => {
 
   it('publishes Digestive after Circulatory and Respiratory, with its own question set', () => {
     expect(getPublishedOrgans().map(o => o.id).slice(0, 3)).toEqual(['heart', 'lungs', 'digestive']);
-    expect(getQuestionSetVersion('digestive')).toBe('digestive:c3');
+    expect(getQuestionSetVersion('digestive')).toBe('digestive:q20-2026-12-27');
   });
 
   it('keeps totalLessons equal to the published section count', () => {
@@ -128,8 +128,8 @@ describe('C3 digestive content', () => {
     ]);
   });
 
-  it('has five quiz items with in-range answers, per-option feedback and sections', () => {
-    expect(questions).toHaveLength(5);
+  it('has 20 quiz items with in-range answers, per-option feedback and sections', () => {
+    expect(questions).toHaveLength(20);
     questions.forEach(q => {
       expect(q.options).toHaveLength(4);
       expect(q.options[q.answer]).toBeDefined();
@@ -143,7 +143,7 @@ describe('C3 digestive content', () => {
 
   it('maps the source answer letters to the right options', () => {
     const answerOf = (item: number) => {
-      const q = questions.find(x => x.source?.endsWith(`item ${item}`))!;
+      const q = questions.find(x => x.source?.endsWith(` item ${item}`))!;
       return q.options[q.answer];
     };
     expect(answerOf(1)).toBe('Mouth'); // B

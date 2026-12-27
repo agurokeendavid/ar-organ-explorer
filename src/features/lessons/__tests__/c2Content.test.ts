@@ -27,7 +27,7 @@ describe('C2 respiratory content', () => {
 
   it('publishes Respiratory after Circulatory, with its own question set', () => {
     expect(getPublishedOrgans().map(o => o.id).slice(0, 2)).toEqual(['heart', 'lungs']);
-    expect(getQuestionSetVersion('lungs')).toBe('lungs:c2');
+    expect(getQuestionSetVersion('lungs')).toBe('lungs:q20-2026-12-27');
   });
 
   it('keeps totalLessons equal to the published section count', () => {
@@ -76,8 +76,8 @@ describe('C2 respiratory content', () => {
     });
   });
 
-  it('has five quiz items with in-range answers, per-option feedback and sections', () => {
-    expect(questions).toHaveLength(5);
+  it('has 20 quiz items with in-range answers, per-option feedback and sections', () => {
+    expect(questions).toHaveLength(20);
     questions.forEach(q => {
       expect(q.options).toHaveLength(4);
       expect(q.options[q.answer]).toBeDefined();
@@ -91,7 +91,7 @@ describe('C2 respiratory content', () => {
 
   it('maps the source answer letters to the right options', () => {
     const answerOf = (item: number) => {
-      const q = questions.find(x => x.source?.endsWith(`item ${item}`))!;
+      const q = questions.find(x => x.source?.endsWith(` item ${item}`))!;
       return q.options[q.answer];
     };
     expect(answerOf(1)).toBe('It filters, warms, and moistens the air we breathe.');

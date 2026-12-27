@@ -10,6 +10,9 @@ screen already shows CORRECT / NOT QUITE. Word layout artifacts are dropped (a r
 for review: "Why Do We Breathe Faster During Physical? Activities?".
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/02-respiratory.md.
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c2_respiratory.py data/content.json
 """
 import json

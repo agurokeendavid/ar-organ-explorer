@@ -727,6 +727,44 @@
   "quiz": {
     "heart": [
       {
+        "q": "During a school fun run, Daniel notices that his heartbeat becomes faster after running several laps. Why does this happen?",
+        "options": [
+          "The heart needs to rest after running.",
+          "The body needs more oxygen and nutrients during physical activity.",
+          "The blood stops moving when the body exercises.",
+          "The lungs take over the function of the heart."
+        ],
+        "answer": 1,
+        "why": "During physical activity, muscles need more oxygen and nutrients. The heart pumps blood faster to help deliver these materials.",
+        "feedback": [
+          "The heart does not beat faster because it needs to rest. It works harder to meet the body's needs during exercise.",
+          "During physical activity, muscles need more oxygen and nutrients. The heart pumps blood faster to help deliver these materials.",
+          "Blood continues circulating during exercise. It does not stop moving.",
+          "The lungs help exchange oxygen and carbon dioxide, but they do not replace the heart's pumping function."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 1"
+      },
+      {
+        "q": "A doctor explains that the heart works like a water pump. Which statement BEST describes this comparison?",
+        "options": [
+          "The heart stores blood until the body needs it.",
+          "The heart produces oxygen for the blood.",
+          "The heart pushes blood through blood vessels to different parts of the body.",
+          "The heart removes all waste materials from the body."
+        ],
+        "answer": 2,
+        "why": "Like a pump that moves water through pipes, the heart pushes blood through blood vessels.",
+        "feedback": [
+          "The heart does not simply store blood. It continuously pumps blood.",
+          "The lungs are responsible for providing oxygen to the blood, not the heart.",
+          "Like a pump that moves water through pipes, the heart pushes blood through blood vessels.",
+          "Blood carries waste materials away from body cells, while the heart provides the pumping force."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 2"
+      },
+      {
         "q": "During a science activity, the teacher shows a picture of the circulatory system. A learner identifies the heart, blood, and blood vessels as its major parts. Why are all three important?",
         "options": [
           "They work together to transport materials throughout the body.",
@@ -743,7 +781,7 @@
           "These three parts depend on one another to perform circulation."
         ],
         "section": 1,
-        "source": "Circulatory System.docx › Assessment item 3"
+        "source": "Circulatory quiz.docx › Assessment item 3"
       },
       {
         "q": "Maria accidentally cuts her finger while preparing an art project. After a few minutes, the bleeding begins to slow down. Which component of the blood helps stop the bleeding?",
@@ -762,7 +800,45 @@
           "Platelets help form blood clots that slow down or stop bleeding."
         ],
         "section": 1,
-        "source": "Circulatory System.docx › Assessment item 4"
+        "source": "Circulatory quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "During a laboratory activity, learners observe that red blood cells contain a substance that helps carry oxygen. What is the main purpose of this function?",
+        "options": [
+          "To help the body fight germs",
+          "To deliver oxygen to body cells",
+          "To stop bleeding from wounds",
+          "To produce new blood vessels"
+        ],
+        "answer": 1,
+        "why": "Red blood cells contain hemoglobin, which helps transport oxygen to different body parts.",
+        "feedback": [
+          "Fighting germs is the function of white blood cells.",
+          "Red blood cells contain hemoglobin, which helps transport oxygen to different body parts.",
+          "Platelets help stop bleeding by forming blood clots.",
+          "Red blood cells do not produce blood vessels."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 5"
+      },
+      {
+        "q": "Carlo gets sick because germs enter his body. Which component of his blood helps protect him against these harmful germs?",
+        "options": [
+          "Platelets",
+          "Plasma",
+          "White blood cells",
+          "Red blood cells"
+        ],
+        "answer": 2,
+        "why": "White blood cells help the body defend itself against germs and infections.",
+        "feedback": [
+          "Platelets help stop bleeding.",
+          "Plasma transports blood cells and dissolved substances.",
+          "White blood cells help the body defend itself against germs and infections.",
+          "Red blood cells mainly transport oxygen."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 6"
       },
       {
         "q": "A learner compares arteries and veins using a model of the circulatory system. Which statement correctly describes their difference?",
@@ -781,7 +857,83 @@
           "Not all arteries and veins carry oxygen-rich blood. For example, the pulmonary artery carries oxygen-poor blood, while the pulmonary veins carry oxygen-rich blood."
         ],
         "section": 1,
-        "source": "Circulatory System.docx › Assessment item 7"
+        "source": "Circulatory quiz.docx › Assessment item 7"
+      },
+      {
+        "q": "The teacher explains that capillaries are very small blood vessels. Why are these tiny vessels important to the body?",
+        "options": [
+          "They pump blood like the heart.",
+          "They store oxygen for future use.",
+          "They prevent blood from reaching the body cells.",
+          "They allow oxygen, nutrients, and waste materials to move between the blood and body cells."
+        ],
+        "answer": 3,
+        "why": "Their thin walls allow oxygen and nutrients to move into body cells and waste materials to enter the blood.",
+        "feedback": [
+          "The heart pumps blood. Capillaries do not pump blood.",
+          "Capillaries are pathways for exchanging materials, not storage areas for oxygen.",
+          "Capillaries allow materials to reach body cells rather than prevent their delivery.",
+          "Their thin walls allow oxygen and nutrients to move into body cells and waste materials to enter the blood."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 8"
+      },
+      {
+        "q": "After playing football, Mark's leg muscles need oxygen to continue working. Which pathway correctly describes how oxygen-rich blood reaches his leg muscles?",
+        "options": [
+          "Heart → Veins → Lungs → Body cells",
+          "Lungs → Left side of the heart → Arteries → Capillaries → Body cells",
+          "Body cells → Right side of the heart → Arteries → Lungs",
+          "Lungs → Right side of the heart → Veins → Body cells"
+        ],
+        "answer": 1,
+        "why": "Blood receives oxygen in the lungs, returns to the left side of the heart, and is pumped through arteries and capillaries to body cells.",
+        "feedback": [
+          "Veins generally return blood toward the heart; they are not the main pathway for delivering oxygen-rich blood to body cells.",
+          "Blood receives oxygen in the lungs, returns to the left side of the heart, and is pumped through arteries and capillaries to body cells.",
+          "The pathway begins with blood returning from the body and does not describe the delivery of oxygen to the muscles.",
+          "The right side of the heart pumps oxygen-poor blood toward the lungs. It does not send oxygen-rich blood directly to the body through veins."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 9"
+      },
+      {
+        "q": "Blood returning from different parts of the body enters the right side of the heart. Where does the right side of the heart pump this blood next?",
+        "options": [
+          "To the stomach",
+          "Directly to the brain",
+          "To the lungs",
+          "To the left side of the heart without passing through the lungs"
+        ],
+        "answer": 2,
+        "why": "The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery.",
+        "feedback": [
+          "The right side of the heart does not directly pump blood to the stomach.",
+          "Blood must first pass through the lungs to receive oxygen.",
+          "The right ventricle pumps oxygen-poor blood toward the lungs through the pulmonary artery.",
+          "Blood passes through the lungs before returning to the left side of the heart."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 10"
+      },
+      {
+        "q": "Inside the lungs, blood releases carbon dioxide and receives oxygen. What happens after this process?",
+        "options": [
+          "Oxygen-rich blood returns to the left side of the heart.",
+          "Oxygen-rich blood immediately returns to the stomach.",
+          "Blood stops circulating throughout the body.",
+          "Blood returns to the right side of the heart."
+        ],
+        "answer": 0,
+        "why": "After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium.",
+        "feedback": [
+          "After receiving oxygen in the lungs, blood travels through the pulmonary veins to the left atrium.",
+          "Blood does not travel directly from the lungs to the stomach.",
+          "Blood continues circulating after receiving oxygen.",
+          "Oxygen-rich blood returns to the left side, not the right side, of the heart."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 11"
       },
       {
         "q": "During a class discussion, the teacher asks the learners to identify the correct sequence of blood circulation. Which sequence shows the correct pathway?",
@@ -795,12 +947,107 @@
         "why": "This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body.",
         "feedback": [
           "It begins with the left side of the heart instead of the right side.",
-          "It places the body before the lungs in the circulation sequence.",
+          "Blood from the body returns to the right side of the heart, not the left side.",
           "It incorrectly sends blood from the lungs to the right side of the heart.",
           "This is the correct basic pathway: the right side pumps blood to the lungs, the left side receives oxygen-rich blood and then pumps it to the body."
         ],
         "section": 2,
-        "source": "Circulatory System.docx › Assessment item 12"
+        "source": "Circulatory quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "Ana learns that blood carries oxygen and nutrients to the cells. What happens to the blood after delivering these materials to the body cells?",
+        "options": [
+          "It immediately stops moving.",
+          "It collects carbon dioxide and other waste materials before returning toward the heart.",
+          "It changes into a solid substance.",
+          "It returns to the lungs without passing through the heart."
+        ],
+        "answer": 1,
+        "why": "Blood collects carbon dioxide and other waste materials from the body cells and returns toward the heart.",
+        "feedback": [
+          "Blood does not stop circulating after delivering oxygen and nutrients.",
+          "Blood collects carbon dioxide and other waste materials from the body cells and returns toward the heart.",
+          "Blood remains a liquid as it circulates throughout the body.",
+          "Blood returns to the heart before being pumped toward the lungs."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 13"
+      },
+      {
+        "q": "During a science experiment, two learners compare pulmonary and systemic circulation. Which statement correctly explains pulmonary circulation?",
+        "options": [
+          "It is the movement of blood between the heart and the lungs.",
+          "It is the movement of food from the stomach to the intestines.",
+          "It is the movement of blood between the heart and the rest of the body.",
+          "It is the movement of air into and out of the lungs."
+        ],
+        "answer": 0,
+        "why": "Pulmonary circulation transports oxygen-poor blood from the right side of the heart to the lungs and returns oxygen-rich blood to the left side.",
+        "feedback": [
+          "Pulmonary circulation transports oxygen-poor blood from the right side of the heart to the lungs and returns oxygen-rich blood to the left side.",
+          "Moving food through the digestive system is not pulmonary circulation.",
+          "This describes systemic circulation.",
+          "This describes breathing, not blood circulation."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 14"
+      },
+      {
+        "q": "A learner explains that systemic circulation is responsible for delivering oxygen-rich blood to different body parts. Which pathway BEST describes this process?",
+        "options": [
+          "Right side of the heart → Lungs → Left side of the heart",
+          "Lungs → Right side of the heart → Body",
+          "Left side of the heart → Body → Right side of the heart",
+          "Body → Lungs → Left side of the heart"
+        ],
+        "answer": 2,
+        "why": "Systemic circulation begins when the left side pumps oxygen-rich blood to the body. Blood then returns to the right side of the heart.",
+        "feedback": [
+          "This describes pulmonary circulation, not systemic circulation.",
+          "The right side of the heart sends blood to the lungs, not directly to the body.",
+          "Systemic circulation begins when the left side pumps oxygen-rich blood to the body. Blood then returns to the right side of the heart.",
+          "This is not the correct sequence of systemic circulation."
+        ],
+        "section": 2,
+        "source": "Circulatory quiz.docx › Assessment item 15"
+      },
+      {
+        "q": "A learner asks why the circulatory system must continuously transport blood throughout the body. Which answer is the MOST accurate?",
+        "options": [
+          "Because blood is needed only when a person exercises.",
+          "Because blood keeps the bones from becoming longer.",
+          "Because the heart needs to practice pumping blood.",
+          "Because body cells continuously need oxygen and nutrients and must remove waste materials."
+        ],
+        "answer": 3,
+        "why": "Body cells need a continuous supply of oxygen and nutrients and need waste materials carried away.",
+        "feedback": [
+          "The body needs blood circulation even when resting or sleeping.",
+          "Blood does not primarily function to make bones longer.",
+          "The heart does not pump blood simply for practice.",
+          "Body cells need a continuous supply of oxygen and nutrients and need waste materials carried away."
+        ],
+        "section": 0,
+        "source": "Circulatory quiz.docx › Assessment item 16"
+      },
+      {
+        "q": "Imagine that a person's blood vessels become blocked, preventing enough blood from reaching a certain part of the body. What is the most likely effect?",
+        "options": [
+          "The affected body cells may not receive enough oxygen and nutrients.",
+          "The affected body cells will produce unlimited energy.",
+          "The heart will no longer need to pump blood.",
+          "The body will stop producing carbon dioxide."
+        ],
+        "answer": 0,
+        "why": "Blocked blood vessels can reduce blood flow, preventing cells from receiving enough oxygen and nutrients.",
+        "feedback": [
+          "Blocked blood vessels can reduce blood flow, preventing cells from receiving enough oxygen and nutrients.",
+          "Cells cannot produce unlimited energy without the materials they need.",
+          "The heart must continue pumping blood throughout the body.",
+          "Body cells continue producing carbon dioxide as part of their normal activities."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 17"
       },
       {
         "q": "During a health lesson, the teacher asks learners how to maintain a healthy circulatory system. Which combination of habits is the BEST choice?",
@@ -819,7 +1066,45 @@
           "Regular physical activity is important for maintaining a healthy circulatory system."
         ],
         "section": 3,
-        "source": "Circulatory System.docx › Assessment item 18"
+        "source": "Circulatory quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "After conducting a heartbeat investigation, Lea observes that her pulse is faster after marching in place than when she is resting. What conclusion can she make?",
+        "options": [
+          "Physical activity causes the heart to stop pumping blood.",
+          "The heart only works when a person is moving.",
+          "The heart pumps blood faster during physical activity to help meet the body's increased needs.",
+          "The blood vessels disappear during exercise."
+        ],
+        "answer": 2,
+        "why": "A faster pulse after exercise shows that the heart is working harder to deliver oxygen and nutrients to the body.",
+        "feedback": [
+          "Physical activity does not cause the heart to stop pumping blood.",
+          "The heart works continuously, even when a person is resting or sleeping.",
+          "A faster pulse after exercise shows that the heart is working harder to deliver oxygen and nutrients to the body.",
+          "Blood vessels remain present and continue transporting blood during exercise."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "Imagine that the heart, blood, and blood vessels are compared to a delivery service. Which comparison BEST explains how the circulatory system works?",
+        "options": [
+          "The heart is the delivery package, blood is the road, and blood vessels are the driver.",
+          "The heart is the road, blood is the building, and blood vessels are the package.",
+          "The heart is the passenger, blood is the driver, and blood vessels are the destination.",
+          "The heart is the pump or delivery center, blood carries the materials, and blood vessels are the pathways."
+        ],
+        "answer": 3,
+        "why": "This comparison clearly explains how the heart, blood, and blood vessels work together to deliver important materials throughout the body.",
+        "feedback": [
+          "The heart is not the package, and blood vessels are not the driver.",
+          "The heart is not the road, and blood is not a building.",
+          "Blood vessels are not the destination; they are the pathways through which blood travels.",
+          "This comparison clearly explains how the heart, blood, and blood vessels work together to deliver important materials throughout the body."
+        ],
+        "section": 1,
+        "source": "Circulatory quiz.docx › Assessment item 20"
       }
     ],
     "lungs": [
@@ -840,26 +1125,159 @@
           "The diaphragm helps breathing by contracting and relaxing, but it is not controlled by the nose."
         ],
         "section": 1,
-        "source": "Respiratory System.docx › Assessment item 1"
+        "source": "Respiratory quiz.docx › Assessment item 1"
       },
       {
-        "q": "Which sequence correctly shows the pathway of air during inhalation?",
+        "q": "Carlo accidentally breathes in air containing dust while walking along a busy road. Which structures inside his nose help trap dust particles before they travel farther into the respiratory system?",
         "options": [
-          "Nose → Windpipe → Bronchi → Bronchioles → Alveoli",
-          "Lungs → Nose → Windpipe → Bronchi → Alveoli",
-          "Windpipe → Nose → Lungs → Bronchioles → Alveoli",
-          "Nose → Lungs → Stomach → Windpipe → Alveoli"
+          "Alveoli and bronchi",
+          "Diaphragm and lungs",
+          "Nasal hairs and mucus",
+          "Blood vessels and capillaries"
         ],
-        "answer": 0,
-        "why": "Air passes through the nose, throat, windpipe, bronchi, and bronchioles before reaching the alveoli.",
+        "answer": 2,
+        "why": "Nasal hairs and mucus help trap dust and other particles before they travel deeper into the respiratory system.",
         "feedback": [
-          "Air passes through the nose, throat, windpipe, bronchi, and bronchioles before reaching the alveoli.",
-          "Air enters through the nose before reaching the windpipe and lungs.",
-          "The nose comes before the windpipe, not after it.",
-          "The stomach is part of the digestive system and is not part of the pathway of air."
+          "Alveoli and bronchi are found inside the lungs and carry or exchange air.",
+          "The diaphragm helps breathing, while the lungs are responsible for gas exchange.",
+          "Nasal hairs and mucus help trap dust and other particles before they travel deeper into the respiratory system.",
+          "Blood vessels and capillaries transport blood and are involved in gas exchange, not filtering air inside the nose."
         ],
         "section": 1,
-        "source": "Respiratory System.docx › Assessment item 15"
+        "source": "Respiratory quiz.docx › Assessment item 2"
+      },
+      {
+        "q": "After entering the nose, air travels through a tube that connects the throat to the lungs. What is this structure called?",
+        "options": [
+          "Windpipe",
+          "Diaphragm",
+          "Alveoli",
+          "Rib cage"
+        ],
+        "answer": 0,
+        "why": "The windpipe, or trachea, connects the throat to the lungs and carries air.",
+        "feedback": [
+          "The windpipe, or trachea, connects the throat to the lungs and carries air.",
+          "The diaphragm is a muscle below the lungs that helps in breathing.",
+          "Alveoli are tiny air sacs where gas exchange occurs.",
+          "The rib cage protects the lungs and other organs inside the chest."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 3"
+      },
+      {
+        "q": "During a classroom demonstration, the teacher shows a model of the windpipe with C-shaped cartilage rings. Why are these rings important?",
+        "options": [
+          "They produce oxygen for the body.",
+          "They absorb nutrients from food.",
+          "They help the lungs pump blood.",
+          "They help keep the windpipe open so air can pass through."
+        ],
+        "answer": 3,
+        "why": "The cartilage rings support the windpipe and prevent it from collapsing during breathing.",
+        "feedback": [
+          "The windpipe does not produce oxygen.",
+          "Nutrient absorption mainly happens in the small intestine.",
+          "The heart pumps blood, while the lungs exchange gases.",
+          "The cartilage rings support the windpipe and prevent it from collapsing during breathing."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "The windpipe divides into two branches, with one entering each lung. What are these branches called?",
+        "options": [
+          "Alveoli",
+          "Bronchi",
+          "Capillaries",
+          "Bronchioles"
+        ],
+        "answer": 1,
+        "why": "The windpipe divides into two bronchi, with one branch entering each lung.",
+        "feedback": [
+          "Alveoli are tiny air sacs where gas exchange takes place.",
+          "The windpipe divides into two bronchi, with one branch entering each lung.",
+          "Capillaries are tiny blood vessels surrounding the alveoli.",
+          "Bronchioles are smaller branches that develop from the bronchi inside the lungs."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 5"
+      },
+      {
+        "q": "A learner observes a picture of two soft, spongy organs inside the chest. The teacher explains that these organs allow oxygen to enter the blood and carbon dioxide to leave it. Which organs are being described?",
+        "options": [
+          "Kidneys",
+          "Heart",
+          "Lungs",
+          "Stomach"
+        ],
+        "answer": 2,
+        "why": "The lungs are responsible for gas exchange, allowing oxygen to enter the blood and carbon dioxide to leave it.",
+        "feedback": [
+          "Kidneys filter waste from the blood and produce urine.",
+          "The heart pumps blood throughout the body.",
+          "The lungs are responsible for gas exchange, allowing oxygen to enter the blood and carbon dioxide to leave it.",
+          "The stomach helps digest food."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 6"
+      },
+      {
+        "q": "Inside the lungs are millions of tiny air sacs surrounded by small blood vessels. What are these air sacs called?",
+        "options": [
+          "Alveoli",
+          "Bronchi",
+          "Capillaries",
+          "Nasal cavities"
+        ],
+        "answer": 0,
+        "why": "Alveoli are tiny air sacs surrounded by capillaries where oxygen and carbon dioxide are exchanged.",
+        "feedback": [
+          "Alveoli are tiny air sacs surrounded by capillaries where oxygen and carbon dioxide are exchanged.",
+          "Bronchi carry air from the windpipe into the lungs.",
+          "Capillaries are tiny blood vessels surrounding the alveoli.",
+          "Nasal cavities are located inside the nose and help filter and prepare incoming air."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 7"
+      },
+      {
+        "q": "During gas exchange, oxygen moves from the alveoli into the blood. Why is this process important?",
+        "options": [
+          "It helps the stomach digest food.",
+          "It allows the lungs to produce blood.",
+          "It removes all water from the body.",
+          "It supplies oxygen that body cells need to release energy from food."
+        ],
+        "answer": 3,
+        "why": "Body cells need oxygen to release energy from food through cellular processes.",
+        "feedback": [
+          "Food digestion is performed by the digestive system.",
+          "The lungs do not produce blood; blood cells are produced mainly in bone marrow.",
+          "Removing water is not the main function of gas exchange.",
+          "Body cells need oxygen to release energy from food through cellular processes."
+        ],
+        "section": 3,
+        "source": "Respiratory quiz.docx › Assessment item 8"
+      },
+      {
+        "q": "When you breathe out, carbon dioxide leaves your body. Where does this carbon dioxide come from?",
+        "options": [
+          "The food stored inside the stomach.",
+          "The waste gas produced by body cells during their activities.",
+          "The dust trapped inside the nose.",
+          "The oxygen stored inside the windpipe."
+        ],
+        "answer": 1,
+        "why": "Body cells produce carbon dioxide as a waste product. The blood transports it to the lungs for removal.",
+        "feedback": [
+          "The stomach is part of the digestive system and does not produce the carbon dioxide that is carried to the lungs.",
+          "Body cells produce carbon dioxide as a waste product. The blood transports it to the lungs for removal.",
+          "Dust trapped inside the nose is not the source of carbon dioxide.",
+          "Oxygen is used by cells, and carbon dioxide is produced as a waste product."
+        ],
+        "section": 3,
+        "source": "Respiratory quiz.docx › Assessment item 9"
       },
       {
         "q": "During inhalation, the diaphragm contracts and moves downward. What happens to the chest cavity?",
@@ -878,7 +1296,102 @@
           "The chest cavity changes size during normal breathing."
         ],
         "section": 2,
-        "source": "Respiratory System.docx › Assessment item 10"
+        "source": "Respiratory quiz.docx › Assessment item 10"
+      },
+      {
+        "q": "A learner takes a deep breath before swimming. Which statement BEST describes what happens during inhalation?",
+        "options": [
+          "The diaphragm contracts, moves downward, and allows air to enter the lungs.",
+          "The diaphragm relaxes and pushes air out of the lungs.",
+          "The lungs become smaller as air enters.",
+          "Carbon dioxide immediately leaves the body."
+        ],
+        "answer": 0,
+        "why": "During inhalation, the diaphragm contracts and moves downward, increasing the space inside the chest cavity.",
+        "feedback": [
+          "During inhalation, the diaphragm contracts and moves downward, increasing the space inside the chest cavity.",
+          "The diaphragm relaxes during exhalation, not inhalation.",
+          "The lungs expand during inhalation rather than become smaller.",
+          "Carbon dioxide is mainly released during exhalation."
+        ],
+        "section": 2,
+        "source": "Respiratory quiz.docx › Assessment item 11"
+      },
+      {
+        "q": "After taking a deep breath, Ana slowly breathes out. What happens to her diaphragm during exhalation?",
+        "options": [
+          "It contracts and moves downward.",
+          "It becomes larger and fills with air.",
+          "It stops functioning.",
+          "It relaxes and moves upward."
+        ],
+        "answer": 3,
+        "why": "During exhalation, the diaphragm relaxes and moves upward, helping reduce the space inside the chest cavity.",
+        "feedback": [
+          "The diaphragm contracts and moves downward during inhalation.",
+          "The diaphragm is a muscle, not an organ that fills with air.",
+          "The diaphragm continues to function during normal breathing.",
+          "During exhalation, the diaphragm relaxes and moves upward, helping reduce the space inside the chest cavity."
+        ],
+        "section": 2,
+        "source": "Respiratory quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "A child notices that breathing becomes faster after running around the playground. What is the BEST explanation for this change?",
+        "options": [
+          "The lungs stop receiving oxygen during exercise.",
+          "The muscles need more oxygen, and the body must remove more carbon dioxide.",
+          "The stomach needs more air to digest food.",
+          "The nose produces more oxygen when the body moves."
+        ],
+        "answer": 1,
+        "why": "Active muscles use more oxygen and produce more carbon dioxide, so breathing becomes faster to meet the body's needs.",
+        "feedback": [
+          "The lungs continue receiving oxygen during exercise.",
+          "Active muscles use more oxygen and produce more carbon dioxide, so breathing becomes faster to meet the body's needs.",
+          "The stomach does not require extra air to digest food.",
+          "The nose does not produce oxygen. Oxygen comes from the air we breathe."
+        ],
+        "section": 3,
+        "source": "Respiratory quiz.docx › Assessment item 13"
+      },
+      {
+        "q": "A learner has a blocked nose because of a cold. Which statement BEST explains why breathing may become difficult through the nose?",
+        "options": [
+          "The lungs stop working completely.",
+          "The diaphragm becomes unable to move.",
+          "The nasal passage becomes blocked, making it harder for air to pass through.",
+          "The windpipe changes into a blood vessel."
+        ],
+        "answer": 2,
+        "why": "Swelling and mucus during a cold can narrow the nasal passages and make breathing through the nose difficult.",
+        "feedback": [
+          "A blocked nose does not mean the lungs have completely stopped working.",
+          "The diaphragm can still move even when the nose is blocked.",
+          "Swelling and mucus during a cold can narrow the nasal passages and make breathing through the nose difficult.",
+          "The windpipe does not change into a blood vessel."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 14"
+      },
+      {
+        "q": "Which sequence correctly shows the pathway of air during inhalation?",
+        "options": [
+          "Nose → Windpipe → Bronchi → Bronchioles → Alveoli",
+          "Lungs → Nose → Windpipe → Bronchi → Alveoli",
+          "Windpipe → Nose → Lungs → Bronchioles → Alveoli",
+          "Nose → Lungs → Stomach → Windpipe → Alveoli"
+        ],
+        "answer": 0,
+        "why": "Air passes through the nose, throat, windpipe, bronchi, and bronchioles before reaching the alveoli.",
+        "feedback": [
+          "Air passes through the nose, throat, windpipe, bronchi, and bronchioles before reaching the alveoli.",
+          "Air enters through the nose before reaching the windpipe and lungs.",
+          "The nose comes before the windpipe, not after it.",
+          "The stomach is part of the digestive system and is not part of the pathway of air."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 15"
       },
       {
         "q": "Imagine that the alveoli are damaged and cannot exchange gases properly. Which process would be MOST affected?",
@@ -897,7 +1410,26 @@
           "The alveoli are the main sites of gas exchange. Damage to them can make it difficult for oxygen to enter the blood and carbon dioxide to leave it."
         ],
         "section": 3,
-        "source": "Respiratory System.docx › Assessment item 16"
+        "source": "Respiratory quiz.docx › Assessment item 16"
+      },
+      {
+        "q": "During a science activity, learners are asked to explain how the nose, windpipe, and lungs work together. Which statement provides the MOST accurate explanation?",
+        "options": [
+          "The nose pumps blood, the windpipe produces oxygen, and the lungs digest food.",
+          "The nose filters incoming air, the windpipe carries air, and the lungs exchange oxygen and carbon dioxide.",
+          "The lungs filter all dust, the nose exchanges gases, and the windpipe pumps blood.",
+          "The windpipe absorbs oxygen directly from food, while the lungs remove solid waste."
+        ],
+        "answer": 1,
+        "why": "Each major organ has a specific function, and they work together to make breathing and gas exchange possible.",
+        "feedback": [
+          "The nose does not pump blood, the windpipe does not produce oxygen, and the lungs do not digest food.",
+          "Each major organ has a specific function, and they work together to make breathing and gas exchange possible.",
+          "The lungs exchange gases, while the nose filters air. The windpipe does not pump blood.",
+          "The windpipe does not absorb oxygen from food, and the lungs do not remove solid waste."
+        ],
+        "section": 1,
+        "source": "Respiratory quiz.docx › Assessment item 17"
       },
       {
         "q": "Which of the following activities BEST helps maintain a healthy respiratory system?",
@@ -916,7 +1448,45 @@
           "Dusty and poorly ventilated places may expose people to harmful particles and pollutants."
         ],
         "section": 3,
-        "source": "Respiratory System.docx › Assessment item 18"
+        "source": "Respiratory quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "Four learners explain what happens when a person breathes in and breathes out. Which learner gives the CORRECT explanation?",
+        "options": [
+          "\"During inhalation, the diaphragm contracts and moves downward. During exhalation, it relaxes and moves upward.\"",
+          "\"During inhalation, the diaphragm relaxes and moves upward. During exhalation, it contracts and moves downward.\"",
+          "\"During inhalation, the lungs become smaller. During exhalation, they expand.\"",
+          "\"During inhalation and exhalation, the diaphragm does not move.\""
+        ],
+        "answer": 0,
+        "why": "This statement accurately describes the movement of the diaphragm during inhalation and exhalation.",
+        "feedback": [
+          "This statement accurately describes the movement of the diaphragm during inhalation and exhalation.",
+          "The diaphragm does not relax during inhalation; it contracts and moves downward.",
+          "The lungs expand during inhalation and become smaller during exhalation.",
+          "The diaphragm moves during normal breathing to help air enter and leave the lungs."
+        ],
+        "section": 2,
+        "source": "Respiratory quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "During a school science exhibit, four learners explain the importance of the respiratory system. Which learner provides the MOST complete explanation?",
+        "options": [
+          "\"The respiratory system is only responsible for allowing air to enter the nose.\"",
+          "\"The respiratory system works only when a person is running or exercising.\"",
+          "\"The respiratory system helps digest food and distribute nutrients throughout the body.\"",
+          "\"The respiratory system brings oxygen into the body, allows gas exchange in the lungs, and removes carbon dioxide through breathing.\""
+        ],
+        "answer": 3,
+        "why": "This statement explains the major role of the respiratory system in taking in oxygen and removing carbon dioxide.",
+        "feedback": [
+          "The respiratory system does more than allow air to enter the nose. It also performs gas exchange.",
+          "Breathing happens continuously, even when a person is resting or sleeping.",
+          "Digestion and nutrient distribution are functions mainly associated with the digestive and circulatory systems.",
+          "This statement explains the major role of the respiratory system in taking in oxygen and removing carbon dioxide."
+        ],
+        "section": 0,
+        "source": "Respiratory quiz.docx › Assessment item 20"
       }
     ],
     "digestive": [
@@ -937,26 +1507,140 @@
           "The large intestine mainly absorbs remaining water and helps form waste."
         ],
         "section": 1,
-        "source": "Digestive System.docx › Assessment item 1"
+        "source": "Digestive quiz.docx › Assessment item 1"
       },
       {
-        "q": "Which of the following shows the CORRECT pathway of food through the digestive system?",
+        "q": "Ana accidentally swallows a small piece of bread. The bread moves downward toward her stomach even when she is standing. What makes this movement possible?",
         "options": [
-          "Mouth → Gullet → Stomach → Small Intestine → Large Intestine",
-          "Mouth → Stomach → Gullet → Large Intestine → Small Intestine",
-          "Stomach → Mouth → Small Intestine → Gullet → Large Intestine",
-          "Mouth → Small Intestine → Stomach → Gullet → Large Intestine"
+          "The stomach pulls the bread downward.",
+          "The teeth push the bread into the stomach.",
+          "The esophagus uses wave-like muscle movements called peristalsis.",
+          "The small intestine pulls the bread toward itself."
+        ],
+        "answer": 2,
+        "why": "Peristalsis is the wave-like contraction and relaxation of muscles that pushes food through the esophagus.",
+        "feedback": [
+          "The stomach receives food but does not pull it through the esophagus.",
+          "Teeth chew food but do not push it toward the stomach.",
+          "Peristalsis is the wave-like contraction and relaxation of muscles that pushes food through the esophagus.",
+          "The small intestine receives food after it leaves the stomach."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 2"
+      },
+      {
+        "q": "A learner eats rice during breakfast. While chewing, saliva mixes with the rice and begins breaking down starch. Which substance in saliva helps perform this process?",
+        "options": [
+          "Amylase",
+          "Bile",
+          "Stomach acid",
+          "Water only"
         ],
         "answer": 0,
-        "why": "This is the correct pathway followed by food through the major digestive organs.",
+        "why": "Amylase is an enzyme in saliva that begins breaking down starch into simpler sugars.",
         "feedback": [
-          "This is the correct pathway followed by food through the major digestive organs.",
-          "Food passes through the gullet before reaching the stomach, and the small intestine comes before the large intestine.",
-          "Food enters through the mouth, not the stomach.",
-          "Food must pass through the stomach before entering the small intestine."
+          "Amylase is an enzyme in saliva that begins breaking down starch into simpler sugars.",
+          "Bile helps break large fat droplets into smaller droplets in the small intestine.",
+          "Stomach acid is found in the stomach, not saliva.",
+          "Water moistens food but does not perform the starch-digesting action of amylase."
         ],
-        "section": 2,
-        "source": "Digestive System.docx › Assessment item 15"
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 3"
+      },
+      {
+        "q": "After eating lunch, food reaches the stomach. The stomach muscles squeeze and mix the food with digestive juices. What is the main result of this process?",
+        "options": [
+          "Food immediately becomes solid waste.",
+          "All nutrients enter the blood.",
+          "Water is completely removed from the food.",
+          "Food becomes a thick, soupy mixture called chyme."
+        ],
+        "answer": 3,
+        "why": "The stomach churns food and mixes it with digestive juices, forming chyme.",
+        "feedback": [
+          "Solid waste is formed later in the large intestine.",
+          "Most nutrient absorption happens in the small intestine.",
+          "The large intestine absorbs much of the remaining water.",
+          "The stomach churns food and mixes it with digestive juices, forming chyme."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "A learner asks why the stomach produces acid. Which answer BEST explains its importance?",
+        "options": [
+          "It absorbs all nutrients from food.",
+          "It helps break down food and kills many harmful microorganisms.",
+          "It transports food to the mouth.",
+          "It forms solid waste from undigested food."
+        ],
+        "answer": 1,
+        "why": "Stomach acid helps digestion, particularly protein digestion, and kills many harmful microorganisms.",
+        "feedback": [
+          "Most nutrient absorption happens in the small intestine.",
+          "Stomach acid helps digestion, particularly protein digestion, and kills many harmful microorganisms.",
+          "The esophagus transports food toward the stomach.",
+          "The large intestine helps form solid waste."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 5"
+      },
+      {
+        "q": "During a science lesson, the teacher explains that most nutrients from digested food enter the bloodstream through the walls of a particular organ. Which organ is being described?",
+        "options": [
+          "Stomach",
+          "Gullet",
+          "Small intestine",
+          "Large intestine"
+        ],
+        "answer": 2,
+        "why": "Most nutrients are absorbed through the walls of the small intestine into the blood.",
+        "feedback": [
+          "The stomach mixes food with digestive juices but does not absorb most nutrients.",
+          "The gullet transports swallowed food to the stomach.",
+          "Most nutrients are absorbed through the walls of the small intestine into the blood.",
+          "The large intestine mainly absorbs remaining water and some salts."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 6"
+      },
+      {
+        "q": "Inside the small intestine are millions of tiny finger-like structures that help absorb nutrients. What are these structures called?",
+        "options": [
+          "Villi",
+          "Teeth",
+          "Muscles",
+          "Cartilage"
+        ],
+        "answer": 0,
+        "why": "Villi are tiny finger-like structures that increase the surface area of the small intestine and help absorb nutrients.",
+        "feedback": [
+          "Villi are tiny finger-like structures that increase the surface area of the small intestine and help absorb nutrients.",
+          "Teeth are found in the mouth and help chew food.",
+          "Muscles help move food, but they are not the tiny finger-like structures responsible for nutrient absorption.",
+          "Cartilage is a flexible tissue found in parts of the body, including certain joints, the nose, and ears."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 7"
+      },
+      {
+        "q": "After digestion, nutrients enter the blood and are carried to different parts of the body. Why is this process important?",
+        "options": [
+          "It changes nutrients into undigested waste.",
+          "It prevents the body from using food.",
+          "It sends all food directly back to the stomach.",
+          "It provides the body with materials needed for energy, growth, and repair."
+        ],
+        "answer": 3,
+        "why": "Nutrients provide energy and materials needed for growth and repair.",
+        "feedback": [
+          "Nutrients are useful substances, not undigested waste.",
+          "The purpose of digestion is to make nutrients available for the body to use.",
+          "Nutrients are transported through the blood to body cells, not sent back to the stomach.",
+          "Nutrients provide energy and materials needed for growth and repair."
+        ],
+        "section": 3,
+        "source": "Digestive quiz.docx › Assessment item 8"
       },
       {
         "q": "A learner eats a meal containing rice, fish, and vegetables. Which organ completes most chemical digestion and absorbs most of the nutrients?",
@@ -975,7 +1659,26 @@
           "The large intestine mainly absorbs remaining water and forms feces."
         ],
         "section": 1,
-        "source": "Digestive System.docx › Assessment item 9"
+        "source": "Digestive quiz.docx › Assessment item 9"
+      },
+      {
+        "q": "After most nutrients have been absorbed, the remaining undigested materials move into another organ. What happens next?",
+        "options": [
+          "The remaining materials return to the mouth.",
+          "The stomach produces more teeth.",
+          "The large intestine absorbs much of the remaining water.",
+          "The gullet changes the waste into nutrients."
+        ],
+        "answer": 2,
+        "why": "The large intestine absorbs much of the remaining water from undigested materials.",
+        "feedback": [
+          "Food does not normally return to the mouth after reaching the intestines.",
+          "The stomach does not produce teeth.",
+          "The large intestine absorbs much of the remaining water from undigested materials.",
+          "The gullet transports food but does not convert waste into nutrients."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 10"
       },
       {
         "q": "Carlo does not drink enough water and often has difficulty passing stool. Which digestive organ is directly involved in absorbing water from undigested materials?",
@@ -994,7 +1697,121 @@
           "The stomach churns food and mixes it with digestive juices."
         ],
         "section": 1,
-        "source": "Digestive System.docx › Assessment item 11"
+        "source": "Digestive quiz.docx › Assessment item 11"
+      },
+      {
+        "q": "A learner eats food containing carbohydrates, proteins, and fats. Which statement BEST describes the role of digestive enzymes?",
+        "options": [
+          "They prevent food from being broken down.",
+          "They transport food through the esophagus.",
+          "They turn all nutrients into water.",
+          "They help break down food into simpler substances."
+        ],
+        "answer": 3,
+        "why": "Digestive enzymes help break down carbohydrates, proteins, and fats into simpler substances that the body can absorb.",
+        "feedback": [
+          "Enzymes help break down food rather than prevent digestion.",
+          "Peristalsis moves food through the esophagus.",
+          "Enzymes do not turn all nutrients into water.",
+          "Digestive enzymes help break down carbohydrates, proteins, and fats into simpler substances that the body can absorb."
+        ],
+        "section": 0,
+        "source": "Digestive quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "During digestion, bile is released into the small intestine. Which organ produces bile?",
+        "options": [
+          "Stomach",
+          "Liver",
+          "Large intestine",
+          "Gullet"
+        ],
+        "answer": 1,
+        "why": "The liver produces bile, which helps break large fat droplets into smaller droplets.",
+        "feedback": [
+          "The stomach produces gastric juices.",
+          "The liver produces bile, which helps break large fat droplets into smaller droplets.",
+          "The large intestine absorbs remaining water.",
+          "The gullet transports food."
+        ],
+        "section": 2,
+        "source": "Digestive quiz.docx › Assessment item 13"
+      },
+      {
+        "q": "A learner says that the liver and pancreas are not important because food does not pass through them. Which statement BEST explains why the learner is incorrect?",
+        "options": [
+          "These organs store all the food eaten by a person.",
+          "These organs are responsible for chewing food.",
+          "These organs produce substances that help break down food.",
+          "These organs push food from the mouth to the stomach."
+        ],
+        "answer": 2,
+        "why": "The liver produces bile, while the pancreas produces digestive juices containing enzymes that help break down food.",
+        "feedback": [
+          "These organs do not store all the food eaten.",
+          "Chewing is performed by the teeth in the mouth.",
+          "The liver produces bile, while the pancreas produces digestive juices containing enzymes that help break down food.",
+          "Food travels through the mouth and esophagus to the stomach."
+        ],
+        "section": 2,
+        "source": "Digestive quiz.docx › Assessment item 14"
+      },
+      {
+        "q": "Which of the following shows the CORRECT pathway of food through the digestive system?",
+        "options": [
+          "Mouth → Gullet → Stomach → Small Intestine → Large Intestine",
+          "Mouth → Stomach → Gullet → Large Intestine → Small Intestine",
+          "Stomach → Mouth → Small Intestine → Gullet → Large Intestine",
+          "Mouth → Small Intestine → Stomach → Gullet → Large Intestine"
+        ],
+        "answer": 0,
+        "why": "This is the correct pathway followed by food through the major digestive organs.",
+        "feedback": [
+          "This is the correct pathway followed by food through the major digestive organs.",
+          "Food passes through the gullet before reaching the stomach, and the small intestine comes before the large intestine.",
+          "Food enters through the mouth, not the stomach.",
+          "Food must pass through the stomach before entering the small intestine."
+        ],
+        "section": 2,
+        "source": "Digestive quiz.docx › Assessment item 15"
+      },
+      {
+        "q": "Imagine that the small intestine is not working properly. Which process would most likely be affected?",
+        "options": [
+          "Chewing food into smaller pieces.",
+          "Transporting swallowed food to the stomach.",
+          "Mixing food with saliva.",
+          "Absorbing most nutrients from digested food."
+        ],
+        "answer": 3,
+        "why": "The small intestine is the main organ responsible for absorbing most nutrients from digested food.",
+        "feedback": [
+          "Chewing takes place in the mouth.",
+          "Transporting swallowed food is the function of the gullet.",
+          "Mixing food with saliva occurs in the mouth.",
+          "The small intestine is the main organ responsible for absorbing most nutrients from digested food."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 16"
+      },
+      {
+        "q": "A learner eats a banana. After digestion, some nutrients are absorbed and used by the body, while the undigested materials continue through the digestive tract. Which statement BEST describes this process?",
+        "options": [
+          "All the food becomes waste immediately after swallowing.",
+          "Useful nutrients are absorbed, while undigested materials move toward the large intestine.",
+          "All nutrients are absorbed in the mouth.",
+          "Undigested food returns to the stomach after reaching the large intestine."
+        ],
+        "answer": 1,
+        "why": "The small intestine absorbs useful nutrients, while remaining undigested materials continue to the large intestine.",
+        "feedback": [
+          "Food is not immediately converted into waste after swallowing.",
+          "The small intestine absorbs useful nutrients, while remaining undigested materials continue to the large intestine.",
+          "The mouth begins digestion but does not absorb most nutrients.",
+          "Undigested materials do not normally return to the stomach after reaching the large intestine."
+        ],
+        "section": 2,
+        "source": "Digestive quiz.docx › Assessment item 17"
       },
       {
         "q": "Which combination of habits BEST helps maintain a healthy digestive system?",
@@ -1013,10 +1830,67 @@
           "Too much junk food and lack of physical activity are unhealthy habits."
         ],
         "section": 3,
-        "source": "Digestive System.docx › Assessment item 18"
+        "source": "Digestive quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "During a classroom discussion, four learners explain the function of the digestive organs. Which statement is CORRECT?",
+        "options": [
+          "The mouth begins digestion, the gullet transports food, the stomach mixes food, the small intestine absorbs most nutrients, and the large intestine absorbs remaining water.",
+          "The mouth absorbs most nutrients, the gullet produces bile, and the stomach removes solid waste.",
+          "The stomach absorbs all nutrients, while the small intestine stores feces.",
+          "The large intestine begins digestion, while the mouth removes waste."
+        ],
+        "answer": 0,
+        "why": "Each organ has a specific function, and all work together to complete digestion.",
+        "feedback": [
+          "Each organ has a specific function, and all work together to complete digestion.",
+          "The mouth does not absorb most nutrients, the gullet does not produce bile, and the stomach does not remove solid waste.",
+          "Most nutrients are absorbed in the small intestine, not the stomach. The rectum stores feces.",
+          "Digestion begins in the mouth, and waste removal occurs through the anus."
+        ],
+        "section": 1,
+        "source": "Digestive quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "Imagine that you eat a complete meal containing rice, fish, vegetables, and fruit. Which statement BEST explains how the digestive system works as a whole?",
+        "options": [
+          "The mouth and stomach perform all digestive activities, while the intestines have no important function.",
+          "Food moves directly from the mouth to the large intestine without passing through other organs.",
+          "The digestive system only stores food until the body needs it.",
+          "Different digestive organs work together to break down food, absorb nutrients and water, and remove undigested waste."
+        ],
+        "answer": 3,
+        "why": "The digestive organs work together in an organized process to digest food, absorb useful substances, and remove undigested waste.",
+        "feedback": [
+          "The intestines play very important roles in digestion and nutrient absorption.",
+          "Food passes through the gullet and stomach before reaching the intestines.",
+          "The digestive system does more than store food. It breaks down food, absorbs nutrients, and removes waste.",
+          "The digestive organs work together in an organized process to digest food, absorb useful substances, and remove undigested waste."
+        ],
+        "section": 2,
+        "source": "Digestive quiz.docx › Assessment item 20"
       }
     ],
     "skeleton": [
+      {
+        "q": "During a school activity, the teacher asks the learners to stand straight without leaning on anything. Which characteristic of the skeletal system makes this possible?",
+        "options": [
+          "Bones produce energy for the body.",
+          "Bones provide a strong framework that supports the body.",
+          "Bones control the amount of air entering the lungs.",
+          "Bones digest the food we eat."
+        ],
+        "answer": 1,
+        "why": "Bones form the body's framework, giving it shape and helping it stand upright.",
+        "feedback": [
+          "Bones do not produce energy for the body. Energy comes from the food we eat and the processes inside our cells.",
+          "Bones form the body's framework, giving it shape and helping it stand upright.",
+          "Breathing is mainly controlled by the respiratory system, including the diaphragm and other breathing muscles.",
+          "Food digestion is performed by the digestive system."
+        ],
+        "section": 0,
+        "source": "Skeletal quiz.docx › Assessment item 1"
+      },
       {
         "q": "A child accidentally falls while playing and hits the back of his head. Which part of the skeletal system provides protection to the brain?",
         "options": [
@@ -1034,7 +1908,7 @@
           "The pelvis supports the upper body and protects some internal organs in the pelvic area."
         ],
         "section": 0,
-        "source": "Skeletal System.docx › Assessment item 2"
+        "source": "Skeletal quiz.docx › Assessment item 2"
       },
       {
         "q": "During a science experiment, learners observe a model of the human skeleton. The teacher explains that the skeleton has two major divisions. Which statement correctly describes these divisions?",
@@ -1053,7 +1927,7 @@
           "The two divisions have different bones and functions."
         ],
         "section": 1,
-        "source": "Skeletal System.docx › Assessment item 3"
+        "source": "Skeletal quiz.docx › Assessment item 3"
       },
       {
         "q": "While playing basketball, Mark bends his elbow to throw the ball. Which type of joint allows his elbow to bend and straighten?",
@@ -1072,7 +1946,64 @@
           "The elbow is a hinge joint that allows the arm to bend and straighten."
         ],
         "section": 2,
-        "source": "Skeletal System.docx › Assessment item 4"
+        "source": "Skeletal quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "Ana raises her arms, moves them sideways, and rotates them while dancing. Which type of joint allows her shoulders to perform these movements?",
+        "options": [
+          "Hinge joint",
+          "Ball-and-socket joint",
+          "Pivot joint",
+          "Gliding joint"
+        ],
+        "answer": 1,
+        "why": "The shoulder is a ball-and-socket joint that allows the arm to move in many directions and rotate.",
+        "feedback": [
+          "Hinge joints mainly allow bending and straightening.",
+          "The shoulder is a ball-and-socket joint that allows the arm to move in many directions and rotate.",
+          "Pivot joints allow rotational movement, such as turning the head.",
+          "Gliding joints allow small sliding movements, such as those in the wrist."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 5"
+      },
+      {
+        "q": "During a classroom discussion, a learner asks why people can turn their heads from left to right. Which type of joint makes this movement possible?",
+        "options": [
+          "Hinge joint",
+          "Gliding joint",
+          "Pivot joint",
+          "Ball-and-socket joint"
+        ],
+        "answer": 2,
+        "why": "The pivot joint between the first and second neck vertebrae allows the head to turn from side to side.",
+        "feedback": [
+          "A hinge joint allows bending and straightening.",
+          "A gliding joint allows bones to slide over one another.",
+          "The pivot joint between the first and second neck vertebrae allows the head to turn from side to side.",
+          "A ball-and-socket joint allows movement in many directions, such as at the shoulder and hip."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 6"
+      },
+      {
+        "q": "A learner observes that the small bones in the wrist can slide over one another when the hand moves. What type of joint allows this movement?",
+        "options": [
+          "Gliding joint",
+          "Hinge joint",
+          "Pivot joint",
+          "Ball-and-socket joint"
+        ],
+        "answer": 0,
+        "why": "Gliding joints allow small sliding movements between bones, such as some bones in the wrist and ankle.",
+        "feedback": [
+          "Gliding joints allow small sliding movements between bones, such as some bones in the wrist and ankle.",
+          "Hinge joints mainly allow bending and straightening.",
+          "Pivot joints allow rotation around another bone.",
+          "Ball-and-socket joints allow movement in many directions."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 7"
       },
       {
         "q": "While running, a learner's knees bend and straighten repeatedly. Which statement BEST explains how this movement happens?",
@@ -1091,7 +2022,178 @@
           "Muscles contract and pull on bones, while the knee joints allow the legs to bend and straighten."
         ],
         "section": 3,
-        "source": "Skeletal System.docx › Assessment item 8"
+        "source": "Skeletal quiz.docx › Assessment item 8"
+      },
+      {
+        "q": "A child is learning about the structures that protect internal organs. Which combination correctly identifies the bones and the organs they protect?",
+        "options": [
+          "Skull – Heart; Rib cage – Brain",
+          "Skull – Brain; Rib cage – Heart and lungs",
+          "Femur – Brain; Pelvis – Lungs",
+          "Humerus – Heart; Vertebral column – Stomach"
+        ],
+        "answer": 1,
+        "why": "The skull protects the brain, while the rib cage surrounds and protects the heart and lungs.",
+        "feedback": [
+          "The skull protects the brain, not the heart. The rib cage protects the heart and lungs.",
+          "The skull protects the brain, while the rib cage surrounds and protects the heart and lungs.",
+          "The femur supports body weight and helps movement. The pelvis does not protect the lungs.",
+          "The humerus supports arm movement, while the vertebral column protects the spinal cord."
+        ],
+        "section": 0,
+        "source": "Skeletal quiz.docx › Assessment item 9"
+      },
+      {
+        "q": "During a science activity, learners examine a model of a knee joint. They discover a smooth tissue covering the ends of the bones. What is the main function of this tissue?",
+        "options": [
+          "To connect muscles to bones",
+          "To produce blood cells",
+          "To reduce friction and cushion the bones",
+          "To make the bones move without muscles"
+        ],
+        "answer": 2,
+        "why": "Cartilage covers the ends of many bones, reducing friction and cushioning them during movement.",
+        "feedback": [
+          "Tendons connect muscles to bones.",
+          "Bone marrow produces blood cells.",
+          "Cartilage covers the ends of many bones, reducing friction and cushioning them during movement.",
+          "Cartilage does not move bones by itself. Muscles provide the force for movement."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 10"
+      },
+      {
+        "q": "A learner accidentally twists his knee while playing sports. The doctor explains that a strong band of tissue connecting one bone to another may have been injured. What structure is being described?",
+        "options": [
+          "Ligament",
+          "Cartilage",
+          "Tendon",
+          "Bone marrow"
+        ],
+        "answer": 0,
+        "why": "Ligaments are strong bands of connective tissue that connect one bone to another and help stabilize joints.",
+        "feedback": [
+          "Ligaments are strong bands of connective tissue that connect one bone to another and help stabilize joints.",
+          "Cartilage cushions the ends of bones and reduces friction.",
+          "Tendons connect muscles to bones, not bones to other bones.",
+          "Bone marrow is soft tissue inside certain bones that produces blood cells."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 11"
+      },
+      {
+        "q": "The teacher explains that bones are not completely solid inside. Some contain a soft tissue that produces blood cells. What is this tissue called?",
+        "options": [
+          "Ligament",
+          "Cartilage",
+          "Tendon",
+          "Bone marrow"
+        ],
+        "answer": 3,
+        "why": "Bone marrow is found inside certain bones. Red bone marrow produces blood cells, including red blood cells, white blood cells, and platelets.",
+        "feedback": [
+          "Ligaments connect bones to other bones.",
+          "Cartilage is a smooth and flexible tissue that cushions bones.",
+          "Tendons connect muscles to bones.",
+          "Bone marrow is found inside certain bones. Red bone marrow produces blood cells, including red blood cells, white blood cells, and platelets."
+        ],
+        "section": 0,
+        "source": "Skeletal quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "During a health lesson, the teacher asks why calcium is important for the skeletal system. Which answer is the MOST appropriate?",
+        "options": [
+          "Calcium helps the bones become soft and flexible.",
+          "Calcium helps keep bones strong and healthy.",
+          "Calcium allows the joints to produce muscles.",
+          "Calcium replaces the function of the skull."
+        ],
+        "answer": 1,
+        "why": "Calcium is an important mineral needed for strong and healthy bones.",
+        "feedback": [
+          "Calcium does not make bones soft. It helps maintain their strength.",
+          "Calcium is an important mineral needed for strong and healthy bones.",
+          "Joints do not produce muscles. Muscles are separate body structures.",
+          "Calcium supports bone health but does not replace the skull or its protective function."
+        ],
+        "section": 3,
+        "source": "Skeletal quiz.docx › Assessment item 13"
+      },
+      {
+        "q": "Carlo wants to pick up a heavy box from the floor. His teacher reminds him to bend his knees and keep his back properly positioned. Why is this important?",
+        "options": [
+          "It makes the bones longer immediately.",
+          "It prevents the muscles from working.",
+          "It helps reduce unnecessary strain and the risk of injury.",
+          "It allows the joints to disappear during movement."
+        ],
+        "answer": 2,
+        "why": "Using proper body posture and bending the knees when lifting can help reduce unnecessary strain on the back and other body parts.",
+        "feedback": [
+          "Bending the knees does not immediately increase bone length.",
+          "Muscles still work when lifting objects.",
+          "Using proper body posture and bending the knees when lifting can help reduce unnecessary strain on the back and other body parts.",
+          "Joints remain important during all body movements and do not disappear."
+        ],
+        "section": 3,
+        "source": "Skeletal quiz.docx › Assessment item 14"
+      },
+      {
+        "q": "A learner is asked to identify the longest bone in the human body. Which bone should the learner point to?",
+        "options": [
+          "Femur",
+          "Humerus",
+          "Radius",
+          "Patella"
+        ],
+        "answer": 0,
+        "why": "The femur, located in the thigh, is the longest and strongest bone in the human body.",
+        "feedback": [
+          "The femur, located in the thigh, is the longest and strongest bone in the human body.",
+          "The humerus is located in the upper arm.",
+          "The radius is one of the bones in the forearm.",
+          "The patella is the kneecap."
+        ],
+        "section": 1,
+        "source": "Skeletal quiz.docx › Assessment item 15"
+      },
+      {
+        "q": "Imagine that a person has damaged cartilage in the knee. Which problem might occur during movement?",
+        "options": [
+          "The brain can no longer receive messages.",
+          "The bones will produce too many blood cells.",
+          "The muscles will completely disappear.",
+          "The bones may rub against each other more, causing pain and difficulty moving."
+        ],
+        "answer": 3,
+        "why": "Cartilage normally reduces friction and cushions bones. When damaged, the bones may rub against each other, causing discomfort and difficulty moving.",
+        "feedback": [
+          "Cartilage damage does not directly prevent the brain from receiving messages.",
+          "Cartilage does not control blood cell production.",
+          "Damaged cartilage does not cause muscles to disappear.",
+          "Cartilage normally reduces friction and cushions bones. When damaged, the bones may rub against each other, causing discomfort and difficulty moving."
+        ],
+        "section": 2,
+        "source": "Skeletal quiz.docx › Assessment item 16"
+      },
+      {
+        "q": "During a science demonstration, the teacher asks learners to explain how the body bends its arm. Which sequence correctly describes the process?",
+        "options": [
+          "Bones move first → Brain sends a message → Muscles contract → Joints disappear.",
+          "Brain sends a message → Nerves carry the message → Muscles contract and relax → Muscles pull bones → Bones move at the joints.",
+          "Joints send messages → Bones produce muscles → The arm bends.",
+          "Muscles relax completely → Bones move without assistance → Movement occurs."
+        ],
+        "answer": 1,
+        "why": "The brain sends a message through the nerves. The muscles respond by contracting and relaxing, pulling the bones and producing movement at the joints.",
+        "feedback": [
+          "Bones do not move first. The brain sends instructions to the muscles before movement occurs.",
+          "The brain sends a message through the nerves. The muscles respond by contracting and relaxing, pulling the bones and producing movement at the joints.",
+          "Joints do not create muscles or independently send the instructions for movement.",
+          "Muscles must contract to provide the force needed to move bones."
+        ],
+        "section": 3,
+        "source": "Skeletal quiz.docx › Assessment item 17"
       },
       {
         "q": "Which of the following activities BEST helps maintain a healthy skeletal system?",
@@ -1110,10 +2212,67 @@
           "Improper lifting and posture can increase the risk of injury."
         ],
         "section": 3,
-        "source": "Skeletal System.docx › Assessment item 18"
+        "source": "Skeletal quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "A learner claims that the skeletal system can produce movement without the muscular system. Which statement BEST explains why this claim is incorrect?",
+        "options": [
+          "Muscles provide the force that pulls bones, while joints allow bones to move.",
+          "Bones produce their own pulling force to move the body.",
+          "Joints can move bones even without muscles.",
+          "The skin is responsible for moving the bones."
+        ],
+        "answer": 0,
+        "why": "The skeletal and muscular systems work together. Muscles pull on bones, and joints allow the bones to move.",
+        "feedback": [
+          "The skeletal and muscular systems work together. Muscles pull on bones, and joints allow the bones to move.",
+          "Bones cannot produce their own pulling force to create movement.",
+          "Joints allow movement but require muscles to provide the force.",
+          "The skin protects the body but does not provide the pulling force needed to move bones."
+        ],
+        "section": 3,
+        "source": "Skeletal quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "During a school science exhibit, four learners explain the importance of the skeletal system. Which learner provides the MOST complete explanation?",
+        "options": [
+          "\"The skeletal system is only important because it gives the body its shape.\"",
+          "\"The skeletal system is responsible only for protecting the brain.\"",
+          "\"The skeletal system allows movement without the help of muscles.\"",
+          "\"The skeletal system supports the body, protects internal organs, stores minerals, helps produce blood cells, and works with muscles to enable movement.\""
+        ],
+        "answer": 3,
+        "why": "This answer includes the major functions of the skeletal system: support, protection, movement, mineral storage, and blood cell production.",
+        "feedback": [
+          "Providing body shape is only one of the functions of the skeletal system.",
+          "The skeletal system protects several internal organs, not only the brain.",
+          "The skeletal system cannot produce movement without the muscular system.",
+          "This answer includes the major functions of the skeletal system: support, protection, movement, mineral storage, and blood cell production."
+        ],
+        "section": 0,
+        "source": "Skeletal quiz.docx › Assessment item 20"
       }
     ],
     "muscular": [
+      {
+        "q": "While playing basketball, Miguel jumps to catch the ball. Which body system helps produce the movement by allowing his muscles to pull on his bones?",
+        "options": [
+          "Digestive system",
+          "Muscular system",
+          "Circulatory system",
+          "Respiratory system"
+        ],
+        "answer": 1,
+        "why": "Muscles pull on bones to produce movements such as jumping, running, and walking.",
+        "feedback": [
+          "It breaks down food and absorbs nutrients.",
+          "Muscles pull on bones to produce movements such as jumping, running, and walking.",
+          "It transports blood throughout the body.",
+          "It is responsible for breathing and gas exchange."
+        ],
+        "section": 0,
+        "source": "Muscular quiz.docx › Assessment item 1"
+      },
       {
         "q": "Ana is sitting quietly while reading a book. Although she is not moving much, her muscles help keep her body upright. What function of the muscular system is being demonstrated?",
         "options": [
@@ -1131,45 +2290,83 @@
           "This is performed by smooth muscles."
         ],
         "section": 0,
-        "source": "Muscular System.docx › Assessment item 2"
+        "source": "Muscular quiz.docx › Assessment item 2"
       },
       {
-        "q": "Two learners are discussing the three types of muscles. One says that all muscles are controlled consciously. The other disagrees. Which statement correctly explains why the second learner is right?",
+        "q": "During a science activity, a learner observes that the muscles in the arm are attached to bones and help the arm move when it is raised. What type of muscle is being described?",
         "options": [
-          "All muscles stop working when a person sleeps.",
-          "Skeletal muscles are voluntary, while smooth and cardiac muscles work involuntarily.",
-          "Smooth muscles are attached to bones, while cardiac muscles are found in the arms.",
-          "Cardiac muscles can be controlled by simply deciding to stop the heartbeat."
+          "Cardiac muscle",
+          "Smooth muscle",
+          "Skeletal muscle",
+          "Internal muscle"
         ],
-        "answer": 1,
-        "why": "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
+        "answer": 2,
+        "why": "It is attached to bones and allows the body to perform voluntary movements.",
         "feedback": [
-          "Muscles do not all stop working during sleep. The heart and smooth muscles continue performing their functions.",
-          "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
-          "Smooth muscles are found in internal organs, and cardiac muscles are found only in the heart.",
-          "Cardiac muscles work involuntarily and cannot be stopped simply by deciding to stop the heartbeat."
+          "It is found only in the heart.",
+          "It is found in the walls of internal organs.",
+          "It is attached to bones and allows the body to perform voluntary movements.",
+          "This is not one of the three major muscle types discussed in the lesson."
         ],
         "section": 1,
-        "source": "Muscular System.docx › Assessment item 20"
+        "source": "Muscular quiz.docx › Assessment item 3"
       },
       {
-        "q": "During a classroom demonstration, the teacher explains that a muscle becomes shorter and tighter to produce force. What is this process called?",
+        "q": "Carlo accidentally touches a hot object and quickly pulls his hand away. Which type of muscle is mainly responsible for moving his arm and hand?",
         "options": [
-          "Contraction",
-          "Relaxation",
-          "Digestion",
-          "Circulation"
+          "Smooth muscle",
+          "Cardiac muscle",
+          "Skeletal muscle",
+          "Biceps muscle"
         ],
-        "answer": 0,
-        "why": "It occurs when a muscle tightens, becomes shorter, and produces force.",
+        "answer": 2,
+        "why": "It controls the movement of the arms and hands, including pulling the hand away from an object.",
         "feedback": [
-          "It occurs when a muscle tightens, becomes shorter, and produces force.",
-          "This happens when a muscle releases tension.",
-          "It is the process of breaking down food.",
-          "It refers to the movement of blood throughout the body."
+          "It controls movements inside internal organs.",
+          "It pumps blood through the heart.",
+          "It controls the movement of the arms and hands, including pulling the hand away from an object.",
+          "Although the biceps are involved in arm movement, it is only one specific skeletal muscle, not a separate major type."
         ],
-        "section": 2,
-        "source": "Muscular System.docx › Assessment item 9"
+        "section": 1,
+        "source": "Muscular quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "After eating lunch, food moves through the intestines even though the learner is not consciously controlling the movement. Which type of muscle makes this possible?",
+        "options": [
+          "Skeletal muscle",
+          "Biceps muscle",
+          "Cardiac muscle",
+          "Smooth muscle"
+        ],
+        "answer": 3,
+        "why": "It contracts and relaxes automatically to move food through the intestines.",
+        "feedback": [
+          "It mainly controls voluntary body movements.",
+          "It helps bend the elbow and is not responsible for moving food.",
+          "It is responsible for pumping blood.",
+          "It contracts and relaxes automatically to move food through the intestines."
+        ],
+        "section": 1,
+        "source": "Muscular quiz.docx › Assessment item 5"
+      },
+      {
+        "q": "While sleeping, a person's heart continues to beat and pump blood throughout the body. What does this tell us about cardiac muscles?",
+        "options": [
+          "They work only when a person exercises.",
+          "They can be controlled whenever a person wants.",
+          "They work automatically without conscious control.",
+          "They stop working when a person is asleep."
+        ],
+        "answer": 2,
+        "why": "The heart continuously contracts and relaxes without requiring us to think about it.",
+        "feedback": [
+          "The heart continues pumping blood even during rest and sleep.",
+          "Cardiac muscles work involuntarily.",
+          "The heart continuously contracts and relaxes without requiring us to think about it.",
+          "The heart must continue pumping blood while a person sleeps."
+        ],
+        "section": 1,
+        "source": "Muscular quiz.docx › Assessment item 6"
       },
       {
         "q": "During a physical activity, a learner bends his arm to bring his hand closer to his shoulder. What happens to the biceps and triceps?",
@@ -1188,7 +2385,178 @@
           "The two muscles work in opposite ways during this movement."
         ],
         "section": 2,
-        "source": "Muscular System.docx › Assessment item 7"
+        "source": "Muscular quiz.docx › Assessment item 7"
+      },
+      {
+        "q": "A learner straightens his arm after bending it. Which action allows this movement to happen?",
+        "options": [
+          "The biceps contracts while the triceps relaxes.",
+          "Both muscles stop working.",
+          "The triceps contracts while the biceps relaxes.",
+          "The biceps and triceps both become permanently shortened."
+        ],
+        "answer": 2,
+        "why": "The triceps pulls the forearm in the opposite direction, straightening the arm.",
+        "feedback": [
+          "This action bends the arm.",
+          "Muscle activity is needed to produce the movement.",
+          "The triceps pulls the forearm in the opposite direction, straightening the arm.",
+          "Muscles contract and relax; they do not remain permanently shortened during normal movement."
+        ],
+        "section": 2,
+        "source": "Muscular quiz.docx › Assessment item 8"
+      },
+      {
+        "q": "During a classroom demonstration, the teacher explains that a muscle becomes shorter and tighter to produce force. What is this process called?",
+        "options": [
+          "Contraction",
+          "Relaxation",
+          "Digestion",
+          "Circulation"
+        ],
+        "answer": 0,
+        "why": "It occurs when a muscle tightens, becomes shorter, and produces force.",
+        "feedback": [
+          "It occurs when a muscle tightens, becomes shorter, and produces force.",
+          "This happens when a muscle releases tension.",
+          "It is the process of breaking down food.",
+          "It refers to the movement of blood throughout the body."
+        ],
+        "section": 2,
+        "source": "Muscular quiz.docx › Assessment item 9"
+      },
+      {
+        "q": "After bending her arm, Lea slowly returns it to its original position. Her muscle releases tension and returns toward its resting state. What process is taking place?",
+        "options": [
+          "Contraction",
+          "Inhalation",
+          "Relaxation",
+          "Peristalsis"
+        ],
+        "answer": 2,
+        "why": "The muscle releases tension and returns toward its resting position.",
+        "feedback": [
+          "This means the muscle tightens and produces force.",
+          "This means breathing air into the lungs.",
+          "The muscle releases tension and returns toward its resting position.",
+          "This is the wave-like movement of smooth muscles that pushes food through the digestive tract."
+        ],
+        "section": 2,
+        "source": "Muscular quiz.docx › Assessment item 10"
+      },
+      {
+        "q": "A learner asks why muscles are connected to bones by strong bands of tissue. What is the main function of these structures?",
+        "options": [
+          "To carry messages from the brain",
+          "To produce blood cells",
+          "To connect muscles to bones and transfer pulling force",
+          "To digest food inside the stomach"
+        ],
+        "answer": 2,
+        "why": "Tendons attach muscles to bones so that muscle contraction can produce movement.",
+        "feedback": [
+          "Nerves carry messages between the brain and muscles.",
+          "Tendons do not produce blood cells.",
+          "Tendons attach muscles to bones so that muscle contraction can produce movement.",
+          "Smooth muscles in the stomach help with digestion."
+        ],
+        "section": 0,
+        "source": "Muscular quiz.docx › Assessment item 11"
+      },
+      {
+        "q": "During a movement activity, the brain sends a message to the muscles through the nerves. What should happen next?",
+        "options": [
+          "The bones immediately disappear.",
+          "The muscles receive the message.",
+          "The tendons produce food.",
+          "The heart stops beating."
+        ],
+        "answer": 1,
+        "why": "After the nerves carry the message from the brain, the muscles receive instructions to perform an action.",
+        "feedback": [
+          "Bones remain in place and provide support for movement.",
+          "After the nerves carry the message from the brain, the muscles receive instructions to perform an action.",
+          "Tendons connect muscles to bones; they do not produce food.",
+          "The heart continues working independently of this arm movement."
+        ],
+        "section": 3,
+        "source": "Muscular quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "Which sequence correctly describes how body movement happens?",
+        "options": [
+          "Muscles move → brain sends a message → nerves carry the message → bones move.",
+          "Nerves carry the message → bones move → brain sends a message → muscles relax.",
+          "Brain sends a message → nerves carry the message → muscles receive the message → muscles contract and relax → tendons pull bones → movement occurs.",
+          "Tendons move first → muscles receive a message → brain sends a message → movement occurs."
+        ],
+        "answer": 2,
+        "why": "This follows the proper sequence of muscle movement.",
+        "feedback": [
+          "Muscle movement cannot correctly begin with the muscles moving before the brain sends a message.",
+          "The bones do not move before the brain sends the message and the muscles receive it.",
+          "This follows the proper sequence of muscle movement.",
+          "Tendons do not initiate movement. They transfer the pulling force produced by contracting muscles."
+        ],
+        "section": 3,
+        "source": "Muscular quiz.docx › Assessment item 13"
+      },
+      {
+        "q": "During breathing, the diaphragm and muscles between the ribs help the lungs expand and contract. What is the main purpose of these muscle actions?",
+        "options": [
+          "To move food into the stomach",
+          "To help air enter and leave the lungs",
+          "To pump blood through the heart",
+          "To straighten the arms and legs"
+        ],
+        "answer": 1,
+        "why": "The diaphragm and intercostal muscles help the lungs expand and contract during breathing.",
+        "feedback": [
+          "Moving food into the stomach is part of digestion.",
+          "The diaphragm and intercostal muscles help the lungs expand and contract during breathing.",
+          "Pumping blood is the function of cardiac muscle.",
+          "Straightening the arms and legs involves skeletal muscles."
+        ],
+        "section": 0,
+        "source": "Muscular quiz.docx › Assessment item 14"
+      },
+      {
+        "q": "After eating, the muscles in the stomach contract and relax to mix food with digestive juices. Which statement best explains the importance of this action?",
+        "options": [
+          "It helps break down and move food during digestion.",
+          "It helps the heart pump blood faster.",
+          "It allows the bones to become longer.",
+          "It helps the lungs receive more air."
+        ],
+        "answer": 0,
+        "why": "Stomach muscles contract and relax to mix food with digestive juices and help move it through the digestive system.",
+        "feedback": [
+          "Stomach muscles contract and relax to mix food with digestive juices and help move it through the digestive system.",
+          "Pumping blood is performed by the cardiac muscle.",
+          "Muscle contraction does not make bones become longer.",
+          "The movement of air into and out of the lungs is supported by the diaphragm and intercostal muscles."
+        ],
+        "section": 0,
+        "source": "Muscular quiz.docx › Assessment item 15"
+      },
+      {
+        "q": "During a race, a learner's body becomes warm after running for several minutes. Which function of the muscular system explains this?",
+        "options": [
+          "Muscles produce heat when they contract.",
+          "Muscles stop working during exercise.",
+          "Muscles absorb all the water in the body.",
+          "Muscles prevent the heart from beating."
+        ],
+        "answer": 0,
+        "why": "Muscle contractions during exercise produce heat, helping maintain normal body temperature.",
+        "feedback": [
+          "Muscle contractions during exercise produce heat, helping maintain normal body temperature.",
+          "Muscles become active during exercise rather than stopping their work.",
+          "Muscles do not absorb all the water in the body.",
+          "Muscles do not prevent the heart from beating. The heart continues pumping blood during exercise."
+        ],
+        "section": 0,
+        "source": "Muscular quiz.docx › Assessment item 16"
       },
       {
         "q": "A learner wants to develop stronger muscles. Which activity is the BEST choice?",
@@ -1207,10 +2575,162 @@
           "Rest is important, but it should be balanced with regular exercise."
         ],
         "section": 3,
-        "source": "Muscular System.docx › Assessment item 17"
+        "source": "Muscular quiz.docx › Assessment item 17"
+      },
+      {
+        "q": "After playing volleyball, Mark feels tired. His teacher reminds him to eat nutritious food and get enough rest. Why are these important?",
+        "options": [
+          "They prevent the muscles from moving again.",
+          "They help the muscles recover and support their growth and repair.",
+          "They make the bones stop working with the muscles.",
+          "They remove the need for physical activity."
+        ],
+        "answer": 1,
+        "why": "Nutritious food provides nutrients needed for muscle growth and repair, while rest allows muscles to recover after physical activities.",
+        "feedback": [
+          "Rest does not permanently stop muscles from moving.",
+          "Nutritious food provides nutrients needed for muscle growth and repair, while rest allows muscles to recover after physical activities.",
+          "Bones and muscles continue working together to produce movement.",
+          "Eating healthy food and resting do not replace the need for regular physical activity."
+        ],
+        "section": 3,
+        "source": "Muscular quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "During a health lesson, the teacher asks the class how to prevent unnecessary muscle strain when carrying school bags or other objects. Which practice is the BEST answer?",
+        "options": [
+          "Carrying objects using only one hand all the time",
+          "Lifting objects quickly without checking their weight",
+          "Maintaining proper posture and using correct body movements",
+          "Carrying objects that are too heavy for the body"
+        ],
+        "answer": 2,
+        "why": "Proper posture and correct body movements help prevent unnecessary muscle strain.",
+        "feedback": [
+          "Carrying objects using only one hand all the time may cause unnecessary strain.",
+          "Lifting objects without checking their weight may lead to muscle injuries.",
+          "Proper posture and correct body movements help prevent unnecessary muscle strain.",
+          "Carrying objects that are too heavy may cause muscle injuries."
+        ],
+        "section": 3,
+        "source": "Muscular quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "Two learners are discussing the three types of muscles. One says that all muscles are controlled consciously. The other disagrees. Which statement correctly explains why the second learner is right?",
+        "options": [
+          "All muscles stop working when a person sleeps.",
+          "Skeletal muscles are voluntary, while smooth and cardiac muscles work involuntarily.",
+          "Smooth muscles are attached to bones, while cardiac muscles are found in the arms.",
+          "Cardiac muscles can be controlled by simply deciding to stop the heartbeat."
+        ],
+        "answer": 1,
+        "why": "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
+        "feedback": [
+          "Muscles do not all stop working during sleep. The heart and smooth muscles continue performing their functions.",
+          "Skeletal muscles are generally controlled consciously, while smooth and cardiac muscles work automatically without conscious control.",
+          "Smooth muscles are found in internal organs, and cardiac muscles are found only in the heart.",
+          "Cardiac muscles work involuntarily and cannot be stopped simply by deciding to stop the heartbeat."
+        ],
+        "section": 1,
+        "source": "Muscular quiz.docx › Assessment item 20"
       }
     ],
     "reproductive": [
+      {
+        "q": "During a science discussion, the teacher explains that the human reproductive system is responsible for producing reproductive cells. Which statement correctly identifies these cells?",
+        "options": [
+          "Blood cells and nerve cells",
+          "Sperm cells and egg cells",
+          "Muscle cells and bone cells",
+          "Skin cells and fat cells"
+        ],
+        "answer": 1,
+        "why": "Sperm cells are the male reproductive cells, while egg cells are the female reproductive cells.",
+        "feedback": [
+          "Blood cells and nerve cells perform other functions in the body.",
+          "Sperm cells are the male reproductive cells, while egg cells are the female reproductive cells.",
+          "Muscle and bone cells are mainly involved in movement and body support.",
+          "Skin and fat cells are not reproductive cells."
+        ],
+        "section": 0,
+        "source": "Reproductive quiz.docx › Assessment item 1"
+      },
+      {
+        "q": "Miguel's teacher asks which organ in the male reproductive system produces sperm cells. What is the correct answer?",
+        "options": [
+          "Penis",
+          "Urethra",
+          "Testes",
+          "Scrotum"
+        ],
+        "answer": 2,
+        "why": "The testes produce sperm cells and testosterone.",
+        "feedback": [
+          "The penis is an external reproductive organ.",
+          "The urethra serves as a passageway for urine and semen.",
+          "The testes produce sperm cells and testosterone.",
+          "The scrotum holds and protects the testes."
+        ],
+        "section": 0,
+        "source": "Reproductive quiz.docx › Assessment item 2"
+      },
+      {
+        "q": "A learner observes that the testes are located inside a pouch of skin outside the main body cavity. What is the main function of this pouch?",
+        "options": [
+          "To hold and protect the testes and help regulate their temperature.",
+          "To produce egg cells.",
+          "To transport urine from the bladder.",
+          "To provide a place for a baby to develop."
+        ],
+        "answer": 0,
+        "why": "The scrotum protects the testes and helps maintain a suitable temperature for sperm production.",
+        "feedback": [
+          "The scrotum protects the testes and helps maintain a suitable temperature for sperm production.",
+          "Egg cells are produced by the ovaries.",
+          "Urine passes through the urethra.",
+          "The uterus provides a place for a baby to develop."
+        ],
+        "section": 0,
+        "source": "Reproductive quiz.docx › Assessment item 3"
+      },
+      {
+        "q": "During a classroom activity, the teacher explains that sperm cells travel through a tube from the epididymis toward the urethra. What is this tube called?",
+        "options": [
+          "Fallopian tube",
+          "Cervix",
+          "Uterus",
+          "Sperm duct (vas deferens)"
+        ],
+        "answer": 3,
+        "why": "The sperm duct transports sperm cells from the epididymis toward the urethra.",
+        "feedback": [
+          "The fallopian tube transports egg cells.",
+          "The cervix connects the uterus to the vagina.",
+          "The uterus supports the development of a baby.",
+          "The sperm duct transports sperm cells from the epididymis toward the urethra."
+        ],
+        "section": 0,
+        "source": "Reproductive quiz.docx › Assessment item 4"
+      },
+      {
+        "q": "Which male reproductive structure serves as a passageway for both urine and semen, although they pass at different times?",
+        "options": [
+          "Scrotum",
+          "Urethra",
+          "Testes",
+          "Epididymis"
+        ],
+        "answer": 1,
+        "why": "In males, the urethra carries urine out of the body and also serves as a passageway for semen.",
+        "feedback": [
+          "The scrotum holds and protects the testes.",
+          "In males, the urethra carries urine out of the body and also serves as a passageway for semen.",
+          "The testes produce sperm cells.",
+          "The epididymis is where sperm mature and are stored."
+        ],
+        "section": 0,
+        "source": "Reproductive quiz.docx › Assessment item 5"
+      },
       {
         "q": "A learner asks why the testes are important during puberty. Which answer BEST explains their function?",
         "options": [
@@ -1228,7 +2748,64 @@
           "The uterus provides a place for a baby to develop."
         ],
         "section": 0,
-        "source": "Reproductive System.docx › Assessment item 6"
+        "source": "Reproductive quiz.docx › Assessment item 6"
+      },
+      {
+        "q": "During a science lesson, the teacher explains that the ovaries are responsible for producing female reproductive cells. What are these cells called?",
+        "options": [
+          "Sperm cells",
+          "Blood cells",
+          "Egg cells",
+          "Nerve cells"
+        ],
+        "answer": 2,
+        "why": "The ovaries produce and release egg cells.",
+        "feedback": [
+          "Sperm cells are produced by the testes.",
+          "Blood cells are produced mainly in the bone marrow.",
+          "The ovaries produce and release egg cells.",
+          "Nerve cells help carry messages throughout the body."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 7"
+      },
+      {
+        "q": "Ana learns that an egg cell travels from an ovary toward the uterus through a narrow tube. What is this tube called?",
+        "options": [
+          "Urethra",
+          "Sperm duct",
+          "Cervix",
+          "Fallopian tube"
+        ],
+        "answer": 3,
+        "why": "The fallopian tubes transport egg cells toward the uterus.",
+        "feedback": [
+          "The urethra carries urine out of the body.",
+          "The sperm duct transports sperm cells in males.",
+          "The cervix connects the uterus and vagina.",
+          "The fallopian tubes transport egg cells toward the uterus."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 8"
+      },
+      {
+        "q": "A learner asks where fertilization usually takes place in the female reproductive system. Which organ is the correct answer?",
+        "options": [
+          "Uterus",
+          "Fallopian tube",
+          "Vagina",
+          "Cervix"
+        ],
+        "answer": 1,
+        "why": "Fertilization usually takes place in the fallopian tube when a sperm cell joins with an egg cell.",
+        "feedback": [
+          "The uterus is where a developing baby grows.",
+          "Fertilization usually takes place in the fallopian tube when a sperm cell joins with an egg cell.",
+          "The vagina receives sperm during sexual reproduction and serves as the birth canal.",
+          "The cervix connects the uterus to the vagina."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 9"
       },
       {
         "q": "During a lesson, the teacher explains that a developing baby needs a safe place to grow during pregnancy. Which organ provides this place?",
@@ -1247,7 +2824,64 @@
           "The cervix connects the uterus to the vagina."
         ],
         "section": 1,
-        "source": "Reproductive System.docx › Assessment item 10"
+        "source": "Reproductive quiz.docx › Assessment item 10"
+      },
+      {
+        "q": "A learner describes an organ as the narrow lower part of the uterus that connects it to the vagina. What organ is being described?",
+        "options": [
+          "Cervix",
+          "Ovary",
+          "Fallopian tube",
+          "Urethra"
+        ],
+        "answer": 0,
+        "why": "The cervix is the narrow lower part of the uterus that connects it to the vagina.",
+        "feedback": [
+          "The cervix is the narrow lower part of the uterus that connects it to the vagina.",
+          "The ovary produces egg cells.",
+          "The fallopian tube transports egg cells.",
+          "The urethra carries urine out of the body."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 11"
+      },
+      {
+        "q": "Which statement BEST describes the function of the vagina?",
+        "options": [
+          "It produces egg cells.",
+          "It produces sperm cells.",
+          "It holds and protects the testes.",
+          "It connects the cervix to the outside of the body and serves as the birth canal."
+        ],
+        "answer": 3,
+        "why": "The vagina connects the cervix to the outside of the body and serves as the birth canal.",
+        "feedback": [
+          "Egg cells are produced by the ovaries.",
+          "Sperm cells are produced by the testes.",
+          "The scrotum holds and protects the testes.",
+          "The vagina connects the cervix to the outside of the body and serves as the birth canal."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 12"
+      },
+      {
+        "q": "During a science activity, learners compare the male and female reproductive systems. Which statement is CORRECT?",
+        "options": [
+          "Both systems produce sperm cells.",
+          "The male system produces sperm cells, while the female system produces egg cells.",
+          "The female system produces sperm cells, while the male system produces egg cells.",
+          "Neither system produces reproductive cells."
+        ],
+        "answer": 1,
+        "why": "The male reproductive system produces sperm, while the female reproductive system produces eggs.",
+        "feedback": [
+          "The female reproductive system produces egg cells, not sperm cells.",
+          "The male reproductive system produces sperm, while the female reproductive system produces eggs.",
+          "This statement reverses the functions of the two systems.",
+          "Both reproductive systems produce reproductive cells."
+        ],
+        "section": 2,
+        "source": "Reproductive quiz.docx › Assessment item 13"
       },
       {
         "q": "A sperm cell joins with an egg cell during human reproduction. What is this process called?",
@@ -1266,7 +2900,7 @@
           "Digestion is the process of breaking down food."
         ],
         "section": 2,
-        "source": "Reproductive System.docx › Assessment item 14"
+        "source": "Reproductive quiz.docx › Assessment item 14"
       },
       {
         "q": "After fertilization, the fertilized egg begins to divide into more cells. Where does it usually travel before attaching to the uterine lining?",
@@ -1285,7 +2919,45 @@
           "The testes produce sperm cells and are part of the male reproductive system."
         ],
         "section": 2,
-        "source": "Reproductive System.docx › Assessment item 15"
+        "source": "Reproductive quiz.docx › Assessment item 15"
+      },
+      {
+        "q": "During puberty, boys and girls experience changes in their bodies. Which statement BEST explains why these changes happen?",
+        "options": [
+          "The digestive system stops working.",
+          "The bones produce reproductive cells.",
+          "The lungs control all reproductive activities.",
+          "Reproductive hormones help the body grow and mature."
+        ],
+        "answer": 3,
+        "why": "Hormones help the reproductive organs mature and bring about physical changes during puberty.",
+        "feedback": [
+          "The digestive system continues to function during puberty.",
+          "Bones do not produce reproductive cells.",
+          "The lungs are responsible for breathing, not controlling all reproductive activities.",
+          "Hormones help the reproductive organs mature and bring about physical changes during puberty."
+        ],
+        "section": 3,
+        "source": "Reproductive quiz.docx › Assessment item 16"
+      },
+      {
+        "q": "Lea notices that she has started experiencing menstruation. Her classmate tells her that it is a sign of illness. Which response is CORRECT?",
+        "options": [
+          "Menstruation means the reproductive organs have stopped working.",
+          "Menstruation is a natural process in which the uterine lining is shed.",
+          "Menstruation happens because the ovaries produce sperm cells.",
+          "Menstruation means that a woman is already pregnant."
+        ],
+        "answer": 1,
+        "why": "Menstruation is a normal part of the reproductive cycle in which the uterine lining is shed.",
+        "feedback": [
+          "Menstruation does not mean that reproductive organs have stopped working.",
+          "Menstruation is a normal part of the reproductive cycle in which the uterine lining is shed.",
+          "Ovaries do not produce sperm cells.",
+          "Menstruation is not a sign that a person is pregnant."
+        ],
+        "section": 3,
+        "source": "Reproductive quiz.docx › Assessment item 17"
       },
       {
         "q": "Which of the following practices BEST helps maintain reproductive health?",
@@ -1304,7 +2976,45 @@
           "Nutritious food and physical activity support overall health."
         ],
         "section": 3,
-        "source": "Reproductive System.docx › Assessment item 18"
+        "source": "Reproductive quiz.docx › Assessment item 18"
+      },
+      {
+        "q": "During a science discussion, four learners explain the functions of the reproductive organs. Which learner gives the CORRECT explanation?",
+        "options": [
+          "\"The testes produce sperm cells, the ovaries produce egg cells, and the uterus supports the development of a baby.\"",
+          "\"The testes produce egg cells, the ovaries produce sperm cells, and the uterus stores urine.\"",
+          "\"The fallopian tubes produce sperm cells, while the scrotum supports the development of a baby.\"",
+          "\"The cervix produces egg cells, while the penis provides a place for a baby to grow.\""
+        ],
+        "answer": 0,
+        "why": "This statement accurately describes the basic functions of the major reproductive organs.",
+        "feedback": [
+          "This statement accurately describes the basic functions of the major reproductive organs.",
+          "The testes produce sperm, the ovaries produce eggs, and the uterus does not store urine.",
+          "Fallopian tubes transport egg cells, while the scrotum holds the testes.",
+          "The cervix does not produce egg cells, and the uterus provides a place for a baby to develop."
+        ],
+        "section": 1,
+        "source": "Reproductive quiz.docx › Assessment item 19"
+      },
+      {
+        "q": "Which statement BEST explains how the male and female reproductive systems work together in human reproduction?",
+        "options": [
+          "Both systems produce the same reproductive cells and perform exactly the same functions.",
+          "The male reproductive system provides a place for the baby to develop, while the female system produces sperm cells.",
+          "The female reproductive system produces sperm cells, while the male system produces egg cells.",
+          "The male reproductive system produces sperm cells, while the female reproductive system produces egg cells and provides a place for a baby to develop."
+        ],
+        "answer": 3,
+        "why": "The male and female reproductive systems have different but complementary roles in human reproduction.",
+        "feedback": [
+          "The two systems have different structures and functions.",
+          "The uterus in the female reproductive system provides a place for a developing baby.",
+          "The testes produce sperm cells, while the ovaries produce egg cells.",
+          "The male and female reproductive systems have different but complementary roles in human reproduction."
+        ],
+        "section": 2,
+        "source": "Reproductive quiz.docx › Assessment item 20"
       }
     ]
   },
@@ -1730,5 +3440,13 @@
   },
   "pendingApproval": {
     "$note": "Topics built but hidden from pupils until a teacher approves them. To publish, move the entry into contentVersion (docs/decisions.md)."
+  },
+  "quizVersion": {
+    "heart": "q20-2026-12-27",
+    "lungs": "q20-2026-12-27",
+    "digestive": "q20-2026-12-27",
+    "skeleton": "q20-2026-12-27",
+    "muscular": "q20-2026-12-27",
+    "reproductive": "q20-2026-12-27"
   }
 }

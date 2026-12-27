@@ -42,7 +42,7 @@ describe('C5 muscular content', () => {
       'muscular',
       'reproductive',
     ]);
-    expect(getQuestionSetVersion('muscular')).toBe('muscular:c5');
+    expect(getQuestionSetVersion('muscular')).toBe('muscular:q20-2026-12-27');
   });
 
   it('keeps the hidden Brain and Kidneys entries and ids for their saved records', () => {
@@ -161,8 +161,8 @@ describe('C5 muscular content', () => {
     expect(sections[2].showModel).toBe(true);
   });
 
-  it('has five quiz items with in-range answers, per-option feedback and sections', () => {
-    expect(questions).toHaveLength(5);
+  it('has 20 quiz items with in-range answers, per-option feedback and sections', () => {
+    expect(questions).toHaveLength(20);
     questions.forEach(q => {
       expect(q.options).toHaveLength(4);
       expect(q.options[q.answer]).toBeDefined();
@@ -177,7 +177,7 @@ describe('C5 muscular content', () => {
 
   it('maps the source answer letters to the right options', () => {
     const answerOf = (item: number) => {
-      const q = questions.find(x => x.source?.endsWith(`item ${item}`))!;
+      const q = questions.find(x => x.source?.endsWith(` item ${item}`))!;
       return q.options[q.answer];
     };
     expect(answerOf(2)).toBe('Maintaining body posture'); // C (two-column layout: A | C, B | D)

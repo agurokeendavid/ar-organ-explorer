@@ -138,3 +138,29 @@ maybe('migration 005 (online tutor)', () => {
     ]);
   });
 });
+
+maybe('migration 006 (quiz drafts)', () => {
+  it('keeps one draft per pupil and topic, and leaves old attempts alone', () => {
+    const db = openMemoryDb()!;
+    migrate(db, 0, 5);
+    db.prepare(
+      'INSERT INTO quiz_attempt (profile_id, organ_id, score, total, answers, taken_at, question_set) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ).run(1, 'heart', 4, 5, '[0,3,0,3,1]', 1, 'heart:c1');
+
+    migrate(db, 5, 6);
+
+    const save = db.prepare('INSERT OR REPLACE INTO quiz_draft VALUES (?, ?, ?, ?, ?)');
+    save.run(1, 'heart', 'heart:v2', '[1]', 1);
+    save.run(1, 'heart', 'heart:v2', '[1,2]', 2);
+    save.run(2, 'heart', 'heart:v2', '[0]', 3);
+    expect(
+      db.prepare('SELECT profile_id, answers FROM quiz_draft ORDER BY profile_id').all(),
+    ).toEqual([
+      { profile_id: 1, answers: '[1,2]' },
+      { profile_id: 2, answers: '[0]' },
+    ]);
+    expect(db.prepare('SELECT score, total FROM quiz_attempt').all()).toEqual([
+      { score: 4, total: 5 },
+    ]);
+  });
+});

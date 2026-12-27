@@ -37,7 +37,7 @@ describe('C4 skeletal content', () => {
       'digestive',
       'skeleton',
     ]);
-    expect(getQuestionSetVersion('skeleton')).toBe('skeleton:c4');
+    expect(getQuestionSetVersion('skeleton')).toBe('skeleton:q20-2026-12-27');
   });
 
   it('keeps totalLessons equal to the published section count', () => {
@@ -137,8 +137,8 @@ describe('C4 skeletal content', () => {
     expect(sections[2].body).toContain('• Hinge – Elbow and knee – Bends and straightens');
   });
 
-  it('has five quiz items with in-range answers, per-option feedback and sections', () => {
-    expect(questions).toHaveLength(5);
+  it('has 20 quiz items with in-range answers, per-option feedback and sections', () => {
+    expect(questions).toHaveLength(20);
     questions.forEach(q => {
       expect(q.options).toHaveLength(4);
       expect(q.options[q.answer]).toBeDefined();
@@ -152,7 +152,7 @@ describe('C4 skeletal content', () => {
 
   it('maps the source answer letters to the right options', () => {
     const answerOf = (item: number) => {
-      const q = questions.find(x => x.source?.endsWith(`item ${item}`))!;
+      const q = questions.find(x => x.source?.endsWith(` item ${item}`))!;
       return q.options[q.answer];
     };
     expect(answerOf(2)).toBe('Skull'); // C (two-column layout: A | C, B | D)

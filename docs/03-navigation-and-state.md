@@ -69,9 +69,9 @@ Keep it small. One context or Zustand store:
 | Path step on Lessons | `Lesson`, `Activity` or `Quiz`; set `activeOrganId` |
 | Activity completed | write `activity_progress`; the lesson re-reads it on focus |
 | Lesson "Next section" | `sectionIndex + 1`; write `lesson_progress` |
-| Lesson "Take the quiz" | `Quiz { organId }` with fresh state |
-| Quiz "Check answer" | `checked = true`, append `picked` to `answers` |
-| Quiz next / see results | advance, or `Results` (replace Quiz in the stack) and write `quiz_attempt` |
+| Lesson "Take the quiz" | `Quiz { organId }`, continuing the saved draft if there is one |
+| Quiz "Check answer" | `checked = true`, append `picked` to `answers`, save them to `quiz_draft` |
+| Quiz next / see results | advance, or `Results` (replace Quiz in the stack) write `quiz_attempt` and delete the `quiz_draft` |
 | "Try again" | `Quiz` with `questionIndex 0`, `answers []` |
 | AR & 3D (nav bar) | `ARScan { organId: activeOrgan }` |
 | AR card in view / table placed | AR View phase with the first part selected; write `ar_placement` once per organ per session, then `evaluateAndPersistBadges()` |

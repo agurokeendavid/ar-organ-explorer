@@ -141,6 +141,8 @@ export type Content = {
   activities?: Record<string, RouteActivity>;
   /** Organs whose reviewed content is published, keyed by organ id → content version. */
   contentVersion?: Record<string, string>;
+  /** Version of a topic's quiz when it changed separately from the lesson. */
+  quizVersion?: Record<string, string>;
   /**
    * Organs that are built but hidden from pupils until a teacher approves them, keyed by organ
    * id → the content version they will publish as. Never read for visibility: to publish, move
@@ -201,6 +203,7 @@ export function getQuestionSetVersion(organId: string): string {
   // A topic waiting for approval already has its version, so attempts saved while previewing it
   // keep the same version after it is published.
   const version =
+    content.quizVersion?.[organId] ??
     content.contentVersion?.[organId] ?? content.pendingApproval?.[organId] ?? 'legacy';
   return `${organId}:${version}`;
 }

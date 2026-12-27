@@ -565,9 +565,74 @@ Figure: none shipped (see Illustrations).
 | Seminal vesicles | These are glands that produce fluid containing nutrients that help provide energy for sperm cells. | `seminal_vesicles` | Reproductive System.docx › Other Important Male Reproductive Glands › 1. Seminal Vesicles, its sentence. Label: the heading's term in lower case |
 | Prostate gland | This gland produces fluid that becomes part of semen and helps support sperm movement and survival. | `prostate_gland` | Reproductive System.docx › Other Important Male Reproductive Glands › 2. Prostate Gland, its sentence. Label: the heading's term in lower case |
 
-### Quiz (5 of the module's 20 assessment items)
+### Quiz (20 of the module's 20 assessment items)
 
-#### Q1 — Assessment item 6 (lesson section 1)
+#### Q1 — Assessment item 1 (lesson section 1)
+
+> During a science discussion, the teacher explains that the human reproductive system is responsible for producing reproductive cells. Which statement correctly identifies these cells?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Blood cells and nerve cells | Blood cells and nerve cells perform other functions in the body. |
+| B ✅ | Sperm cells and egg cells | Sperm cells are the male reproductive cells, while egg cells are the female reproductive cells. |
+| C | Muscle cells and bone cells | Muscle and bone cells are mainly involved in movement and body support. |
+| D | Skin cells and fat cells | Skin and fat cells are not reproductive cells. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Sperm cells are the male reproductive cells, while egg cells are the female reproductive cells.
+
+#### Q2 — Assessment item 2 (lesson section 1)
+
+> Miguel's teacher asks which organ in the male reproductive system produces sperm cells. What is the correct answer?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Penis | The penis is an external reproductive organ. |
+| B | Urethra | The urethra serves as a passageway for urine and semen. |
+| C ✅ | Testes | The testes produce sperm cells and testosterone. |
+| D | Scrotum | The scrotum holds and protects the testes. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): The testes produce sperm cells and testosterone.
+
+#### Q3 — Assessment item 3 (lesson section 1)
+
+> A learner observes that the testes are located inside a pouch of skin outside the main body cavity. What is the main function of this pouch?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | To hold and protect the testes and help regulate their temperature. | The scrotum protects the testes and helps maintain a suitable temperature for sperm production. |
+| B | To produce egg cells. | Egg cells are produced by the ovaries. |
+| C | To transport urine from the bladder. | Urine passes through the urethra. |
+| D | To provide a place for a baby to develop. | The uterus provides a place for a baby to develop. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): The scrotum protects the testes and helps maintain a suitable temperature for sperm production.
+
+#### Q4 — Assessment item 4 (lesson section 1)
+
+> During a classroom activity, the teacher explains that sperm cells travel through a tube from the epididymis toward the urethra. What is this tube called?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Fallopian tube | The fallopian tube transports egg cells. |
+| B | Cervix | The cervix connects the uterus to the vagina. |
+| C | Uterus | The uterus supports the development of a baby. |
+| D ✅ | Sperm duct (vas deferens) | The sperm duct transports sperm cells from the epididymis toward the urethra. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): The sperm duct transports sperm cells from the epididymis toward the urethra.
+
+#### Q5 — Assessment item 5 (lesson section 1)
+
+> Which male reproductive structure serves as a passageway for both urine and semen, although they pass at different times?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Scrotum | The scrotum holds and protects the testes. |
+| B ✅ | Urethra | In males, the urethra carries urine out of the body and also serves as a passageway for semen. |
+| C | Testes | The testes produce sperm cells. |
+| D | Epididymis | The epididymis is where sperm mature and are stored. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): In males, the urethra carries urine out of the body and also serves as a passageway for semen.
+
+#### Q6 — Assessment item 6 (lesson section 1)
 
 > A learner asks why the testes are important during puberty. Which answer BEST explains their function?
 
@@ -580,7 +645,46 @@ Figure: none shipped (see Illustrations).
 
 Correct: **A** (index 0). Explanation (`why`, always shown): The testes produce sperm cells and testosterone, which contributes to male development during puberty.
 
-#### Q2 — Assessment item 10 (lesson section 2)
+#### Q7 — Assessment item 7 (lesson section 2)
+
+> During a science lesson, the teacher explains that the ovaries are responsible for producing female reproductive cells. What are these cells called?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Sperm cells | Sperm cells are produced by the testes. |
+| B | Blood cells | Blood cells are produced mainly in the bone marrow. |
+| C ✅ | Egg cells | The ovaries produce and release egg cells. |
+| D | Nerve cells | Nerve cells help carry messages throughout the body. |
+
+Correct: **C** (index 2). Explanation (`why`, always shown): The ovaries produce and release egg cells.
+
+#### Q8 — Assessment item 8 (lesson section 2)
+
+> Ana learns that an egg cell travels from an ovary toward the uterus through a narrow tube. What is this tube called?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Urethra | The urethra carries urine out of the body. |
+| B | Sperm duct | The sperm duct transports sperm cells in males. |
+| C | Cervix | The cervix connects the uterus and vagina. |
+| D ✅ | Fallopian tube | The fallopian tubes transport egg cells toward the uterus. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): The fallopian tubes transport egg cells toward the uterus.
+
+#### Q9 — Assessment item 9 (lesson section 2)
+
+> A learner asks where fertilization usually takes place in the female reproductive system. Which organ is the correct answer?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Uterus | The uterus is where a developing baby grows. |
+| B ✅ | Fallopian tube | Fertilization usually takes place in the fallopian tube when a sperm cell joins with an egg cell. |
+| C | Vagina | The vagina receives sperm during sexual reproduction and serves as the birth canal. |
+| D | Cervix | The cervix connects the uterus to the vagina. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Fertilization usually takes place in the fallopian tube when a sperm cell joins with an egg cell.
+
+#### Q10 — Assessment item 10 (lesson section 2)
 
 > During a lesson, the teacher explains that a developing baby needs a safe place to grow during pregnancy. Which organ provides this place?
 
@@ -593,7 +697,46 @@ Correct: **A** (index 0). Explanation (`why`, always shown): The testes produce 
 
 Correct: **C** (index 2). Explanation (`why`, always shown): The uterus provides a place for a developing baby during pregnancy.
 
-#### Q3 — Assessment item 14 (lesson section 3)
+#### Q11 — Assessment item 11 (lesson section 2)
+
+> A learner describes an organ as the narrow lower part of the uterus that connects it to the vagina. What organ is being described?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | Cervix | The cervix is the narrow lower part of the uterus that connects it to the vagina. |
+| B | Ovary | The ovary produces egg cells. |
+| C | Fallopian tube | The fallopian tube transports egg cells. |
+| D | Urethra | The urethra carries urine out of the body. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): The cervix is the narrow lower part of the uterus that connects it to the vagina.
+
+#### Q12 — Assessment item 12 (lesson section 2)
+
+> Which statement BEST describes the function of the vagina?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | It produces egg cells. | Egg cells are produced by the ovaries. |
+| B | It produces sperm cells. | Sperm cells are produced by the testes. |
+| C | It holds and protects the testes. | The scrotum holds and protects the testes. |
+| D ✅ | It connects the cervix to the outside of the body and serves as the birth canal. | The vagina connects the cervix to the outside of the body and serves as the birth canal. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): The vagina connects the cervix to the outside of the body and serves as the birth canal.
+
+#### Q13 — Assessment item 13 (lesson section 3)
+
+> During a science activity, learners compare the male and female reproductive systems. Which statement is CORRECT?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Both systems produce sperm cells. | The female reproductive system produces egg cells, not sperm cells. |
+| B ✅ | The male system produces sperm cells, while the female system produces egg cells. | The male reproductive system produces sperm, while the female reproductive system produces eggs. |
+| C | The female system produces sperm cells, while the male system produces egg cells. | This statement reverses the functions of the two systems. |
+| D | Neither system produces reproductive cells. | Both reproductive systems produce reproductive cells. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): The male reproductive system produces sperm, while the female reproductive system produces eggs.
+
+#### Q14 — Assessment item 14 (lesson section 3)
 
 > A sperm cell joins with an egg cell during human reproduction. What is this process called?
 
@@ -606,7 +749,7 @@ Correct: **C** (index 2). Explanation (`why`, always shown): The uterus provides
 
 Correct: **C** (index 2). Explanation (`why`, always shown): Fertilization happens when a sperm cell joins with an egg cell.
 
-#### Q4 — Assessment item 15 (lesson section 3)
+#### Q15 — Assessment item 15 (lesson section 3)
 
 > After fertilization, the fertilized egg begins to divide into more cells. Where does it usually travel before attaching to the uterine lining?
 
@@ -619,7 +762,33 @@ Correct: **C** (index 2). Explanation (`why`, always shown): Fertilization happe
 
 Correct: **A** (index 0). Explanation (`why`, always shown): After fertilization, the developing cells travel toward the uterus, where implantation may occur.
 
-#### Q5 — Assessment item 18 (lesson section 4)
+#### Q16 — Assessment item 16 (lesson section 4)
+
+> During puberty, boys and girls experience changes in their bodies. Which statement BEST explains why these changes happen?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | The digestive system stops working. | The digestive system continues to function during puberty. |
+| B | The bones produce reproductive cells. | Bones do not produce reproductive cells. |
+| C | The lungs control all reproductive activities. | The lungs are responsible for breathing, not controlling all reproductive activities. |
+| D ✅ | Reproductive hormones help the body grow and mature. | Hormones help the reproductive organs mature and bring about physical changes during puberty. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): Hormones help the reproductive organs mature and bring about physical changes during puberty.
+
+#### Q17 — Assessment item 17 (lesson section 4)
+
+> Lea notices that she has started experiencing menstruation. Her classmate tells her that it is a sign of illness. Which response is CORRECT?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Menstruation means the reproductive organs have stopped working. | Menstruation does not mean that reproductive organs have stopped working. |
+| B ✅ | Menstruation is a natural process in which the uterine lining is shed. | Menstruation is a normal part of the reproductive cycle in which the uterine lining is shed. |
+| C | Menstruation happens because the ovaries produce sperm cells. | Ovaries do not produce sperm cells. |
+| D | Menstruation means that a woman is already pregnant. | Menstruation is not a sign that a person is pregnant. |
+
+Correct: **B** (index 1). Explanation (`why`, always shown): Menstruation is a normal part of the reproductive cycle in which the uterine lining is shed.
+
+#### Q18 — Assessment item 18 (lesson section 4)
 
 > Which of the following practices BEST helps maintain reproductive health?
 
@@ -631,6 +800,32 @@ Correct: **A** (index 0). Explanation (`why`, always shown): After fertilization
 | D | Avoiding nutritious foods and physical activities. | Nutritious food and physical activity support overall health. |
 
 Correct: **C** (index 2). Explanation (`why`, always shown): Proper hygiene and clean underwear help maintain reproductive health.
+
+#### Q19 — Assessment item 19 (lesson section 2)
+
+> During a science discussion, four learners explain the functions of the reproductive organs. Which learner gives the CORRECT explanation?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A ✅ | "The testes produce sperm cells, the ovaries produce egg cells, and the uterus supports the development of a baby." | This statement accurately describes the basic functions of the major reproductive organs. |
+| B | "The testes produce egg cells, the ovaries produce sperm cells, and the uterus stores urine." | The testes produce sperm, the ovaries produce eggs, and the uterus does not store urine. |
+| C | "The fallopian tubes produce sperm cells, while the scrotum supports the development of a baby." | Fallopian tubes transport egg cells, while the scrotum holds the testes. |
+| D | "The cervix produces egg cells, while the penis provides a place for a baby to grow." | The cervix does not produce egg cells, and the uterus provides a place for a baby to develop. |
+
+Correct: **A** (index 0). Explanation (`why`, always shown): This statement accurately describes the basic functions of the major reproductive organs.
+
+#### Q20 — Assessment item 20 (lesson section 3)
+
+> Which statement BEST explains how the male and female reproductive systems work together in human reproduction?
+
+| Shown | Option | Feedback shown when picked |
+| --- | --- | --- |
+| A | Both systems produce the same reproductive cells and perform exactly the same functions. | The two systems have different structures and functions. |
+| B | The male reproductive system provides a place for the baby to develop, while the female system produces sperm cells. | The uterus in the female reproductive system provides a place for a developing baby. |
+| C | The female reproductive system produces sperm cells, while the male system produces egg cells. | The testes produce sperm cells, while the ovaries produce egg cells. |
+| D ✅ | The male reproductive system produces sperm cells, while the female reproductive system produces egg cells and provides a place for a baby to develop. | The male and female reproductive systems have different but complementary roles in human reproduction. |
+
+Correct: **D** (index 3). Explanation (`why`, always shown): The male and female reproductive systems have different but complementary roles in human reproduction.
 
 <!-- END GENERATED CONTENT -->
 
@@ -658,21 +853,16 @@ puberty" got "I don't have that one saved yet.").
 No general (topic-less) answer is about this topic ("What does the heart do?" and "What does our
 brain do?" are the only two), so none was replaced.
 
-### Assessment items not used in the quiz
+### Quiz source and corrections (2026-12-27)
 
-Items 1–5, 7–9, 11–13, 16, 17, 19 and 20 are unused. The five chosen items sample the brief's
-areas: a male structure and function (item 6, testes, also tied to puberty), a female structure
-and function (item 10, uterus), fertilization (item 14), development (item 15, the fertilized egg
-travels toward the uterus) and hygiene (item 18, clean underwear). Every correct answer is in the
-published lesson (tested). Alternatives for the teacher: item 17 (menstruation is natural, not an
-illness) for puberty, item 9 (fertilization in the fallopian tube) or item 4 (sperm duct).
+All 20 questions come from the client's `Reproductive quiz.docx`
+(`design/client-feedback/2026-12-27-questions/`, with a readable `.md` copy) in the same order.
+They replace the earlier 5-question quiz. `scripts/content/client_quiz.py` imports them and checks
+every answer key against its option and its "Correct." explanation. Missing final full stops were
+added. Notes elsewhere in this document about a 5-item quiz, and their Q1–Q5 numbers, describe the
+earlier version.
 
-Each item's A–D order was checked in the Word layout: items 6 and 18 are one option per line;
-items 10 and 14 are one tab-separated line in A, B, C, D order; item 15 is a two-column list (A and
-C on the first line, B and D on the second), confirmed by its feedback list (a uterus, b ovaries,
-c urinary bladder, d testes). The feedback lists are lower-letter Word lists (`lowerLetter`) in the
-same order. The answer key's letter and text agree for all five: 6 → A, 10 → C, 14 → C, 15 → A,
-18 → C.
+No content corrections were needed.
 
 ## Illustrations
 

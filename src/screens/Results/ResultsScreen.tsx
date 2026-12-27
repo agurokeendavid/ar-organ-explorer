@@ -30,6 +30,8 @@ export function ResultsScreen({
     answers,
   );
   const tone = colors.groups.assess;
+  // A 20-question quiz needs smaller stars to stay within two or three rows.
+  const starSize = total > 10 ? (layout.tablet ? 28 : 22) : layout.tablet ? 38 : 32;
 
   return (
     <Screen title="Results" group="assess" onBack={navigation.goBack}>
@@ -64,7 +66,7 @@ export function ResultsScreen({
                 <Icon
                   key={question.q}
                   name={i < score ? 'star' : 'star-border'}
-                  size={layout.tablet ? 38 : 32}
+                  size={starSize}
                   color={i < score ? colors.star.fill : tone.on}
                 />
               ))}

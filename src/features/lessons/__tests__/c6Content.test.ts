@@ -100,8 +100,8 @@ describe('C6 reproductive content (published 2026-12-21, male and female)', () =
       expect(getModelSource('kidneys.glb')).toBeDefined();
     });
 
-    it('versions quiz attempts as c6', () => {
-      expect(getQuestionSetVersion('reproductive')).toBe('reproductive:c6');
+    it('versions quiz attempts by question set', () => {
+      expect(getQuestionSetVersion('reproductive')).toBe('reproductive:q20-2026-12-27');
     });
   });
 
@@ -317,8 +317,8 @@ describe('C6 reproductive content (published 2026-12-21, male and female)', () =
   });
 
   describe('quiz', () => {
-    it('has five items with in-range answers, per-option feedback and sections', () => {
-      expect(questions).toHaveLength(5);
+    it('has 20 items with in-range answers, per-option feedback and sections', () => {
+      expect(questions).toHaveLength(20);
       questions.forEach(q => {
         expect(q.options).toHaveLength(4);
         expect(q.options[q.answer]).toBeDefined();
@@ -329,13 +329,11 @@ describe('C6 reproductive content (published 2026-12-21, male and female)', () =
         expect(q.section).toBeLessThan(sections.length);
         expect(q.source).toMatch(/Assessment item \d+$/);
       });
-      // Male, female, fertilization, development, hygiene.
-      expect(questions.map(q => q.section)).toEqual([0, 1, 2, 2, 3]);
     });
 
     it('maps the source answer letters to the right options', () => {
       const answerOf = (item: number) => {
-        const q = questions.find(x => x.source?.endsWith(`item ${item}`))!;
+        const q = questions.find(x => x.source?.endsWith(` item ${item}`))!;
         return q.options[q.answer];
       };
       expect(answerOf(6)).toBe('They produce sperm cells and testosterone.'); // A
@@ -343,7 +341,7 @@ describe('C6 reproductive content (published 2026-12-21, male and female)', () =
       expect(answerOf(14)).toBe('Fertilization'); // C (one line)
       expect(answerOf(15)).toBe('Toward the uterus'); // A (two columns: A | C, B | D)
       expect(answerOf(18)).toBe('Practicing proper hygiene and wearing clean underwear.'); // C
-      const item15 = questions.find(x => x.source?.endsWith('item 15'))!;
+      const item15 = questions.find(x => x.source?.endsWith(' item 15'))!;
       expect(item15.options).toEqual([
         'Toward the uterus',
         'Toward the ovaries',

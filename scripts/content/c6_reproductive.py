@@ -34,6 +34,9 @@ topic again (its version moves from `contentVersion` back to `pendingApproval`, 
 
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/06-reproductive.md.
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c6_reproductive.py data/content.json
 """
 import json

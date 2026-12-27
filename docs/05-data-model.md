@@ -106,6 +106,12 @@ above is version 1.
   5 per 10 minutes limit) and `setting:tutorRemoteDay` (`{ day, count }`, for the 40 per day
   limit). Both per device.
 
+### Version 6: quiz drafts
+
+- `quiz_draft (profile_id, organ_id, question_set, answers, updated_at)`, primary key
+  `(profile_id, organ_id)`: the answers checked so far in an unfinished quiz. Removed when the quiz
+  is finished or with its profile. Ignored when `question_set` is not the current one.
+
 ## Derived values
 
 | UI value | Derivation |

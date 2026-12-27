@@ -25,6 +25,9 @@ keyword cards are not repeated in the body. Sections 1 and 4 have no Remember li
 so they have no keyword card.
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/05-muscular.md.
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c5_muscular.py data/content.json
 """
 import json

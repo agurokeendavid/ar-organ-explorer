@@ -26,7 +26,7 @@ describe('C1 circulatory content', () => {
 
   it('publishes the circulatory pilot topic', () => {
     expect(getPublishedOrgans().map(o => o.id)).toContain('heart');
-    expect(getQuestionSetVersion('heart')).toBe('heart:c1');
+    expect(getQuestionSetVersion('heart')).toBe('heart:q20-2026-12-27');
   });
 
   it('keeps totalLessons equal to the published section count', () => {
@@ -62,8 +62,8 @@ describe('C1 circulatory content', () => {
     );
   });
 
-  it('has five quiz items with in-range answers, per-option feedback and sections', () => {
-    expect(questions).toHaveLength(5);
+  it('has 20 quiz items with in-range answers, per-option feedback and sections', () => {
+    expect(questions).toHaveLength(20);
     questions.forEach(q => {
       expect(q.options).toHaveLength(4);
       expect(q.answer).toBeGreaterThanOrEqual(0);
@@ -77,7 +77,7 @@ describe('C1 circulatory content', () => {
   });
 
   it('maps item 4 (two-column options) to Platelets', () => {
-    const item4 = questions.find(q => q.source?.endsWith('item 4'))!;
+    const item4 = questions.find(q => q.source?.endsWith(' item 4'))!;
     expect(item4.options).toEqual(['Red blood cells', 'White blood cells', 'Plasma', 'Platelets']);
     expect(item4.options[item4.answer]).toBe('Platelets');
   });

@@ -21,6 +21,9 @@ introduces Figure 11 (an animated GIF, not shipped). Suspected source error kept
 flagged: "One rounded bone fit into a cup-like opening of another bone." ("fits").
 Traceability lives in each `source`. Reviewer copy: docs/content-delivery/04-skeletal.md.
 
+The quiz below is the old 5-question one. Run client_quiz.py afterwards to put the client's
+20 questions back.
+
 Usage: python -I scripts/content/c4_skeletal.py data/content.json
 """
 import json

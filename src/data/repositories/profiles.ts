@@ -7,6 +7,7 @@ type ProfileRow = { id: number; name: string; created_at: number };
 const PER_PROFILE_TABLES = [
   'lesson_progress',
   'quiz_attempt',
+  'quiz_draft',
   'ar_placement',
   'badge',
   'tutor_message',

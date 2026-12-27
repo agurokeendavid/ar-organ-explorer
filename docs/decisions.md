@@ -506,3 +506,14 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   the lesson must finish it before a retake.
 - **Owner:** pupils use headphones; captions and a teacher's review of the videos come later.
 
+## The client's 20-question quizzes (2026-12-27)
+
+- **Client:** new quiz content for all six topics, one Word file each with 20 questions and an
+  explanation for every option (`design/client-feedback/2026-12-27-questions/`). The earlier 5
+  questions per topic were a subset of these.
+- **Owner chose:** all 20 questions every time, in the client's order; fix six content mistakes in
+  the files (listed in each `docs/content-delivery/` file, **client confirmation pending**); and let
+  a pupil who leaves halfway resume (`quiz_draft`, migration 006).
+- **Old scores stay** as they were taken (for example 4 / 5). New attempts are out of 20 and
+  carry the question set `<organ>:q20-2026-12-27` (`quizVersion` in `content.json`). The best score
+  is still picked by percentage, so an old 5 / 5 stays the best until a 20 / 20.

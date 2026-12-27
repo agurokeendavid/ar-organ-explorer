@@ -20,7 +20,13 @@ import {
 } from '../../data/content';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { recordQuizAttempt } from '../../data/repositories/quizAttempt';
+import {
+  clearQuizDraft,
+  getQuizDraft,
+  saveQuizDraft,
+} from '../../data/repositories/quizDraft';
 import { getQuizGate, QuizGate } from '../../features/lessons/quizGate';
+import { resumeQuiz } from '../../features/quiz/quizDraft';
 import {
   edge,
   GroupKey,
@@ -34,10 +40,12 @@ import { themed, useUi } from '../../theme/ui';
 
 const LETTER_TONES: GroupKey[] = ['model', 'videos', 'lessons', 'progress'];
 
-export function QuizScreen({
-  route,
-  navigation,
-}: RootStackScreenProps<'Quiz'>) {
+/** Keyed by topic, so answers of one quiz never carry over into another. */
+export function QuizScreen(props: RootStackScreenProps<'Quiz'>) {
+  return <QuizRunner key={props.route.params.organId} {...props} />;
+}
+
+function QuizRunner({ route, navigation }: RootStackScreenProps<'Quiz'>) {
   const { organId } = route.params;
   const organ = getOrgan(organId);
   const questions = getQuestions(organId);
@@ -45,12 +53,15 @@ export function QuizScreen({
   const styles = useStyles();
 
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
-  const [answers, setAnswers] = useState<(number | null)[]>(() =>
-    new Array(questions.length).fill(null),
+  // A pupil who left halfway continues where they stopped.
+  const questionSet = getQuestionSetVersion(organId);
+  const [start] = useState(() =>
+    resumeQuiz(getQuizDraft(organId), questionSet, questions),
   );
+  const [questionIndex, setQuestionIndex] = useState(start.questionIndex);
+  const [picked, setPicked] = useState(start.picked);
+  const [checked, setChecked] = useState(start.checked);
+  const [answers, setAnswers] = useState(start.answers);
 
   // Re-read on focus, so coming back from the lesson shows the quiz once it is unlocked.
   const [gate, setGate] = useState<QuizGate>(() => getQuizGate(organId));
@@ -91,12 +102,11 @@ export function QuizScreen({
 
   const handlePrimaryPress = () => {
     if (!checked) {
+      if (picked === null) return;
+      const next = [...answers, picked];
       setChecked(true);
-      setAnswers(prev => {
-        const next = [...prev];
-        next[questionIndex] = picked;
-        return next;
-      });
+      setAnswers(next);
+      saveQuizDraft(organ.id, questionSet, next);
       return;
     }
 
@@ -107,9 +117,7 @@ export function QuizScreen({
       return;
     }
 
-    const finalAnswers = [...answers];
-    finalAnswers[questionIndex] = picked;
-    const score = finalAnswers.filter(
+    const score = answers.filter(
       (answer, i) => answer === questions[i].answer,
     ).length;
 
@@ -117,10 +125,11 @@ export function QuizScreen({
       organ.id,
       score,
       questions.length,
-      finalAnswers.map(a => a ?? -1),
+      answers,
       Date.now(),
-      getQuestionSetVersion(organ.id),
+      questionSet,
     );
+    clearQuizDraft(organ.id);
     // Results shows new badges itself, so no shell pop-up here.
     const newBadgeKeys = evaluateAndPersistBadges(Date.now(), {
       announce: false,
@@ -128,7 +137,7 @@ export function QuizScreen({
 
     navigation.replace('Results', {
       organId: organ.id,
-      answers: finalAnswers,
+      answers,
       newBadgeKeys,
     });
   };
