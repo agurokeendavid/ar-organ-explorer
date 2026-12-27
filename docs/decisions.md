@@ -432,16 +432,20 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 ## Supplementary Videos (2026-12-27)
 
 - **Owner:** one video per system, bundled so it plays offline; the owner generates them with
-  the Antigravity CLI (Veo; prompts in `docs/09-videos-prompts.md`) and drops them into `assets/videos/`. Build the screen first with a placeholder.
+  the Antigravity CLI (prompts in `docs/09-videos-prompts.md`) and drops them into `assets/videos/`. The screen was built first with a placeholder clip.
 - **Player library:** `react-native-video` 6.x (ExoPlayer/Media3 on Android), the one new native
   dependency. It builds and plays beside ViroReact (x86_64 release build, API 37 emulator).
   Platform controls are used instead of custom ones.
 - **Storage:** `assets/videos/<organ id>.mp4`, bundled through Metro like the GLBs and pictures;
-  file spec, Gemini workflow and prompts in `docs/09-videos.md`. Each topic plays the 28 KB
-  placeholder clip until its real video is added in `src/features/videos/videoAssets.ts`.
+  file spec and workflow in `docs/09-videos.md`, wired in `src/features/videos/videoAssets.ts`.
+- **Videos made locally, not with Veo.** Veo needs paid Google Cloud billing, so the owner's
+  Antigravity agents built a free pipeline instead: the app's own GLB models rendered in headless
+  Chrome, AI illustrations, edge-tts narration and ffmpeg. All six videos were added the same day
+  (3:40–4:50 each, 72 MB together), and the placeholder clip was removed.
 - **Watched = played to the end.** Migration 004 adds `video_watch`; Video Fan is earned from it and
   `videos` joins `BUILT_FEATURES`, so the badge now shows on Achievements. Videos do not count
   towards the day streak (unchanged rule).
 - **Navigation:** Videos is rail-only like AI Tutor (the bottom bar keeps five entries) and has a
   Home card, "Supplementary Videos → Instructional Videos" (client outline wording).
-- **Still open:** real videos and a science teacher's check of each; APK size once they are in.
+- **Still open:** a science teacher's check of each video (notes in `docs/09-videos.md`); the
+  videos add about 72 MB to the APK.

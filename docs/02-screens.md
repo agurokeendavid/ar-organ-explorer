@@ -240,8 +240,7 @@ One bundled video per published system (`docs/09-videos.md`), so it plays with n
   whenever the screen loses focus. Spinner while loading; on error "This video can't play right
   now."† with **Try again**†.
 - **Caption** — system name (`h3`) and a **Watched**† chip (`success` colours, check icon) once
-  the video has played to the end. While a topic only has the placeholder clip: "Placeholder
-  clip. The video for this system is coming soon."† (`small`, muted).
+  the video has played to the end.
 - **Topic list** — one row per system: model picture (64 dp tablet / 52 dp phone), system name,
   and a play icon or a green check when watched. The selected row has a videos-colour border and
   tint. Choosing a row also makes it the active topic.

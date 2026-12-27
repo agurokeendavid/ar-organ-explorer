@@ -135,11 +135,6 @@ export function VideosScreen({
               </View>
             ) : null}
           </View>
-          {video.placeholder ? (
-            <Text style={[text.small, { color: colors.text.muted }]}>
-              Placeholder clip. The video for this system is coming soon.
-            </Text>
-          ) : null}
         </View>
       </View>
     ) : (
