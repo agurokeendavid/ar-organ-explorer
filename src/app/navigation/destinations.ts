@@ -13,7 +13,7 @@ export type Destination = {
 
 // Videos and games join when they are built (README "App flow").
 export const DESTINATIONS: Destination[] = [
-  { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName'] },
+  { key: 'home', label: 'Home', icon: 'home', screens: ['Home', 'EditName', 'About'] },
   {
     key: 'lessons',
     label: 'Lessons',

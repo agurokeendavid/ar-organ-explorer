@@ -256,6 +256,19 @@ export function HomeScreen({ navigation }: RootStackScreenProps<'Home'>) {
             );
           })}
         </View>
+
+        {/* Kept small and muted: version and credits, not a feature (owner, 2026-12-27). */}
+        <Pressable
+          onPress={() => navigation.navigate('About')}
+          accessibilityRole="button"
+          accessibilityLabel="About this app"
+          style={({ pressed }) => [styles.about, pressed && styles.aboutPressed]}
+        >
+          <Icon name="info-outline" size={18} color={colors.text.muted} />
+          <Text style={[text.small, { color: colors.text.muted }]}>
+            About this app
+          </Text>
+        </Pressable>
       </Rise>
     </Screen>
   );
@@ -318,5 +331,14 @@ const useStyles = themed(({ colors, layout }) =>
     items: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] },
     item: { flexGrow: 1 },
     pressed: { transform: [{ translateY: motion.pressShift }] },
+    about: {
+      alignSelf: 'center',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing[6],
+      minHeight: minTouch,
+      paddingHorizontal: spacing[12],
+    },
+    aboutPressed: { opacity: 0.6 },
   }),
 );

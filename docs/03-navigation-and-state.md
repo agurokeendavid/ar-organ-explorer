@@ -20,7 +20,8 @@ UiProvider (theme, window size) → ProfileProvider (pupils)
     ├─ Progress
     ├─ Achievements
     ├─ EditName
-    └─ Tutor
+    ├─ Tutor
+    └─ About        (from the small link at the bottom of Home)
 ```
 
 The NavBar (rail or bottom bar) resets to `[Home, target]`. Switching, adding or removing a pupil

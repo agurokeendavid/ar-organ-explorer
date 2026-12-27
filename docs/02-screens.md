@@ -222,6 +222,13 @@ connectivity). See `docs/06-ai-tutor.md` for behaviour.
 
 ---
 
+## 14. About this app
+
+A small muted "About this app" link (info icon, `text.small`) at the bottom of Home opens it; it is
+not in the nav bar. One plain card, every row in the same small type (label, then value): App,
+Version (`versionName`), 3D models (each published model credit once), Fonts, Developed by
+George Distura. The developer line is deliberately not emphasised (owner, 2026-12-27).
+
 ## Videos (3.1) and Games (4.3)
 
 Not built. See README "Follow-up questions to send to the client".

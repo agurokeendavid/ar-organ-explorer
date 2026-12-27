@@ -23,6 +23,7 @@ export type RootStackParamList = {
   Achievements: undefined;
   EditName: undefined;
   Tutor: undefined;
+  About: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

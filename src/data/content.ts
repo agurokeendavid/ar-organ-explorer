@@ -222,3 +222,12 @@ export function getPublishedOrgans(): Organ[] {
   const published = content.contentVersion ?? {};
   return content.organs.filter(organ => organ.id in published);
 }
+
+/** Each distinct model credit of the published topics and their views, in catalog order. */
+export function getModelCredits(): string[] {
+  const credits = getPublishedOrgans().flatMap(organ => [
+    organ.modelCredit,
+    ...(organ.views ?? []).map(view => view.modelCredit),
+  ]);
+  return [...new Set(credits.filter((c): c is string => !!c))];
+}

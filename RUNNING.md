@@ -141,7 +141,8 @@ fresh JS context.
 Builds a self-contained APK with the JS bundle and models inside, for phones (arm64) and
 the emulator (x86_64). AR (ViroReact) has ARM libraries only: the x86_64 part always shows the
 3D-viewer fallback. For an ARCore device build `-PreactNativeArchitectures=arm64-v8a` and copy it
-to `dist/ar-organ-explorer-<versionName>.apk`; install steps for testers are in
+to `dist/ar-organ-explorer-<versionName>.apk` (when bumping `versionName`, also set `APP_VERSION` in
+`src/app/appInfo.ts`; a test checks they match); install steps for testers are in
 `docs/content-delivery/01-circulatory.md` → "Installing the AR pilot APK". It uses the debug signing config — fine for a pilot sideload, not for
 store distribution (see `docs/08-content-update.md` → Android deployment readiness).
 

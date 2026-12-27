@@ -418,3 +418,13 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Checked** on the emulator; the AR layout with a stand-in for the camera. Not yet on either phone.
 - **Home labels (owner):** "Organized Lessons" is now "Lesson Outline"; "Lesson Discussions and
   Activities" is now "Discussions and Activities".
+
+## About screen and developer credit (2026-12-27)
+
+- **Owner:** credit the developer, George Distura, without emphasis, because DOST and DepEd will
+  review the app and pupils use it.
+- **As built:** a small muted "About this app" link at the bottom of Home opens a plain About screen.
+  App name, version, 3D model credits, fonts and "Developed by George Distura" share one small type
+  style; the developer is the last row. Nothing on the Welcome screen, the nav bar or other screens.
+- `APP_VERSION` in `src/app/appInfo.ts` must match `versionName`; a test fails when they differ, so
+  bump both together when building a new pilot APK.
