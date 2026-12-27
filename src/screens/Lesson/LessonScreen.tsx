@@ -6,6 +6,7 @@ import { RootStackScreenProps } from '../../app/navigation/types';
 import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { Button } from '../../components/Button';
 import { ComingSoon } from '../../components/ComingSoon';
+import { Icon } from '../../components/Icon';
 import { Rise } from '../../components/Motion';
 import { OrganImage } from '../../components/OrganImage';
 import { StepBars } from '../../components/ProgressBars';
@@ -21,9 +22,15 @@ import {
 import { isActivityComplete } from '../../data/repositories/activityProgress';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { markSectionComplete } from '../../data/repositories/lessonProgress';
+import {
+  isVideoWatched,
+  markVideoWatched,
+} from '../../data/repositories/videoWatch';
 import { LessonBody } from '../../features/lessons/LessonBody';
 import { sectionShowsModel } from '../../features/lessons/lessonModel';
 import { getOrganImage, getOrganImageLabel } from '../../features/organs/organImages';
+import { LessonVideo } from '../../features/videos/LessonVideo';
+import { getVideo } from '../../features/videos/videoAssets';
 import { edge, maxWidth, radius, spacing, raised } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
 
@@ -35,6 +42,9 @@ export function LessonScreen({
   const organ = getOrgan(organId);
   const sections = getSections(organId);
   const hasQuiz = getQuestions(organId).length > 0;
+  // The video is one more step after the last section, before the quiz.
+  const video = getVideo(organId);
+  const stepCount = sections.length + (video ? 1 : 0);
   const { setActiveOrganId } = useActiveOrgan();
   const { colors, text, layout } = useUi();
   const styles = useStyles();
@@ -42,8 +52,12 @@ export function LessonScreen({
   const [sectionIndex, setSectionIndex] = useState(
     Math.min(
       Math.max(initialSectionIndex, 0),
-      Math.max(sections.length - 1, 0),
+      Math.max(stepCount - 1, 0),
     ),
+  );
+  const onVideoStep = !!video && sectionIndex === sections.length;
+  const [videoWatched, setVideoWatched] = useState(() =>
+    isVideoWatched(organId),
   );
 
   const section = sections[sectionIndex];
@@ -70,7 +84,7 @@ export function LessonScreen({
     }, [organId, activity]),
   );
 
-  if (!organ || !section) {
+  if (!organ || (!section && !onVideoStep)) {
     return (
       <Screen
         title="Lesson"
@@ -84,6 +98,7 @@ export function LessonScreen({
   }
 
   const isLastSection = sectionIndex === sections.length - 1;
+  const quizLocked = !!video && !videoWatched;
   const blockedByActivity = !!activity && !activityDone;
 
   const completeSection = () => {
@@ -98,27 +113,116 @@ export function LessonScreen({
   };
 
   const takeQuiz = () => {
-    completeSection();
+    if (!onVideoStep) completeSection();
     navigation.navigate('Quiz', { organId: organ.id });
   };
 
   const backToLessons = () => {
-    completeSection();
+    if (!onVideoStep) completeSection();
     navigation.popTo('Lessons');
   };
 
-  const position = `Section ${sectionIndex + 1} of ${sections.length}`;
+  const finishVideo = () => {
+    markVideoWatched(organ.id);
+    evaluateAndPersistBadges();
+    setVideoWatched(true);
+  };
+
+  const position = onVideoStep
+    ? 'Video'
+    : `Section ${sectionIndex + 1} of ${sections.length}`;
+  const stepBars = (
+    <StepBars count={stepCount} filled={sectionIndex + 1} label={position} />
+  );
+
+  const finalActions = (
+    <View style={styles.actions}>
+      {hasQuiz && quizLocked ? (
+        <Text style={[text.small, styles.hint]}>
+          Watch the video to the end to unlock the quiz.
+        </Text>
+      ) : null}
+      {hasQuiz ? (
+        <Button
+          label="Take the quiz"
+          onPress={takeQuiz}
+          disabled={quizLocked}
+        />
+      ) : null}
+      <Button
+        label="Back to lessons"
+        tone={hasQuiz ? 'link' : 'primary'}
+        onPress={backToLessons}
+      />
+    </View>
+  );
+
+  // The video step: one reading-width column with the player, after every section. A phone on its
+  // side puts the title and buttons beside the player, so they stay on screen.
+  if (onVideoStep && video) {
+    const videoTitle = (
+      <View style={styles.titleRow}>
+        <View style={[styles.number, styles.videoNumber]}>
+          <Icon name="play-circle" size={30} color={colors.groups.videos.on} />
+        </View>
+        <Text style={[text.h2, styles.title]} accessibilityRole="header">
+          Watch the video
+        </Text>
+        {videoWatched ? (
+          <View style={styles.chip}>
+            <Icon name="check-circle" size={18} color={colors.success.solid} />
+            <Text style={[text.smallStrong, { color: colors.success.solid }]}>
+              Watched
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    );
+    const player = (
+      <LessonVideo
+        video={video}
+        label={organ.system}
+        watched={videoWatched}
+        onFinished={finishVideo}
+      />
+    );
+    return (
+      <Screen
+        title={organ.lessonTitle}
+        subtitle={position}
+        group="lessons"
+        onBack={navigation.goBack}
+        scrollRef={scrollRef}
+      >
+        <View style={styles.single}>
+          {stepBars}
+          <Rise trigger={sectionIndex} style={styles.sheet}>
+            {layout.short ? (
+              <View style={styles.videoRow}>
+                <View style={styles.fill}>{player}</View>
+                <View style={[styles.fill, styles.videoSide]}>
+                  {videoTitle}
+                  {finalActions}
+                </View>
+              </View>
+            ) : (
+              <>
+                {videoTitle}
+                {player}
+                {finalActions}
+              </>
+            )}
+          </Rise>
+        </View>
+      </Screen>
+    );
+  }
+
+  if (!section) return null;
+
   const showModelPane = sectionShowsModel(organ, section);
   const { modelView } = section;
   const { modelCredit } = getOrganView(organ, modelView);
-
-  const stepBars = (
-    <StepBars
-      count={sections.length}
-      filled={sectionIndex + 1}
-      label={position}
-    />
-  );
 
   const sidePane = (
     <>
@@ -194,15 +298,8 @@ export function LessonScreen({
         />
       ) : null}
 
-      {isLastSection ? (
-        <View style={styles.actions}>
-          {hasQuiz ? <Button label="Take the quiz" onPress={takeQuiz} /> : null}
-          <Button
-            label="Back to lessons"
-            tone={hasQuiz ? 'link' : 'primary'}
-            onPress={backToLessons}
-          />
-        </View>
+      {isLastSection && !video ? (
+        finalActions
       ) : (
         <View style={styles.actions}>
           {blockedByActivity ? (
@@ -211,7 +308,8 @@ export function LessonScreen({
             </Text>
           ) : null}
           <Button
-            label="Next section"
+            label={isLastSection ? 'Watch the video' : 'Next section'}
+            icon={isLastSection ? 'play-circle' : undefined}
             onPress={goToNextSection}
             disabled={blockedByActivity}
           />
@@ -334,5 +432,17 @@ const useStyles = themed(({ colors, layout }) =>
     title: { flex: 1, color: colors.text.primary },
     actions: { gap: spacing[10] },
     hint: { textAlign: 'center', color: colors.text.body },
+    videoNumber: { backgroundColor: colors.groups.videos.solid },
+    videoRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[16] },
+    videoSide: { gap: spacing[12] },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing[4],
+      paddingHorizontal: spacing[10],
+      paddingVertical: spacing[4],
+      borderRadius: radius.pill,
+      backgroundColor: colors.success.bg,
+    },
   }),
 );

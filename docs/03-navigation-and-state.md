@@ -27,7 +27,7 @@ UiProvider (theme, window size) → ProfileProvider (pupils)
 The NavBar (rail or bottom bar) resets to `[Home, target]`. Switching, adding or removing a pupil
 remounts the pupil tree, so nothing carries over. Rotating never remounts the navigator.
 AR View is a phase of `ARScan`, not a route, so the AR anchor survives (docs/decisions.md → M7).
-The camera hides the nav bar (`useImmersive`). Videos is a rail entry (wide windows) and a Home card; it takes an optional `organId`. Planned: Games.
+The camera hides the nav bar (`useImmersive`). Videos are a step inside Lesson (`sectionIndex` = number of sections), not a route. Planned: Games.
 
 ## Screen state
 

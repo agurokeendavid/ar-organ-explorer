@@ -12,7 +12,7 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 | Area | State |
 |---|---|
-| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Supplementary Videos are built, with all six videos (pending a teacher's check); games are not built yet |
+| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Each lesson ends with its video before the quiz (all six videos, pending a teacher's check); games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 5-question quiz. **C2 Respiratory** is published from `Respiratory System.docx`: 4 sections and a 5-question quiz ([delivery doc](docs/content-delivery/02-respiratory.md)). **C3 Digestive** is published from `Digestive System.docx`: 4 sections (with the food's journey as six ordered steps) and a 5-question quiz ([delivery doc](docs/content-delivery/03-digestive.md)). **C4 Skeletal** is published from `Skeletal System.docx`: 4 sections (with the four joint types and their comparison list) and a 5-question quiz ([delivery doc](docs/content-delivery/04-skeletal.md)). **C5 Muscular** is published from `Muscular System.docx`: 4 sections (with the three muscle types and the biceps and triceps steps) and a 5-question quiz ([delivery doc](docs/content-delivery/05-muscular.md)); it takes the visible catalog slot Brain held (Brain and Kidneys stay hidden with their ids and saved records). The owner let C2–C6 start with earlier device and reviewer checks still open (2026-12-12). **C6 Reproductive** is published (2026-12-21) from `Reproductive System.docx`: 4 sections, a 5-question quiz, and male and female models ([delivery doc](docs/content-delivery/06-reproductive.md)); it takes the slot Kidneys held |
 | 3D model | `assets/models/heart.glb`, `lungs.glb`, `digestive-system.glb`, `skeleton.glb`, `muscular-system.glb` and `reproductive-system.glb` (male) are real models from BodyParts3D (CC BY-SA 2.1 JP); `reproductive-system-female.glb` is from the HuBMAP Human Reference Atlas (CC BY 4.0). The viewer shows each credit. The other two GLBs (brain, kidneys) are still placeholders and are hidden from pupils |
 | Pilot build | `1.6-phone-layout` (versionCode 8, 2026-12-21, arm64 only): all six topics, the AR card view fix and the narrow-phone layout. The AI Tutor answers from saved answers with no internet. AR scans the printed cards (all six topics) (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the model on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
@@ -59,17 +59,17 @@ at any time.
 | 2.1 | AR and 3D | AR Scanner | Scans an image or marker to open AR content | Built (M7): scans the printed AR card; "Place on a table" as a fallback. Needs an ARCore device |
 | 2.2 | AR and 3D | AR View | Sees the body system in 3D through the camera | Built (M7): labels, info sheet, Rotate / Scale / Move, Reset |
 | 2.3 | AR and 3D | 3D Viewer | Rotates, enlarges and explores the organ | Built, with Organ detail merged in |
-| 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | Built (2026-12-27): one bundled video per system (3:40–4:50 each), plays offline; pending a science teacher's check (docs/09-videos.md) |
+| 3.1 | Supplementary Videos | Instructional Videos | Watches a video about the body system | Built (2026-12-27): one bundled video per system (3:40–4:50 each), plays offline; since 2026-12-27 a required lesson step before the quiz instead of a menu entry (client); captions to come; pending a science teacher's check (docs/09-videos.md) |
 | 4.1 | Assessment | Quiz | Answers questions based on the lesson | Built |
 | 4.2 | Assessment | Results | Sees the score, correct answers and explanations | Built |
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
-| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; Video Fan since the Videos screen; badges for games appear when those are built |
+| 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; Video Fan since the videos; badges for games appear when those are built |
 | 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Saved answers only, works with no internet |
 | 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them |
 
 **Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D (opens the AR
-Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor and Videos, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
+Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
 is in the header of every screen.
 
 ### Decisions from the owner and client
@@ -263,7 +263,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 
 ## Screens
 
-New flow: Get Started · Enter/Change Name · Who is learning? · Camera access · Home · Lessons · Lesson · Activity · AR Scanner · AR View · 3D Viewer · Videos · Quiz ·
+New flow: Get Started · Enter/Change Name · Who is learning? · Camera access · Home · Lessons · Lesson · Activity · AR Scanner · AR View · 3D Viewer · Quiz ·
 Results · Games · Progress Report · Achievements · AI Tutor
 
 `docs/02-screens.md` details each screen. Get Started and

@@ -9,24 +9,29 @@ import { OrganImage } from '../../components/OrganImage';
 import { Screen } from '../../components/Screen';
 import { countActivitiesComplete } from '../../data/repositories/activityProgress';
 import { getAllQuizAttempts } from '../../data/repositories/quizAttempt';
+import { getAllVideoWatches } from '../../data/repositories/videoWatch';
 import { getBestAttempt, QuizAttemptRow } from '../../data/selectors';
 import {
   getOrganProgressList,
   OrganProgress,
 } from '../../features/lessons/organProgress';
 import { edge, GroupKey, radius, spacing, raised } from '../../theme/tokens';
+import { getVideo } from '../../features/videos/videoAssets';
 import { themed, useUi } from '../../theme/ui';
 
 type Report = {
   organs: OrganProgress[];
   attempts: QuizAttemptRow[];
   activities: number;
+  /** Topics whose lesson video this pupil has watched to the end. */
+  watched: Set<string>;
 };
 
 const load = (): Report => ({
   organs: getOrganProgressList(),
   attempts: getAllQuizAttempts(),
   activities: countActivitiesComplete(),
+  watched: new Set(getAllVideoWatches().map(row => row.organ_id)),
 });
 
 /** Progress Report (client outline 5.1): completed lessons and quiz scores of this pupil. */
@@ -148,6 +153,16 @@ export function ProgressScreen({
                   Best quiz score:{' '}
                   {best ? `${best.score} / ${best.total}` : 'Not taken yet'}
                 </Text>
+                {getVideo(entry.organ.id) ? (
+                  <Text
+                    style={[text.bodyStrong, { color: colors.text.primary }]}
+                  >
+                    Video:{' '}
+                    {report.watched.has(entry.organ.id)
+                      ? 'Watched'
+                      : 'Not watched yet'}
+                  </Text>
+                ) : null}
               </View>
             </View>
           );

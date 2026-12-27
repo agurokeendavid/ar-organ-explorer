@@ -12,7 +12,7 @@ tokens when they are.
 
 - **Navigation:** Home, Lessons, AR & 3D (opens the AR Scanner, which offers the 3D Viewer), Quiz, Progress. Bottom bar on phones
   and portrait tablets; left rail with the robot on wide windows. Visible on every screen once a
-  pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor and Videos are on the rail
+  pupil is chosen. Each entry opens above Home, so Back returns to Home. AI Tutor is on the rail
   only (the bottom bar keeps five entries). Games is added when it is built. Achievements opens from Progress and Home.
   On a short landscape window (a phone on its side) the bar is compact, with each icon beside its
   label, and the header band has less padding.
@@ -46,10 +46,9 @@ The arrows on Home return here.
 "Tuesday" / "Hi, {name}", pencil and switch-pupil buttons. A chalkboard **CONTINUE** card (organ
 picture, lesson title, progress; opens the first unfinished section). It shows the active topic
 while it is unfinished, otherwise the first published topic with sections left (since C2), then the outline's groups as
-colour cards: Lessons, AR and 3D (AR Scanner, 3D Viewer), Supplementary Videos (Instructional
-Videos), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory),
+colour cards: Lessons, AR and 3D (AR Scanner, 3D Viewer), Assessment (Quiz, plus Follow the blood when the Continue topic is Circulatory),
 Learning Progress (Progress Report, Achievements), AI Support (AI Tutor). Two columns where they
-fit. No camera request here.
+fit. The videos are a lesson step, not a Home card (client, 2026-12-27). No camera request here.
 
 Menu refresh after the client's mockup (2026-12-27, `design/client-feedback/2026-12-27-menu/`):
 
@@ -62,8 +61,7 @@ Menu refresh after the client's mockup (2026-12-27, `design/client-feedback/2026
   Reproductive `videos` pink. Tapping a tile makes it the active topic and opens its lesson at the
   first unfinished section. The Lessons tab still opens the full outline.
 - **Card headers:** a 2 dp divider (group `on` colour at 35%) between the icon well and the title.
-- **Buttons have icons:** AR Scanner `crop-free`, 3D Viewer `view-in-ar`, Instructional Videos
-  `play-circle`, Quiz `quiz`, Follow the blood `water-drop`, Progress Report `insert-chart`,
+- **Buttons have icons:** AR Scanner `crop-free`, 3D Viewer `view-in-ar`, Quiz `quiz`, Follow the blood `water-drop`, Progress Report `insert-chart`,
   Achievements `emoji-events`, AI Tutor `smart-toy`.
 - **Continue card:** a divider (`board.track`) between the picture and the text; progress fill
   `board.progress` (green).
@@ -71,9 +69,10 @@ Menu refresh after the client's mockup (2026-12-27, `design/client-feedback/2026
 ## 3. Lessons (1.1)
 
 Per published system: a card with its picture, blurb and progress (opens the first unfinished
-section), then the **learning path**: each section, its activity, the quiz. Finished steps are green
+section), then the **learning path**: each section, its activity, the video (pink `videos`
+node, `play-circle`), the quiz. Finished steps are green
 checks and can be reopened; the next one is outlined; later sections are locked until the ones
-before them are done; the quiz is always open. Zigzag on tall windows, a row on wide ones.
+before them are done, and the video until every section is; the quiz is always open. Zigzag on tall windows, a row on wide ones.
 
 ## 4. Lesson (1.2)
 
@@ -81,7 +80,21 @@ Landscape (any window ≥ 600 dp wide, so phones on their side too): left pane w
 organ picture, its credit and **Open 3D viewer**, which stays in place; right pane with the section
 (number, title, body, keyword note with the robot), which scrolls on its own. Otherwise one column. **Activity:
 Follow the blood** opens the activity; **Next section** stays disabled with the content's hint until
-it is done. Last section: **Take the quiz** and **Back to lessons**. Each section opens at its top.
+it is done. Each section opens at its top. Last section: **Watch the video**† (`play-circle`) opens
+the video step; a topic without a video shows **Take the quiz** and **Back to lessons** instead.
+
+**Video step** (client, 2026-12-27): one more step bar, subtitle "Video"†, one reading-width
+column. Title row: a pink `videos` square with `play-circle`, "Watch the video"†, and a **Watched**†
+chip (`success` colours) once watched. Then the player: 16:9, radius `lg`, `camera.bg`, the
+platform's controls; paused until the pupil presses play and whenever the screen loses focus;
+spinner while loading; on error "This video can't play right now."† with **Try again**†. The
+first time, skipping ahead is undone (the player returns to the furthest point reached by
+playing) and only a real finish counts. Below: "Watch the video to the end to unlock the quiz."†
+and **Take the quiz** disabled until the video is watched, then **Back to lessons**. Once
+watched, the player is free and the quiz button is on. Finishing records `video_watch` and
+evaluates badges (Video Fan pops up as a toast). The player is at most 55% of the window height
+(36% on a phone on its side, where the title and buttons sit beside it) so the quiz button stays in
+reach.
 A topic whose model shows only some of its structures sets `lessonModel: "flagged"` in
 `content.json` (Reproductive): its picture, credit and **Open 3D viewer** appear only on sections
 with `showModel` (male model in section 1, female in section 2, from `modelView`); its other sections are one centred reading column with the step bars above it.
@@ -201,7 +214,7 @@ wrong, and the explanation. **Try again**, **Back to lessons**.
 ## 11. Progress Report (5.1)
 
 Lessons finished (whole topics), quizzes taken, activities finished; per system: a star per section
-and the best quiz score; **See achievements**† (accent button). For the current pupil only.
+the best quiz score and "Video: Watched"† or "Video: Not watched yet"†; **See achievements**† (accent button). For the current pupil only.
 
 ## 12. Achievements (5.2)
 
@@ -252,25 +265,10 @@ not in the nav bar. One plain card, every row in the same small type (label, the
 Version (`versionName`), 3D models (each published model credit once), Fonts, Developed by
 George Distura. The developer line is deliberately not emphasised (owner, 2026-12-27).
 
-## Videos (3.1; built 2026-12-27)
+## Videos (3.1)
 
-Videos colour band, "Videos", subtitle "{n} of {total} watched"†. Opens from the rail (wide
-windows) and Home → Supplementary Videos → Instructional Videos, starting on the active topic.
-One bundled video per published system (`docs/09-videos.md`), so it plays with no internet.
-
-- **Player** — 16:9 frame, radius `lg`, `camera.bg` behind the picture, the platform's own
-  controls (play/pause, seek, ±5/15 s, full screen). Paused until the pupil presses play and
-  whenever the screen loses focus. Spinner while loading; on error "This video can't play right
-  now."† with **Try again**†.
-- **Caption** — system name (`h3`) and a **Watched**† chip (`success` colours, check icon) once
-  the video has played to the end.
-- **Topic list** — one row per system: model picture (64 dp tablet / 52 dp phone), system name,
-  and a play icon or a green check when watched. The selected row has a videos-colour border and
-  tint. Choosing a row also makes it the active topic.
-- **Layout** — phone and portrait tablet: player above the list. Wide windows: player (3/5)
-  beside the list (2/5).
-- Finishing a video records `video_watch` and evaluates badges (Video Fan pops up as a toast).
-- Empty state (no published topic has a video): "No videos yet."†
+Removed as a screen on 2026-12-27 (client): each topic's video is the lesson's step before the
+quiz (see 4. Lesson, Video step). One bundled video per published system (`docs/09-videos.md`).
 
 ## Games (4.3)
 

@@ -1,9 +1,9 @@
 import type { Section } from '../../data/content';
 
 export type PathStep = {
-  kind: 'section' | 'activity' | 'quiz';
+  kind: 'section' | 'activity' | 'video' | 'quiz';
   label: string;
-  /** Lesson section the step belongs to (sections and activities). */
+  /** Lesson section the step belongs to (sections and activities); the video and quiz come after the last. */
   sectionIndex: number;
   state: 'done' | 'next' | 'open' | 'locked';
 };
@@ -14,14 +14,18 @@ export type PathInput = {
   doneSections: ReadonlySet<number>;
   activityLabel?: string;
   activityDone: boolean;
+  /** The topic has a lesson video (the step between the last section and the quiz). */
+  hasVideo?: boolean;
+  videoDone?: boolean;
   hasQuiz: boolean;
   quizDone: boolean;
 };
 
 /**
- * The lesson as steps on a path: each section, its activity right after it, then the quiz.
- * A section opens once every section before it is finished; finished steps stay open; the quiz
- * is always open, because pupils may take it at any time (docs/08-content-update.md).
+ * The lesson as steps on a path: each section, its activity right after it, the video, then the
+ * quiz. A section (and the video) opens once every section before it is finished; finished steps
+ * stay open; the quiz is always open, because pupils may take it at any time
+ * (docs/08-content-update.md).
  */
 export function buildLessonPath(input: PathInput): PathStep[] {
   const steps: Omit<PathStep, 'state'>[] = [];
@@ -35,6 +39,13 @@ export function buildLessonPath(input: PathInput): PathStep[] {
       });
     }
   });
+  if (input.hasVideo) {
+    steps.push({
+      kind: 'video',
+      label: 'Video',
+      sectionIndex: input.sections.length,
+    });
+  }
   if (input.hasQuiz) {
     steps.push({
       kind: 'quiz',
@@ -52,6 +63,8 @@ export function buildLessonPath(input: PathInput): PathStep[] {
       ? input.quizDone
       : step.kind === 'activity'
       ? input.activityDone
+      : step.kind === 'video'
+      ? !!input.videoDone
       : input.doneSections.has(step.sectionIndex);
 
   let nextGiven = false;

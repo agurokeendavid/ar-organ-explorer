@@ -104,5 +104,5 @@ longer cover it, and unsigned `mcp-veo-go.exe` binaries are blocked by Windows A
 
 ## In the app
 
-See `docs/02-screens.md` → Videos. A video counts as watched when it plays to the end
+Each video is the lesson's step before the quiz: see `docs/02-screens.md` → 4. Lesson, Video step. A video counts as watched when it plays to the end
 (`video_watch`, migration 004); the first one earns **Video Fan**.

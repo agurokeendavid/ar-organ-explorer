@@ -26,13 +26,6 @@ export const DESTINATIONS: Destination[] = [
     icon: 'view-in-ar',
     screens: ['Viewer', 'ARScan'],
   },
-  {
-    key: 'videos',
-    label: 'Videos',
-    icon: 'play-circle',
-    screens: ['Videos'],
-    railOnly: true,
-  },
   { key: 'assess', label: 'Quiz', icon: 'quiz', screens: ['Quiz', 'Results'] },
   {
     key: 'progress',

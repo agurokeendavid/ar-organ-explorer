@@ -491,3 +491,16 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
   The server must **forward the questions itself** (a proxy) and keep the key there. A server
   endpoint that only hands the key to the app does not fix the leak: anyone can call that endpoint
   or read the key off the device. A key endpoint only adds rotation without rebuilding the APK.
+
+## Videos move into the lessons (2026-12-27)
+
+- **Client:** the video is part of each lesson, as the step after the last section and before
+  the quiz; the Videos menu (Home card, rail entry and Videos screen) is removed.
+- **Prerequisite, first time only:** in the lesson, **Take the quiz** stays disabled until the
+  video has played to the end once (`video_watch`, migration 004). Skipping ahead is undone on
+  the first watch; afterwards the player is free, so retakes don't mean rewatching.
+- **Quiz still open elsewhere:** the Quiz tab, Home's Quiz button and the path's quiz node still
+  open the quiz at any time (docs/08: pupils may take it at any time). Owner to confirm whether
+  those should also wait for the video.
+- **Owner:** pupils use headphones; captions and a teacher's review of the videos come later.
+

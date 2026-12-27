@@ -2,7 +2,7 @@ import { readProfileId, writeProfileId } from '../currentProfile';
 import type { VideoWatchRow } from '../badgeRules';
 import { getDb } from '../db';
 
-// Supplementary Videos: a topic's video counts as watched once it plays to the end.
+// A lesson's video step counts as watched once it plays to the end.
 // First finish wins.
 
 export function markVideoWatched(
@@ -21,4 +21,12 @@ export function getAllVideoWatches(): VideoWatchRow[] {
     [readProfileId()],
   );
   return result.rows._array;
+}
+
+export function isVideoWatched(organId: string): boolean {
+  const result = getDb().execute<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM video_watch WHERE profile_id = ? AND organ_id = ?;',
+    [readProfileId(), organId],
+  );
+  return (result.rows._array[0]?.n ?? 0) > 0;
 }

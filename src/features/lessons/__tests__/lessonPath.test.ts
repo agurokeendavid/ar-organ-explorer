@@ -68,3 +68,38 @@ describe('lesson path (Circulatory)', () => {
     ).toEqual(new Array(6).fill('done'));
   });
 });
+
+describe('lesson path with a video', () => {
+  const withVideo = (done: number[], extra = {}) =>
+    buildLessonPath({
+      ...base,
+      doneSections: new Set(done),
+      hasVideo: true,
+      ...extra,
+    });
+
+  it('puts the video after the last section, before the quiz', () => {
+    expect(withVideo([]).map(s => s.kind)).toEqual([
+      'section',
+      'section',
+      'section',
+      'activity',
+      'section',
+      'video',
+      'quiz',
+    ]);
+  });
+
+  it('locks the video until every section is finished', () => {
+    expect(withVideo([0, 1, 2])[5].state).toBe('locked');
+    expect(withVideo([0, 1, 2, 3], { activityDone: true })[5].state).toBe(
+      'next',
+    );
+  });
+
+  it('marks the video done once watched', () => {
+    expect(
+      withVideo([0, 1, 2, 3], { activityDone: true, videoDone: true })[5].state,
+    ).toBe('done');
+  });
+});

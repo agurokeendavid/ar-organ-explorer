@@ -15,11 +15,13 @@ import {
 import { isActivityComplete } from '../../data/repositories/activityProgress';
 import { getProgressForOrgan } from '../../data/repositories/lessonProgress';
 import { getQuizAttemptsForOrgan } from '../../data/repositories/quizAttempt';
+import { isVideoWatched } from '../../data/repositories/videoWatch';
 import { buildLessonPath, PathStep } from '../../features/lessons/lessonPath';
 import {
   getOrganProgressList,
   OrganProgress,
 } from '../../features/lessons/organProgress';
+import { getVideo } from '../../features/videos/videoAssets';
 import { edge, motion, radius, spacing, raised } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
 
@@ -38,6 +40,8 @@ function loadRows(): Row[] {
         ),
         activityLabel: activity ? `Activity: ${activity.title}` : undefined,
         activityDone: activity ? isActivityComplete(id, activity.id) : false,
+        hasVideo: !!getVideo(id),
+        videoDone: isVideoWatched(id),
         hasQuiz: getQuestions(id).length > 0,
         quizDone: getQuizAttemptsForOrgan(id).length > 0,
       }),
@@ -88,7 +92,14 @@ export function LessonsScreen({ navigation }: RootStackScreenProps<'Lessons'>) {
         edge: colors.border,
       };
     }
-    const tone = colors.groups[step.kind === 'section' ? 'lessons' : 'assess'];
+    const tone =
+      colors.groups[
+        step.kind === 'section'
+          ? 'lessons'
+          : step.kind === 'video'
+          ? 'videos'
+          : 'assess'
+      ];
     return { bg: tone.solid, on: tone.on, edge: tone.edge };
   };
 
@@ -99,6 +110,8 @@ export function LessonsScreen({ navigation }: RootStackScreenProps<'Lessons'>) {
       ? 'quiz'
       : step.kind === 'activity'
       ? 'water-drop'
+      : step.kind === 'video'
+      ? 'play-circle'
       : 'play-arrow';
   };
 

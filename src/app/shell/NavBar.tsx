@@ -41,7 +41,6 @@ export function NavBar({ navigation, currentScreen }: Props) {
       lessons: { name: 'Lessons' },
       // AR is the entry point (M7); the scanner offers the 3D viewer when AR can't run.
       model: { name: 'ARScan', params },
-      videos: { name: 'Videos', params },
       assess: { name: 'Quiz', params },
       progress: { name: 'Progress' },
       tutor: { name: 'Tutor' },
