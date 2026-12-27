@@ -32,14 +32,14 @@ describe('lesson path (Circulatory)', () => {
     expect(path[3].label).toBe('Activity: Follow the blood');
   });
 
-  it('opens only the first section (and the quiz) for a new pupil', () => {
+  it('opens only the first section for a new pupil', () => {
     expect(states([])).toEqual([
       'next',
       'locked',
       'locked',
       'locked',
       'locked',
-      'open',
+      'locked',
     ]);
   });
 
@@ -50,7 +50,7 @@ describe('lesson path (Circulatory)', () => {
       'next',
       'open',
       'locked',
-      'open',
+      'locked',
     ]);
     expect(states([0, 1, 2], { activityDone: true })).toEqual([
       'done',
@@ -58,8 +58,12 @@ describe('lesson path (Circulatory)', () => {
       'done',
       'done',
       'next',
-      'open',
+      'locked',
     ]);
+  });
+
+  it('opens the quiz once every section is finished', () => {
+    expect(states([0, 1, 2, 3], { activityDone: true })[5]).toBe('next');
   });
 
   it('marks everything done at the end', () => {
@@ -101,5 +105,13 @@ describe('lesson path with a video', () => {
     expect(
       withVideo([0, 1, 2, 3], { activityDone: true, videoDone: true })[5].state,
     ).toBe('done');
+  });
+
+  it('locks the quiz until the video is watched', () => {
+    const done = { activityDone: true };
+    expect(withVideo([0, 1, 2, 3], done)[6].state).toBe('locked');
+    expect(withVideo([0, 1, 2, 3], { ...done, videoDone: true })[6].state).toBe(
+      'next',
+    );
   });
 });

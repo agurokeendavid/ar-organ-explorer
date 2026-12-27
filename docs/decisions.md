@@ -499,8 +499,10 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Prerequisite, first time only:** in the lesson, **Take the quiz** stays disabled until the
   video has played to the end once (`video_watch`, migration 004). Skipping ahead is undone on
   the first watch; afterwards the player is free, so retakes don't mean rewatching.
-- **Quiz still open elsewhere:** the Quiz tab, Home's Quiz button and the path's quiz node still
-  open the quiz at any time (docs/08: pupils may take it at any time). Owner to confirm whether
-  those should also wait for the video.
+- **Quiz locked everywhere until the lesson is done** (owner, same day): every way into the quiz
+  (Home's Assessment → Quiz, the Quiz tab, the path's quiz node) shows "Finish the lesson first"
+  with what is left, until every section is read and the video watched (`quizGate.ts`). This
+  replaces the earlier rule that the quiz is always open. Pupils who took a quiz before finishing
+  the lesson must finish it before a retake.
 - **Owner:** pupils use headphones; captions and a teacher's review of the videos come later.
 

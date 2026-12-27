@@ -72,7 +72,8 @@ Per published system: a card with its picture, blurb and progress (opens the fir
 section), then the **learning path**: each section, its activity, the video (pink `videos`
 node, `play-circle`), the quiz. Finished steps are green
 checks and can be reopened; the next one is outlined; later sections are locked until the ones
-before them are done, and the video until every section is; the quiz is always open. Zigzag on tall windows, a row on wide ones.
+before them are done, the video until every section is, and the quiz until the video is watched
+(see 9. Quiz, locked). Zigzag on tall windows, a row on wide ones.
 
 ## 4. Lesson (1.2)
 
@@ -205,6 +206,16 @@ Wide: question card with the robot on the left, answers on the right. Answers ha
 which become a check or a cross after **Check answer**; a wrong pick shakes, a correct one pops with
 confetti. CORRECT / NOT QUITE, the picked option's feedback when wrong, and the explanation. Each
 question opens at its top; rotating keeps the answer.
+
+**Locked** (client, 2026-12-27): until every section is read and the video watched, every way into
+the quiz (Home → Assessment → Quiz, the Quiz tab, the path's quiz node) shows one centred card
+instead: thinking robot, "Finish the lesson first"†, "Read every section and watch the video to
+unlock the {name} quiz."† (no video: "Read every section to unlock the {name} quiz."†), a checklist
+("Sections read: {n}/{total}"†, "Video: Not watched yet"† / "Video: Watched"†, check or empty
+circle), then **Continue the lesson**† (`menu-book`, opens the first unfinished section) or, when
+only the video is left, **Watch the video**† (`play-circle`, opens the video step). Below, if any:
+"Quizzes you can take now"† and a small `assess` button per topic whose quiz is open. Coming back
+from the lesson re-checks, so the quiz shows once it unlocks.
 
 ## 10. Results (4.2)
 

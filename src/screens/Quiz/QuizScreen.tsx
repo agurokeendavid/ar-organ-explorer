@@ -1,7 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { RootStackScreenProps } from '../../app/navigation/types';
+import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { Button } from '../../components/Button';
 import { ComingSoon } from '../../components/ComingSoon';
 import { Icon } from '../../components/Icon';
@@ -11,11 +13,14 @@ import { Robot } from '../../components/Robot';
 import { Screen } from '../../components/Screen';
 import {
   getOrgan,
+  getPublishedOrgans,
   getQuestions,
   getQuestionSetVersion,
+  Organ,
 } from '../../data/content';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
 import { recordQuizAttempt } from '../../data/repositories/quizAttempt';
+import { getQuizGate, QuizGate } from '../../features/lessons/quizGate';
 import {
   edge,
   GroupKey,
@@ -47,6 +52,10 @@ export function QuizScreen({
     new Array(questions.length).fill(null),
   );
 
+  // Re-read on focus, so coming back from the lesson shows the quiz once it is unlocked.
+  const [gate, setGate] = useState<QuizGate>(() => getQuizGate(organId));
+  useFocusEffect(useCallback(() => setGate(getQuizGate(organId)), [organId]));
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [questionIndex]);
@@ -56,6 +65,23 @@ export function QuizScreen({
       <Screen title="Quiz" group="assess" onBack={navigation.goBack} centered>
         <ComingSoon message="This system's quiz isn't written yet." />
       </Screen>
+    );
+  }
+
+  if (!gate.unlocked) {
+    return (
+      <QuizLocked
+        organ={organ}
+        gate={gate}
+        onContinue={() =>
+          navigation.replace('Lesson', {
+            organId: organ.id,
+            sectionIndex: gate.nextStep,
+          })
+        }
+        onOpenQuiz={id => navigation.replace('Quiz', { organId: id })}
+        onBack={navigation.goBack}
+      />
     );
   }
 
@@ -257,6 +283,146 @@ export function QuizScreen({
     </Screen>
   );
 }
+
+/**
+ * Shown instead of the questions until the topic's lesson is finished (every section, then the
+ * video). Lists what is left, sends the pupil to the next lesson step, and offers the quizzes
+ * that are already open.
+ */
+function QuizLocked({
+  organ,
+  gate,
+  onContinue,
+  onOpenQuiz,
+  onBack,
+}: {
+  organ: Organ;
+  gate: QuizGate;
+  onContinue: () => void;
+  onOpenQuiz: (organId: Organ['id']) => void;
+  onBack: () => void;
+}) {
+  const { colors, text, layout } = useUi();
+  const styles = useLockedStyles();
+  const { setActiveOrganId } = useActiveOrgan();
+  const [openQuizzes] = useState(() =>
+    getPublishedOrgans().filter(
+      o =>
+        o.id !== organ.id &&
+        getQuestions(o.id).length > 0 &&
+        getQuizGate(o.id).unlocked,
+    ),
+  );
+  const sectionsLeft = gate.sectionsDone < gate.sectionCount;
+
+  const checklist: { done: boolean; label: string }[] = [
+    {
+      done: !sectionsLeft,
+      label: `Sections read: ${gate.sectionsDone}/${gate.sectionCount}`,
+    },
+  ];
+  if (gate.hasVideo) {
+    checklist.push({
+      done: !gate.videoNeeded,
+      label: gate.videoNeeded ? 'Video: Not watched yet' : 'Video: Watched',
+    });
+  }
+
+  return (
+    <Screen
+      title={`${organ.name} quiz`}
+      group="assess"
+      onBack={onBack}
+      centered
+    >
+      <View style={styles.card}>
+        <Robot size={layout.tablet ? 104 : 72} mood="think" />
+        <Text
+          style={[text.h2, styles.center, { color: colors.text.primary }]}
+          accessibilityRole="header"
+        >
+          Finish the lesson first
+        </Text>
+        <Text style={[text.body, styles.center, { color: colors.text.body }]}>
+          {gate.hasVideo
+            ? `Read every section and watch the video to unlock the ${organ.name} quiz.`
+            : `Read every section to unlock the ${organ.name} quiz.`}
+        </Text>
+        <View style={styles.checklist}>
+          {checklist.map(item => (
+            <View key={item.label} style={styles.checkRow}>
+              <Icon
+                name={item.done ? 'check-circle' : 'radio-button-unchecked'}
+                size={24}
+                color={item.done ? colors.success.solid : colors.text.muted}
+              />
+              <Text
+                style={[
+                  text.bodyStrong,
+                  styles.checkLabel,
+                  { color: colors.text.primary },
+                ]}
+              >
+                {item.label}
+              </Text>
+            </View>
+          ))}
+        </View>
+        <Button
+          label={sectionsLeft ? 'Continue the lesson' : 'Watch the video'}
+          icon={sectionsLeft ? 'menu-book' : 'play-circle'}
+          onPress={onContinue}
+          style={styles.full}
+        />
+        {openQuizzes.length > 0 ? (
+          <View style={styles.others}>
+            <Text
+              style={[text.smallStrong, styles.center, { color: colors.text.muted }]}
+            >
+              Quizzes you can take now
+            </Text>
+            {openQuizzes.map(o => (
+              <Button
+                key={o.id}
+                label={`${o.name} quiz`}
+                icon="quiz"
+                tone="assess"
+                small
+                onPress={() => {
+                  setActiveOrganId(o.id);
+                  onOpenQuiz(o.id);
+                }}
+              />
+            ))}
+          </View>
+        ) : null}
+      </View>
+    </Screen>
+  );
+}
+
+const useLockedStyles = themed(({ colors, layout }) =>
+  StyleSheet.create({
+    card: {
+      width: '100%',
+      maxWidth: maxWidth.reading,
+      alignSelf: 'center',
+      alignItems: 'center',
+      gap: spacing[16],
+      padding: layout.tablet ? spacing[22] : spacing[16],
+      borderWidth: 2,
+      borderColor: colors.border,
+      borderRadius: radius.lg,
+      backgroundColor: colors.surface,
+    },
+    center: { textAlign: 'center' },
+    checklist: { alignSelf: 'stretch', gap: spacing[10] },
+    checkRow: { flexDirection: 'row', alignItems: 'center', gap: spacing[10] },
+    checkLabel: { flex: 1 },
+    full: { alignSelf: 'stretch' },
+    others: { alignSelf: 'stretch', gap: spacing[10] },
+  }),
+);
 
 const useStyles = themed(({ colors, layout }) =>
   StyleSheet.create({

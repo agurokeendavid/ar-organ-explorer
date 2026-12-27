@@ -23,9 +23,9 @@ export type PathInput = {
 
 /**
  * The lesson as steps on a path: each section, its activity right after it, the video, then the
- * quiz. A section (and the video) opens once every section before it is finished; finished steps
- * stay open; the quiz is always open, because pupils may take it at any time
- * (docs/08-content-update.md).
+ * quiz. A section (and the video) opens once every section before it is finished; the quiz opens
+ * once every section and the video are finished (client, 2026-12-27, see quizGate.ts); finished
+ * steps stay open.
  */
 export function buildLessonPath(input: PathInput): PathStep[] {
   const steps: Omit<PathStep, 'state'>[] = [];
@@ -70,7 +70,8 @@ export function buildLessonPath(input: PathInput): PathStep[] {
   let nextGiven = false;
   return steps.map(step => {
     if (isDone(step)) return { ...step, state: 'done' };
-    if (step.kind !== 'quiz' && !reachable(step.sectionIndex))
+    if (!reachable(step.sectionIndex)) return { ...step, state: 'locked' };
+    if (step.kind === 'quiz' && input.hasVideo && !input.videoDone)
       return { ...step, state: 'locked' };
     if (nextGiven) return { ...step, state: 'open' };
     nextGiven = true;
