@@ -77,7 +77,7 @@ is in the header of every screen.
 | Topic | Decision |
 |---|---|
 | AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, two for Reproductive (male and female), in a **ready-made PDF of seven cards** that the school prints once. Table placement stays as a fallback for now (owner, 2026-12-10); the client may still drop it (follow-up 1) |
-| Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic. One per system, bundled so it plays offline; the owner generates them with Gemini CLI (owner, 2026-12-27) |
+| Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic. One per system, bundled so it plays offline; the owner generates them with the Antigravity CLI (owner, 2026-12-27) |
 | Games | Planned later and built as the **final task** |
 | AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
 | Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. Built one at a time, each committed and then paused for the owner's OK (owner, 2026-12-12). All six are published (Reproductive on 2026-12-21) |
@@ -256,7 +256,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 | `docs/06-ai-tutor.md` | Offline tutor behavior and the pluggable API boundary |
 | `docs/07-build-plan.md` | Milestones as agent-sized tasks, in dependency order |
 | `docs/08-content-update.md` | The six-module content update plan (C1–C6) and pilot checklist |
-| `docs/09-videos.md` | Supplementary Videos: file spec, how to add a video, Gemini CLI workflow and prompts |
+| `docs/09-videos.md` | Supplementary Videos: file spec, how to add a video, Antigravity workflow; prompts in `docs/09-videos-prompts.md` |
 | `docs/content-delivery/` | One review document per published topic (C1: Circulatory, C2: Respiratory, C3: Digestive, C4: Skeletal, C5: Muscular, C6: Reproductive) |
 | `docs/decisions.md` | Recorded choices and deviations (renderer, models, pilot catalog, …) |
 | `data/content.json` | Seed content: organs, parts, lesson sections, quiz, tutor answers, badges |

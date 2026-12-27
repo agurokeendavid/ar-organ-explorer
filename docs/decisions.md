@@ -432,7 +432,7 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 ## Supplementary Videos (2026-12-27)
 
 - **Owner:** one video per system, bundled so it plays offline; the owner generates them with
-  Gemini CLI (Veo) and drops them into `assets/videos/`. Build the screen first with a placeholder.
+  the Antigravity CLI (Veo; prompts in `docs/09-videos-prompts.md`) and drops them into `assets/videos/`. Build the screen first with a placeholder.
 - **Player library:** `react-native-video` 6.x (ExoPlayer/Media3 on Android), the one new native
   dependency. It builds and plays beside ViroReact (x86_64 release build, API 37 emulator).
   Platform controls are used instead of custom ones.

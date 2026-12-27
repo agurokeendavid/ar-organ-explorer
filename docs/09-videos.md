@@ -36,49 +36,25 @@ compressed files.
    `docs/content-delivery/<nn>-<topic>.md`.
 4. When every topic has its real video, delete `placeholder.mp4`.
 
-## Generating with Gemini CLI (Veo)
+## Generating with Antigravity CLI (Veo)
 
-Gemini CLI on its own writes text and code; it makes video only through a **Veo** tool, such as
-Google's media-generation MCP server or extension, which needs a Google Cloud / Gemini API key
-with billing. Once that is set up, Gemini CLI can generate the clips, join them with ffmpeg and
-save the result straight into `assets/videos/` with the right name. Claude only needs to switch the
-entry in `videoAssets.ts` afterwards.
+The owner generates the videos with the Antigravity CLI (`agy`). Copy-paste prompts, including a
+one-time setup prompt that installs the Veo MCP server and ffmpeg, are in
+`docs/09-videos-prompts.md`.
 
 Things to plan for:
 
+- **The chat model doesn't make the video; Veo does.** Antigravity reaches Veo through Google's
+  GenMedia MCP server (`mcp-veo-go`), which runs on a Google Cloud project with billing and a
+  Cloud Storage bucket. That usage is billed by Google Cloud, separately from an Antigravity or
+  Google AI subscription.
 - **Clips are short** (about 8 s each). A 1–2 minute video is 8–15 clips joined with ffmpeg.
-- **Narration is separate.** Veo clips have no lesson narration. Record a voice-over, or use
-  text-to-speech, reading the lesson text from `data/content.json` (verbatim, per AGENTS.md), and
-  mux it over the joined clips.
+- **Narration is separate.** Read the lesson text from `data/content.json` verbatim (AGENTS.md),
+  as a voice-over or text-to-speech, and mux it over the joined clips.
 - **Anatomy can be wrong.** Expect to regenerate clips that show extra or missing organs. Every
   video needs the teacher's check above.
-- **Reproductive** must stay organ-level and school-appropriate (labelled-diagram style, no people).
-  The generator may refuse some prompts; a slideshow of the app's own model renders is a safe
-  fallback.
-
-### Prompt template
-
-Give Gemini CLI one request per system, for example:
-
-```text
-Make the Supplementary Video for the <System> for a Grade 5–6 Science app.
-1. Read data/content.json → sections["<organ id>"] for the lesson text. Do not add facts.
-2. Plan 8–12 clips of about 8 seconds that follow the lesson sections in order: <section titles>.
-3. Generate each clip with Veo: 16:9, 720p, bright friendly 3D educational animation, plain
-   background, no people, no words or labels in the picture.
-4. Make a narration track from the lesson text (child-friendly voice, slow pace).
-5. Join the clips with ffmpeg, add the narration, and encode to the spec in docs/09-videos.md.
-6. Save it as assets/videos/<organ id>.mp4. Keep the clips and originals outside the repo.
-```
-
-| System | Organ id | Lesson sections (in order) |
-|---|---|---|
-| Circulatory system | `heart` | Introduction · Major Parts of Circulatory System · The Amazing Journey of Blood Around Our Body · How to Keep the Circulatory System Healthy? |
-| Respiratory system | `lungs` | Introduction · Major Parts of the Respiratory System · How the Respiratory System Works? · How Gas Exchange Happens in the Lungs |
-| Digestive system | `digestive` | Introduction · Major Organs of the Digestive System · How the Digestive System Works? · How Nutrients Help the Body? |
-| Skeletal system | `skeleton` | Introduction · Major Parts of the Skeletal System · Joints · How Bones and Joints Work Together to Produce Movement? |
-| Muscular system | `muscular` | Introduction · Types of Muscles · How Muscles Work: Contraction and Relaxation · Process of Body Movement |
-| Reproductive system | `reproductive` | Introduction · Major Parts of the Female Reproductive System · How the Male and Female Reproductive Systems Work Together? · Changes in the Reproductive System During Puberty |
+- **Reproductive** must stay organ-level and school-appropriate (diagram style, no people). The
+  generator may refuse some prompts; a slow zoom over the app's own model renders is the fallback.
 
 ## In the app
 
