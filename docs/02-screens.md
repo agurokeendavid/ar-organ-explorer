@@ -218,10 +218,11 @@ readable; tapping it opens Achievements.
 
 ---
 
-## 13. AI Tutor (6.1, 6.2; M9, offline saved answers only)
+## 13. AI Tutor (6.1, 6.2; M9, online answers added 2026-12-27)
 
-Tutor colour band, "AI Tutor", subtitle "saved answers only" (always; the screen never checks
-connectivity). See `docs/06-ai-tutor.md` for behaviour.
+Tutor colour band, "AI Tutor", subtitle "saved answers only" when no OpenAI key is built in;
+with a key, "AI answers on" when online and "offline · saved answers" when not. See
+`docs/06-ai-tutor.md` for behaviour.
 
 - **Thread** — the robot (glad, 170 dp tablet / 120 dp phone) above the bubbles; scrolls to the
   newest message. Greeting: "Hi {name}! Ask me anything about the human body." with the current
@@ -236,7 +237,11 @@ connectivity). See `docs/06-ai-tutor.md` for behaviour.
 - **Layouts** — wide windows: thread on the left, the panel as a 380 dp column on the right, chips
   wrapping and scrolling. Tablet portrait: one column, chips wrap in a 260 dp scroll area. Phone:
   one column, chips in one horizontal row.
-- **No match** — "I don't have that one saved yet. Try one of the questions below."
+- **Answer labels** — with a key, each answer bubble ends with a `smallStrong` line in tutor `ink`
+  (margin-top 6, opacity 0.85): "Saved answer" or "AI answer". AI answers are labelled even without
+  a key (cached ones). Notices have no label. A "Thinking…" bot bubble shows while waiting.
+- **No match** — "I don't have that one saved yet. Try one of the questions below." (no key); the
+  online notices are in docs/06.
 
 ---
 

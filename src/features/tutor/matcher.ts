@@ -58,24 +58,28 @@ function overlapScore(a: Set<string>, b: Set<string>): number {
   return (2 * shared) / (a.size + b.size);
 }
 
-export type TutorMatch = { entry: TutorEntry; score: number };
+/** Anything with a question and an answer: content.json entries or cached AI answers. */
+export type QA = Pick<TutorEntry, 'q' | 'a'>;
+
+export type TutorMatch<T extends QA = TutorEntry> = { entry: T; score: number };
 
 /** The best saved question for typed text, or null when nothing reaches the threshold. */
-export function matchQuestion(
+export function matchQuestion<T extends QA>(
   text: string,
-  entries: readonly TutorEntry[],
-): TutorMatch | null {
+  entries: readonly T[],
+  threshold: number = MATCH_THRESHOLD,
+): TutorMatch<T> | null {
   const typed = normalize(text);
   if (!typed) return null;
   const exact = entries.find(entry => normalize(entry.q) === typed);
   if (exact) return { entry: exact, score: 1 };
 
   const words = keywords(text);
-  let best: TutorMatch | null = null;
+  let best: TutorMatch<T> | null = null;
   for (const entry of entries) {
     const score = overlapScore(words, keywords(entry.q));
     // Ties keep the earlier entry, so content order decides.
     if (score > (best?.score ?? 0)) best = { entry, score };
   }
-  return best && best.score >= MATCH_THRESHOLD ? best : null;
+  return best && best.score >= threshold ? best : null;
 }

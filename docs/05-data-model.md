@@ -96,6 +96,16 @@ above is version 1.
 - `video_watch (profile_id, organ_id, watched_at)`, primary key `(profile_id, organ_id)`: one row
   once that topic's video has played to the end (first finish wins). Removed with its profile.
 
+### Version 5: online tutor
+
+- `tutor_cache (question_norm PRIMARY KEY, question, answer, model, created_at)`: ChatGPT answers
+  kept for offline reuse (docs/06). Tablet-wide, not per profile; holds no names. Capped at the
+  500 newest rows.
+- `tutor_message.source` (`saved` | `ai` | `notice`, default `saved`): labels each reply in the chat.
+- `app_state` keys `setting:tutorRemoteCalls` (JSON list of recent ChatGPT call times, for the
+  5 per 10 minutes limit) and `setting:tutorRemoteDay` (`{ day, count }`, for the 40 per day
+  limit). Both per device.
+
 ## Derived values
 
 | UI value | Derivation |

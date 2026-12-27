@@ -136,6 +136,20 @@ Use `am start`, not `monkey`, to relaunch — `monkey` redelivers an intent
 to an already-running (possibly broken) instance instead of giving you a
 fresh JS context.
 
+## Online AI Tutor key (optional)
+
+Without a key the tutor answers from saved answers only. To turn on ChatGPT answers
+(docs/06-ai-tutor.md):
+
+1. Copy `.env.example` to `.env` (gitignored) and set `OPENAI_API_KEY=` to a key from an OpenAI
+   project made only for this app, on prepaid credits with auto-recharge off.
+2. Restart Metro (`npm start -- --reset-cache` is safest). Metro writes the key into the gitignored
+   `src/features/tutor/config.generated.ts`; release builds do the same when Gradle bundles.
+3. The tutor's subtitle reads "AI answers on" when it worked.
+
+Any APK built with a key **contains the key**; share pilot APKs only with testers. Remove the key
+from `.env` (and restart Metro) to build a saved-answers-only APK.
+
 ## Release / pilot APK (no Metro)
 
 Builds a self-contained APK with the JS bundle and models inside, for phones (arm64) and

@@ -464,3 +464,30 @@ One line of reasoning per deviation or open choice (see AGENTS.md).
 - **Icon buttons keep their label's natural width** (capped at 80%). Shrunk to the exact measured
   width, "AI Tutor" lost its last word on the tablet.
 - New token `board.progress` (docs/01).
+
+## Online AI Tutor — direct ChatGPT API for the pilot (decided and built 2026-12-27)
+
+- **Client asked:** when online, the tutor answers with ChatGPT; offline (or if ChatGPT fails), it
+  uses answers it saved from ChatGPT earlier, then the teacher-written answers in `content.json`.
+- **Owner chose:** the app calls the OpenAI API **directly from the device, no server**. Teacher
+  answers come first when they match closely; ChatGPT is asked only otherwise. Topic filter, child-safe
+  system prompt and moderation run in the app. Limits per device: 5 ChatGPT prompts per 10 minutes
+  and 40 per day (worst case about 2 cents per device per day; tune from the OpenAI Usage page
+  after the first pilot days).
+- **Accepted risk:** the key ships inside the APK and can be extracted. The in-app limit does not
+  protect a copied key. Cost is capped on OpenAI's side instead: a dedicated project and key for this
+  app, prepaid credits with auto-recharge off, one cheap model, low rate limits. If abuse shows up,
+  revoke the key in the OpenAI dashboard and ship a build with a new one. The key lives in an
+  untracked file, never in git.
+- **Built:** answer order teacher → cache → ChatGPT → notice; behaviour, copy and the request in
+  docs/06. The topic decision comes back as structured output (`about_human_body`), because a
+  plain "reply OFF_TOPIC" prompt let off-topic questions through on the emulator. Remote timeout raised from the old 3 s to 10 s: three calls (moderation, answer,
+  moderation) over a school or mobile network often take longer than 3 s, and a call that is cut off
+  is still billed. Default model gpt-4.1-mini (non-reasoning, so the 300-token cap goes to the
+  answer).
+- **⚠ Reminder before a Play Store / public release:** move the key to the owner's own server
+  (app → server → OpenAI) and revoke the key that was in the pilot APKs. A public listing makes key
+  extraction far more likely, and a revoked key cannot be "un-leaked" from APKs already installed.
+  The server must **forward the questions itself** (a proxy) and keep the key there. A server
+  endpoint that only hands the key to the app does not fix the leak: anyone can call that endpoint
+  or read the key off the device. A key endpoint only adds rotation without rebuilding the APK.

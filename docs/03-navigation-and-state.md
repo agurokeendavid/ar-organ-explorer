@@ -49,9 +49,9 @@ Keep it small. One context or Zustand store:
 
 - `activeOrganId` — what the AR and Quiz tabs act on. Set whenever the user opens an organ or
   lesson. Default `heart`.
-- `connectivity` — not used in v1. The tutor answers offline only and its status always reads
-  "saved answers only" (docs/06). If an online tutor is added, NetInfo is display only and never
-  gates navigation or content.
+- `connectivity` — used only by the AI Tutor (2026-12-27, docs/06): `useNetInfo` drives its
+  subtitle, and `NetInfo.fetch()` skips the ChatGPT call when offline so the call limit is not
+  spent. It never gates navigation or content; saved answers always work.
 - `profile` — the pupil in use (`ProfileProvider`); repositories scope every query with it
   (`src/data/currentProfile.ts`).
 - `theme` — light/dark, saved for the tablet in `app_state` (`setting:theme`).

@@ -114,3 +114,27 @@ maybe('migration 003 (pupil profiles)', () => {
     ]);
   });
 });
+
+maybe('migration 005 (online tutor)', () => {
+  it('labels old tutor messages as saved answers and adds the answer cache', () => {
+    const db = openMemoryDb()!;
+    migrate(db, 0, 4);
+    db.prepare(
+      'INSERT INTO tutor_message (profile_id, from_bot, text, sent_at) VALUES (?, ?, ?, ?)',
+    ).run(1, 1, 'old answer', 1);
+
+    migrate(db, 4, 5);
+
+    expect(db.prepare('SELECT text, source FROM tutor_message').all()).toEqual([
+      { text: 'old answer', source: 'saved' },
+    ]);
+    const cache = db.prepare(
+      'INSERT OR REPLACE INTO tutor_cache (question_norm, question, answer, model, created_at) VALUES (?, ?, ?, ?, ?)',
+    );
+    cache.run('why yawn', 'Why yawn?', 'a1', 'm', 1);
+    cache.run('why yawn', 'why yawn', 'a2', 'm', 2);
+    expect(db.prepare('SELECT answer FROM tutor_cache').all()).toEqual([
+      { answer: 'a2' },
+    ]);
+  });
+});

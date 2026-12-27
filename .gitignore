@@ -32,6 +32,8 @@ yarn-error.log
 .env
 .env.*
 !.env.example
+# online tutor key, generated from .env by scripts/write-tutor-config.cjs
+src/features/tutor/config.generated.ts
 
 # Android release signing
 *.keystore

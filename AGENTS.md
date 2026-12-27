@@ -13,7 +13,8 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
 
 1. **React Native + TypeScript.** No Expo-only native modules that break ViroReact; prefer the
    React Native CLI with a bare Android project.
-2. **Offline-first.** Every feature except the future online tutor must work with the radio off.
+2. **Offline-first.** Every feature must work with the radio off. The AI Tutor's ChatGPT answers
+   are the one online extra (docs/06); offline it falls back to cached and saved answers.
    No network call may block navigation, rendering, or a lesson/quiz/AR flow.
 3. **No backend in v1.** Content is bundled; progress is local. Do not add a server, auth, or
    cloud database.
@@ -38,6 +39,10 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
 3. **No backend means no service credentials.** Per the "No backend in v1" rule above, there
    should be no database URLs, cloud API keys, or auth tokens in this codebase at all. Treat any
    appearance of one as a sign the change is out of scope, not something to gitignore and move on.
+   **One owner-approved exception (2026-12-27):** the AI Tutor's OpenAI key, read from the
+   untracked `.env` into the gitignored `src/features/tutor/config.generated.ts`, for the pilot
+   only. Never commit either file. Before a Play Store release the key moves to the owner's server
+   (a proxy); see docs/decisions.md, "Online AI Tutor".
 4. **Child-privacy default: no telemetry by default.** This app teaches 9–12 year olds. Do not add
    analytics, crash reporting, or ad SDKs, and do not collect device identifiers, location, or any
    personally identifiable information, unless a task explicitly asks for it and states the
@@ -63,7 +68,7 @@ An offline-first React Native (TypeScript) Android app that teaches six human or
 | Gestures | `react-native-gesture-handler` |
 | Animation | `react-native-reanimated` |
 | Permissions | `react-native-permissions` |
-| Connectivity | `@react-native-community/netinfo` (display only — never gating) |
+| Connectivity | `@react-native-community/netinfo` (never gates navigation or content; the tutor uses it to skip ChatGPT when offline) |
 | Video | `react-native-video` (bundled files only, no streaming) |
 
 If you deviate, write the reason into `docs/decisions.md` (create it) in one line.
@@ -79,7 +84,7 @@ src/
     lessons/      content selectors + progress writes
     quiz/         question runner, scoring
     ar/           ViroReact scene, placement, label anchors, controls
-    tutor/        offline answer lookup + pluggable client
+    tutor/        saved/cached answer lookup, ChatGPT client, topic check, call limit
   data/           db.ts (SQLite), migrations/, content.ts (loads content.json)
   theme/          tokens.ts, typography.ts  ← generated from docs/01-design-tokens.md
 assets/

@@ -6,6 +6,8 @@ module.exports = {
   moduleNameMapper: {
     // Bundled organ models resolve to an asset id at runtime; any number works in tests.
     '\\.glb$': '<rootDir>/__mocks__/glbAsset.js',
+    // Tests never read the real OpenAI key (scripts/write-tutor-config.cjs).
+    'config\\.generated$': '<rootDir>/__mocks__/tutorConfig.js',
   },
   setupFiles: ['react-native-gesture-handler/jestSetup'],
 };

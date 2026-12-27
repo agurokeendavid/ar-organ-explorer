@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import type { HostInstance, ScrollViewInstance } from 'react-native';
+import { useNetInfo } from '@react-native-community/netinfo';
 import { RootStackScreenProps } from '../../app/navigation/types';
 import { useActiveOrgan } from '../../app/providers/ActiveOrganProvider';
 import { useProfiles } from '../../app/providers/ProfileProvider';
@@ -19,7 +20,11 @@ import { Screen } from '../../components/Screen';
 import { useKeyboardOverlap } from '../../components/useKeyboardOverlap';
 import { getTutorEntries } from '../../data/content';
 import { evaluateAndPersistBadges } from '../../data/repositories/badges';
-import { appendMessage, getThread } from '../../data/repositories/tutorThread';
+import {
+  appendMessage,
+  getThread,
+  MessageSource,
+} from '../../data/repositories/tutorThread';
 import { createTutorClient } from '../../features/tutor/client';
 import {
   edge,
@@ -31,19 +36,32 @@ import {
 } from '../../theme/tokens';
 import { themed, useUi } from '../../theme/ui';
 
-type Message = { id: number; fromBot: boolean; text: string };
+type Message = {
+  id: number;
+  fromBot: boolean;
+  text: string;
+  source: MessageSource;
+};
 
 /** Typed questions longer than this are cut off by the field. */
 const MAX_QUESTION = 200;
 
-// Offline saved answers only (client decision); a remote client is never passed here.
+// ChatGPT when a key was built in from .env, saved answers otherwise (docs/06-ai-tutor.md).
 const tutor = createTutorClient();
+
+/** Label under a bot bubble, so pupils can tell reviewed answers from AI ones. */
+function sourceLabel(source: MessageSource): string | null {
+  if (source === 'ai') return 'AI answer';
+  if (source === 'saved' && tutor.online) return 'Saved answer';
+  return null;
+}
 
 function loadThread(): Message[] {
   return getThread().map(row => ({
     id: row.id,
     fromBot: row.from_bot === 1,
     text: row.text,
+    source: row.source ?? 'saved',
   }));
 }
 
@@ -59,6 +77,14 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const frameRef = useRef<HostInstance>(null);
   const keyboard = useKeyboardOverlap(frameRef);
+  const net = useNetInfo();
+  const connected =
+    net.isConnected !== false && net.isInternetReachable !== false;
+  const subtitle = !tutor.online
+    ? 'saved answers only'
+    : connected
+    ? 'AI answers on'
+    : 'offline · saved answers';
 
   const asked = useMemo(
     () => new Set(messages.filter(m => !m.fromBot).map(m => m.text)),
@@ -75,7 +101,12 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
     setMessages(loadThread());
     try {
       const reply = await tutor.ask(q, { organId: activeOrganId });
-      appendMessage(reply.text, true, Math.max(Date.now(), sentAt + 1));
+      appendMessage(
+        reply.text,
+        true,
+        Math.max(Date.now(), sentAt + 1),
+        reply.source,
+      );
       setMessages(loadThread());
       evaluateAndPersistBadges();
     } finally {
@@ -89,28 +120,43 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
     current?.name ?? 'there'
   }! Ask me anything about the human body.`;
 
-  const bubble = (m: Pick<Message, 'fromBot' | 'text'>, last: boolean) => (
-    <View
-      accessible
-      accessibilityLabel={`${m.fromBot ? 'Tutor' : 'You'}: ${m.text}`}
-      accessibilityLiveRegion={last && m.fromBot ? 'polite' : 'none'}
-      style={[
-        styles.bubble,
-        m.fromBot
-          ? [styles.botBubble, { borderColor: tutorColors.solid }]
-          : styles.userBubble,
-      ]}
-    >
-      <Text
+  const bubble = (
+    m: Pick<Message, 'fromBot' | 'text'> & { source?: MessageSource },
+    last: boolean,
+  ) => {
+    const label = m.fromBot && m.source ? sourceLabel(m.source) : null;
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${m.fromBot ? 'Tutor' : 'You'}${
+          label ? `, ${label}` : ''
+        }: ${m.text}`}
+        accessibilityLiveRegion={last && m.fromBot ? 'polite' : 'none'}
         style={[
-          text.body,
-          { color: m.fromBot ? colors.text.primary : colors.primary.on },
+          styles.bubble,
+          m.fromBot
+            ? [styles.botBubble, { borderColor: tutorColors.solid }]
+            : styles.userBubble,
         ]}
       >
-        {m.text}
-      </Text>
-    </View>
-  );
+        <Text
+          style={[
+            text.body,
+            { color: m.fromBot ? colors.text.primary : colors.primary.on },
+          ]}
+        >
+          {m.text}
+        </Text>
+        {label ? (
+          <Text
+            style={[text.smallStrong, styles.label, { color: tutorColors.ink }]}
+          >
+            {label}
+          </Text>
+        ) : null}
+      </View>
+    );
+  };
 
   const thread = (
     <ScrollView
@@ -127,6 +173,9 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
       {messages.map((m, i) => (
         <Pop key={m.id}>{bubble(m, i === messages.length - 1)}</Pop>
       ))}
+      {busy ? (
+        <Pop>{bubble({ fromBot: true, text: 'Thinking…' }, false)}</Pop>
+      ) : null}
     </ScrollView>
   );
 
@@ -215,7 +264,7 @@ export function TutorScreen({ navigation }: RootStackScreenProps<'Tutor'>) {
   return (
     <Screen
       title="AI Tutor"
-      subtitle="saved answers only"
+      subtitle={subtitle}
       group="tutor"
       onBack={navigation.goBack}
       fixed
@@ -250,6 +299,7 @@ const useStyles = themed(({ colors, layout }) =>
       paddingHorizontal: spacing[16],
     },
     botBubble: { backgroundColor: colors.surface, borderWidth: 2.5 },
+    label: { marginTop: spacing[6], opacity: 0.85 },
     userBubble: {
       alignSelf: 'flex-end',
       backgroundColor: colors.primary.solid,

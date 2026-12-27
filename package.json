@@ -7,7 +7,7 @@
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "postinstall": "node scripts/patch-filament.mjs"
+    "postinstall": "node scripts/patch-filament.mjs && node scripts/write-tutor-config.cjs"
   },
   "dependencies": {
     "@react-native-community/netinfo": "^12.0.1",
