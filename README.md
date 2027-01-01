@@ -29,7 +29,7 @@ ViroReact and SQLite.
 
 | Area | State |
 |---|---|
-| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the offline AI Tutor (M9) and the onboarding and polish pass (M10). Each lesson ends with its video before the quiz (all six videos, pending a teacher's check); games are not built yet |
+| Milestones | M0–M10 built, in the approved **Bright Classroom** design with dark mode, tablet layouts, pupil profiles and a Progress Report, plus AR Scanner and AR View (M7), Achievements (M8), the AI Tutor (M9, with online ChatGPT answers since 2026-12-27) and the onboarding and polish pass (M10). Each lesson ends with its video before the quiz (all six videos, pending a teacher's check); games are not built yet |
 | Content | **C1 Circulatory** is published from `docs/AR CONTENTS/Circulatory System.docx`: 4 lesson sections, an offline "Follow the blood" route activity, and a 20-question quiz. **C2 Respiratory** is published from `Respiratory System.docx`: 4 sections and a 20-question quiz ([delivery doc](docs/content-delivery/02-respiratory.md)). **C3 Digestive** is published from `Digestive System.docx`: 4 sections (with the food's journey as six ordered steps) and a 20-question quiz ([delivery doc](docs/content-delivery/03-digestive.md)). **C4 Skeletal** is published from `Skeletal System.docx`: 4 sections (with the four joint types and their comparison list) and a 20-question quiz ([delivery doc](docs/content-delivery/04-skeletal.md)). **C5 Muscular** is published from `Muscular System.docx`: 4 sections (with the three muscle types and the biceps and triceps steps) and a 20-question quiz ([delivery doc](docs/content-delivery/05-muscular.md)); it takes the visible catalog slot Brain held (Brain and Kidneys stay hidden with their ids and saved records). The owner let C2–C6 start with earlier device and reviewer checks still open (2026-12-12). **C6 Reproductive** is published (2026-12-21) from `Reproductive System.docx`: 4 sections, a 20-question quiz, and male and female models ([delivery doc](docs/content-delivery/06-reproductive.md)); it takes the slot Kidneys held |
 | 3D model | `assets/models/heart.glb`, `lungs.glb`, `digestive-system.glb`, `skeleton.glb`, `muscular-system.glb` and `reproductive-system.glb` (male) are real models from BodyParts3D (CC BY-SA 2.1 JP); `reproductive-system-female.glb` is from the HuBMAP Human Reference Atlas (CC BY 4.0). The viewer shows each credit. The other two GLBs (brain, kidneys) are still placeholders and are hidden from pupils |
 | Pilot build | `1.7-videos-quizzes` (versionCode 9, 2026-12-27, arm64 only): all six topics, a video in each lesson, the client's 20-question quizzes and the new Home menu. The AI Tutor asks ChatGPT when online and uses saved answers offline. AR scans the printed cards (all six topics) (`docs/ar-cards/body-explorer-ar-cards.pdf`), or places the model on a table; tablets without ARCore, a camera or ARM libraries get the 3D viewer |
@@ -82,8 +82,8 @@ at any time.
 | 4.3 | Assessment | Interactive Games | Plays a game on the topic | **New** area; *Follow the blood* exists as a lesson activity |
 | 5.1 | Learning Progress | Progress Report | Sees completed lessons and quiz scores | Built |
 | 5.2 | Learning Progress | Achievements | Earns badges for completed lessons and activities | Built (M8). Curious mind (tutor) shows since M9, AR beginner and AR Adventurer since M7; Video Fan since the videos; badges for games appear when those are built |
-| 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Saved answers only, works with no internet |
-| 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them |
+| 6.1 | AI-Assisted Learning Support | AI Tutor | Gets simple explanations of Science concepts | Built (M9). Asks ChatGPT when online (2026-12-27); uses saved answers with no internet |
+| 6.2 | AI-Assisted Learning Support | Question-and-Answer Assistance | Asks questions and gets answers about the lessons | Built (M9): 10 saved questions (5 Circulatory, from the lesson) and typed questions matched to them; when online, ChatGPT answers other questions about the human body |
 
 **Navigation.** Phone and portrait tablet: bottom bar for Home, Lessons, AR & 3D (opens the AR
 Scanner), Quiz and Progress. Landscape tablet (840 dp or wider): a left rail with the same entries plus AI Tutor, and two-pane Lesson, Quiz, Game and model screens. The light/dark switch
@@ -96,7 +96,7 @@ is in the header of every screen.
 | AR Scanner | Pupils scan a **printed picture of the app's own 3D model**, and the app shows that model in AR. One AR card per system, two for Reproductive (male and female), in a **ready-made PDF of seven cards** that the school prints once. Table placement stays as a fallback for now (owner, 2026-12-10); the client may still drop it (follow-up 1) |
 | Videos | Supplied by the project team. AI-generated videos are accepted if they match the topic. One per system, bundled so it plays offline; the owner generates them with the Antigravity CLI (owner, 2026-12-27) |
 | Games | Planned later and built as the **final task** |
-| AI Tutor | **Offline saved answers only**, because many public school pupils have no internet. Typed questions are matched to saved ones on the tablet, so typing works offline too |
+| AI Tutor | **ChatGPT when online, saved answers when offline** (client and owner, 2026-12-27; replaces the earlier offline-only decision). Saved teacher answers always come first. Many public school pupils have no internet, so typed questions are still matched to saved answers on the tablet, and earlier ChatGPT answers are kept for offline use |
 | Six systems | Circulatory, Respiratory, Digestive, Skeletal, Muscular, Reproductive. Built one at a time, each committed and then paused for the owner's OK (owner, 2026-12-12). All six are published (Reproductive on 2026-12-21) |
 | Illustrations | The Word module images are **not used** (some are blurred) |
 | Achievements | Earned for finishing each topic and each game, plus the suggestions below |
@@ -110,7 +110,9 @@ is in the header of every screen.
 **Profiles and privacy (built as proposed).** First name or nickname, at most 20 characters, optional
 (skipping gives "Explorer 1"). Two pupils on one tablet cannot have the same name. Names and
 progress are stored only on that tablet and never sent anywhere, so progress does not follow a pupil
-to another tablet. There is no password: other users of the tablet can see the names and could open
+to another tablet. When the tablet
+is online, a question typed to the AI Tutor may be sent to OpenAI to be answered, without the pupil's
+name or profile. There is no password: other users of the tablet can see the names and could open
 another profile. A profile can be removed, with a second tap to confirm. Lessons, activities, quiz
 scores, badges, streak and tutor chat are kept per profile. Light/dark mode and the camera
 permission belong to the tablet.
@@ -186,8 +188,9 @@ Follow-up questions for the Body Explorer AR app
       (This makes the app bigger.)
 
 6. AI TUTOR
-   The tutor will use saved answers so it works without internet.
-   Who will write the questions and answers for each body system?
+   The tutor uses ChatGPT when the tablet is online, and saved answers
+   when there is no internet.
+   Who will write the saved questions and answers for each body system?
 
 7. REVIEWER
    Which Science teacher will check the lessons, videos, pictures, 3D models
@@ -222,8 +225,8 @@ the original catalog (heart, lungs, digestive, brain, kidneys, skeleton), with o
 published.
 
 The app is **offline-first**: lessons, quizzes, the 3D viewer, AR, progress and saved tutor
-answers all work with no internet connection. No custom backend is required for v1. The tutor
-stays offline, and the videos are bundled in the app.
+answers all work with no internet connection. No custom backend is required for v1. When
+online, the tutor can also ask ChatGPT. The videos are bundled in the app.
 
 **Target platform:** Android phones and tablets. React Native + TypeScript, ViroReact + ARCore
 for AR, SQLite for local data, local GLB/GLTF models.
@@ -270,7 +273,7 @@ prototype are final and documented exactly in `docs/01-design-tokens.md` and
 | `docs/03-navigation-and-state.md` | Route map, navigators, state shape, transitions |
 | `docs/04-ar-and-3d.md` | ViroReact/ARCore scene, control layouts, model pipeline |
 | `docs/05-data-model.md` | SQLite schema, bundled content JSON, progress writes |
-| `docs/06-ai-tutor.md` | Offline tutor behavior and the pluggable API boundary |
+| `docs/06-ai-tutor.md` | AI Tutor behavior: saved answers, online ChatGPT answers, limits and safety checks |
 | `docs/07-build-plan.md` | Milestones as agent-sized tasks, in dependency order |
 | `docs/08-content-update.md` | The six-module content update plan (C1–C6) and pilot checklist |
 | `docs/09-videos.md` | Supplementary Videos: file spec, how to add a video, Antigravity workflow; prompts in `docs/09-videos-prompts.md` |
