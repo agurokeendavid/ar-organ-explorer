@@ -8,6 +8,23 @@ Coding agents (Claude Code / Codex CLI / Copilot CLI) should read `AGENTS.md` fi
 
 ---
 
+## About
+
+**Body Explorer AR** is an Android app that helps elementary Science pupils (ages 9–12) learn about
+the human body. It covers six systems: Circulatory, Respiratory, Digestive, Skeletal, Muscular and
+Reproductive.
+
+- **Learn:** short illustrated lessons, each ending with a video and a 20-question quiz.
+- **Explore:** 3D models to rotate and enlarge, or to view in AR by scanning a printed card.
+- **Ask:** an AI Tutor that uses ChatGPT when online and saved answers when offline.
+- **Track:** a profile, progress report and achievements for each pupil on a shared tablet.
+
+Lessons, videos, quizzes, 3D models and progress all work without internet. AR needs a device that
+supports Google ARCore; other devices use the 3D viewer. Built with React Native, TypeScript,
+ViroReact and SQLite.
+
+---
+
 ## Current status (C1 Circulatory pilot, C2 Respiratory, C3 Digestive, C4 Skeletal, C5 Muscular, C6 Reproductive)
 
 | Area | State |
